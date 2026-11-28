@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orkestra Gamolan Pekhing (Cetik) — Simulasi Alat Musik Tradisional Lampung</title>
+  <style>
+    :root {
+      --bg-dark: #120b08;
+      --bg-panel: #1e130e;
+      --bg-card: #281913;
+      --crimson: #8f1d1d;
+      --crimson-bright: #b82929;
+      --gold: #d9b14a;
+      --gold-bright: #f7d774;
+      --gold-dim: #8c6b23;
+      --bamboo-light: #e5c479;
+      --bamboo-mid: #c59b47;
+      --bamboo-dark: #7d571e;
+      --text-main: #f8eed9;
+      --text-muted: #c2ae89;
+      --border-gold: rgba(217, 177, 74, 0.35);
+      --shadow-deep: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* Motif tenun Tapis Lampung halus via SVG data-URI */
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(143, 29, 29, 0.28), transparent 60%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d9b14a' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 0L64 32L32 64L0 32Z'/%3E%3Cpath d='M32 10L54 32L32 54L10 32Z'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    button, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    /* ================= HEADER SIGER & TAPIS ================= */
+    .tapis-border {
+      height: 8px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--crimson) 0px, var(--crimson) 18px,
+        var(--gold) 18px, var(--gold) 24px,
+        #1a0f0a 24px, #1a0f0a 30px,
+        var(--gold-dim) 30px, var(--gold-dim) 36px
+      );
+      border-bottom: 1px solid var(--gold);
+    }
+
+    header.app-header {
+      background: linear-gradient(180deg, #2a1310 0%, #1a0e0a 100%);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .siger-emblem {
+      width: 68px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(217, 177, 74, 0.45));
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      color: var(--gold-bright);
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .master-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ctrl-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+    }
+
+    .ctrl-pill label {
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .val-badge {
+      font-family: 'Courier New', monospace;
+      color: var(--gold-bright);
+      font-weight: bold;
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .btn {
+      border: 1px solid var(--gold-dim);
+      background: linear-gradient(180deg, #3c2419 0%, #24140e 100%);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s, border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 10px rgba(217, 177, 74, 0.25);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #d9b14a 0%, #9b731e 100%);
+      color: #1b0f07;
+      border-color: #f7d774;
+    }
+
+    .btn-crimson {
+      background: linear-gradient(180deg, #b82929 0%, #751515 100%);
+      border-color: #e25858;
+      color: #fff;
+    }
+
+    .btn-active {
+      background: linear-gradient(180deg, #e0b74f 0%, #a57a20 100%);
+      color: #190d06;
+      border-color: #fff0b3;
+      box-shadow: 0 0 12px rgba(247, 215, 116, 0.45);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    main.studio {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ================= STUDIO TRANSPORT & RECORDER ================= */
+    .studio-bar {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px;
+    }
+
+    .bar-section {
+      background: linear-gradient(180deg, rgba(44, 26, 19, 0.95), rgba(28, 17, 12, 0.95));
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff4444;
+      display: inline-block;
+    }
+
+    .is-recording .rec-dot {
+      animation: pulseRec 0.9s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 8px #ff4444; }
+      50% { opacity: 0.3; transform: scale(0.85); }
+    }
+
+    .timer-readout {
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      background: #120b08;
+      border: 1px solid rgba(217, 177, 74, 0.25);
+      padding: 5px 9px;
+      border-radius: 6px;
+      color: var(--gold-bright);
+    }
+
+    .velocity-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .vel-bar-bg {
+      width: 72px;
+      height: 8px;
+      background: #120b08;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 177, 74, 0.25);
+    }
+
+    .vel-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5ec476, #f7d774, #e0483e);
+      transition: width 0.08s ease-out;
+    }
+
+    /* ================= PANEL PARTITUR / NOTASI INTERAKTIF ================= */
+    .partitur-panel {
+      background: linear-gradient(180deg, #241610 0%, #170e0a 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-deep);
+    }
+
+    .partitur-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .partitur-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .legend-chip {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(217, 177, 74, 0.22);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .legend-chip strong {
+      color: var(--gold-bright);
+    }
+
+    .score-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold-dim) #140c08;
+    }
+
+    .measure-box {
+      flex: 0 0 auto;
+      background: rgba(14, 9, 6, 0.75);
+      border: 1px solid rgba(217, 177, 74, 0.22);
+      border-radius: 8px;
+      padding: 5px 7px;
+      min-width: 224px;
+    }
+
+    .measure-box.active-measure {
+      border-color: var(--gold-bright);
+      background: rgba(82, 42, 22, 0.45);
+    }
+
+    .measure-title {
+      font-size: 0.65rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 3px;
+    }
+
+    .note-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 2px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      min-height: 40px;
+      transition: transform 0.06s, background 0.08s;
+    }
+
+    .note-cell.beat-start {
+      background: rgba(217, 177, 74, 0.07);
+    }
+
+    .note-cell .n-main {
+      font-family: 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .note-cell .n-rest {
+      color: #6b5a45;
+      font-weight: 400;
+    }
+
+    .note-cell .n-acc {
+      font-size: 0.56rem;
+      color: var(--gold);
+      margin-top: 2px;
+      letter-spacing: -0.2px;
+      min-height: 10px;
+      white-space: nowrap;
+    }
+
+    .note-cell.is-playing {
+      background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+      border-color: #fff6cf;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 0 12px rgba(247, 215, 116, 0.8);
+    }
+
+    .note-cell.is-playing .n-main,
+    .note-cell.is-playing .n-rest,
+    .note-cell.is-playing .n-acc {
+      color: #1c0f06;
+      font-weight: 900;
+    }
+
+    /* ================= ORCHESTRA STAGE GRID ================= */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .inst-card {
+      background: linear-gradient(175deg, #2c1a13 0%, #1a0f0b 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 12px 12px;
+      box-shadow: var(--shadow-deep);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inst-card.is-muted {
+      border-color: rgba(200, 70, 70, 0.55);
+    }
+
+    .inst-card.is-solo {
+      border-color: #5ee28a;
+      box-shadow: 0 0 18px rgba(94, 226, 138, 0.18), var(--shadow-deep);
+    }
+
+    .card-gamolan { grid-column: span 8; }
+    .card-tala    { grid-column: span 4; }
+    .card-gindang { grid-column: span 3; }
+    .card-rujih   { grid-column: span 2; }
+    .card-serdam  { grid-column: span 3; }
+    .card-gambus  { grid-column: span 4; }
+
+    /* Mini Mixer Header */
+    .mixer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(217, 177, 74, 0.2);
+    }
+
+    .inst-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inst-title {
+      font-family: 'Georgia', serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .inst-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .mixer-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mix-btn {
+      border: 1px solid rgba(217, 177, 74, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .mix-btn.mute-on {
+      background: #a82424;
+      border-color: #ff6b6b;
+      color: #fff;
+    }
+
+    .mix-btn.solo-on {
+      background: #1f8a48;
+      border-color: #70f0a0;
+      color: #fff;
+    }
+
+    .mix-vol {
+      width: 58px;
+      height: 14px;
+    }
+
+    .mute-banner {
+      display: none;
+      position: absolute;
+      top: 44px;
+      right: 10px;
+      background: rgba(168, 36, 36, 0.88);
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      z-index: 6;
+      pointer-events: none;
+      letter-spacing: 0.3px;
+    }
+
+    .inst-card.is-silenced .mute-banner {
+      display: block;
+    }
+
+    /* Playable Surface Common */
+    .play-surface {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .pad-interactive {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .key-hint {
+      position: absolute;
+      font-family: 'Courier New', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: rgba(15, 9, 6, 0.78);
+      color: var(--gold-bright);
+      border: 1px solid rgba(217, 177, 74, 0.45);
+      padding: 1px 4px;
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 4;
+      transition: opacity 0.15s;
+    }
+
+    body.hide-hints .key-hint {
+      opacity: 0;
+    }
+
+    /* Ripple effect on strike */
+    .strike-ripple {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0.2);
+      border: 2px solid var(--gold-bright);
+      background: radial-gradient(circle, rgba(247, 215, 116, 0.55) 0%, transparent 70%);
+      animation: rippleOut 0.45s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: translate(-50%, -50%) scale(2.2);
+        opacity: 0;
+      }
+    }
+
+    /* ================= 1. GAMOLAN PEKHING (8 BILAH BAMBU) ================= */
+    .gamolan-rack {
+      width: 100%;
+      background: linear-gradient(180deg, #4b2517 0%, #30150c 55%, #1e0c07 100%);
+      border: 2px solid #754624;
+      border-radius: 12px;
+      padding: 14px 12px 16px;
+      position: relative;
+      box-shadow: inset 0 6px 14px rgba(0,0,0,0.65), 0 6px 14px rgba(0,0,0,0.45);
+    }
+
+    /* Tali pengikat rotan */
+    .gamolan-rack::before,
+    .gamolan-rack::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 5px;
+      background: repeating-linear-gradient(90deg, #c29548 0 6px, #6e4a17 6px 9px);
+      border-radius: 3px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .gamolan-rack::before { top: 28px; }
+    .gamolan-rack::after  { bottom: 28px; }
+
+    .gamolan-bars {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      min-height: 215px;
+    }
+
+    .bamboo-bar {
+      width: 100%;
+      border-radius: 10px 10px 14px 14px;
+      /* Tekstur serat bambu & ruas */
+      background:
+        linear-gradient(90deg,
+          rgba(70, 40, 8, 0.45) 0%,
+          rgba(255, 238, 185, 0.25) 26%,
+          rgba(255, 245, 210, 0.1) 52%,
+          rgba(60, 34, 6, 0.52) 100%),
+        repeating-linear-gradient(180deg,
+          var(--bamboo-light) 0px,
+          var(--bamboo-mid) 22px,
+          var(--bamboo-dark) 24px,
+          var(--bamboo-mid) 27px,
+          var(--bamboo-light) 55px);
+      border: 1px solid #966d29;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 250, 225, 0.5),
+        inset 0 -4px 8px rgba(40, 22, 4, 0.6),
+        0 6px 10px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px 12px;
+      transition: transform 0.06s, filter 0.08s, box-shadow 0.1s;
+    }
+
+    /* Gradasi panjang bilah bambu dari nada rendah (kiri) ke tinggi (kanan) */
+    .bamboo-bar[data-idx="0"] { height: 214px; }
+    .bamboo-bar[data-idx="1"] { height: 205px; }
+    .bamboo-bar[data-idx="2"] { height: 196px; }
+    .bamboo-bar[data-idx="3"] { height: 187px; }
+    .bamboo-bar[data-idx="4"] { height: 178px; }
+    .bamboo-bar[data-idx="5"] { height: 169px; }
+    .bamboo-bar[data-idx="6"] { height: 160px; }
+    .bamboo-bar[data-idx="7"] { height: 151px; }
+
+    .bamboo-bar .vel-guide {
+      font-size: 0.56rem;
+      color: rgba(45, 22, 4, 0.72);
+      font-weight: 700;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .bamboo-bar .note-badge {
+      background: radial-gradient(circle at 30% 30%, #4b2313, #1e0b05);
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Georgia', serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+
+    .bamboo-bar .solfege {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #2b1506;
+      text-shadow: 0 1px 0 rgba(255, 240, 200, 0.55);
+      pointer-events: none;
+    }
+
+    .bamboo-bar .key-hint {
+      bottom: 6px;
+      position: static;
+      margin-top: 2px;
+    }
+
+    .bamboo-bar.hit {
+      transform: translateY(3px) scale(0.975);
+      filter: brightness(1.22);
+      box-shadow: 0 0 18px rgba(247, 215, 116, 0.8), inset 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    .bamboo-bar.hit .note-badge {
+      background: var(--gold-bright);
+      color: #230f05;
+      border-color: #fff;
+    }
+
+    /* ================= 2. TALA (SEPASANG GONG) ================= */
+    .tala-stand {
+      width: 100%;
+      height: 100%;
+      min-height: 215px;
+      background: linear-gradient(180deg, rgba(60, 28, 16, 0.55) 0%, rgba(20, 10, 6, 0.75) 100%);
+      border-top: 8px solid #592b18;
+      border-left: 6px solid #421f11;
+      border-right: 6px solid #421f11;
+      border-radius: 10px 10px 6px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 14px 8px 10px;
+      position: relative;
+    }
+
+    .gong-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gong-pad {
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 50% 50%,
+          #fce288 0%,
+          #d19d34 15%,
+          #784f10 26%,
+          #b88424 38%,
+          #5e3b09 68%,
+          #2c1b04 94%,
+          #c99738 100%);
+      border: 3px solid #8a621c;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.7), inset 0 0 14px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, filter 0.12s, box-shadow 0.15s;
+    }
+
+    .gong-besar { width: 138px; height: 138px; }
+    .gong-kecil { width: 108px; height: 108px; }
+
+    .gong-boss {
+      width: 34%;
+      height: 34%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff0b3 0%, #d4a135 55%, #6e4b0e 100%);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.65);
+      pointer-events: none;
+    }
+
+    .gong-pad.hit {
+      transform: scale(0.96);
+      filter: brightness(1.28);
+      box-shadow: 0 0 26px rgba(247, 215, 116, 0.78), inset 0 0 12px rgba(255, 224, 130, 0.6);
+    }
+
+    .gong-label {
+      font-size: 0.74rem;
+      color: var(--gold);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ================= 3. GINDANG (GENDANG LAMPUNG) ================= */
+    .gindang-stage {
+      width: 100%;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gindang-rim {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(from 0deg, #5c3018 0deg 14deg, #3b1c0c 14deg 28deg);
+      border: 4px solid #8a5628;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.72), inset 0 0 14px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .gindang-rim.hit-tak {
+      box-shadow: 0 0 22px rgba(247, 215, 116, 0.85), inset 0 0 14px rgba(255,255,255,0.4);
+      transform: scale(0.98);
+    }
+
+    .gindang-tak-label {
+      position: absolute;
+      top: 7px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.8px;
+      pointer-events: none;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .gindang-head {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 38%, #f2e2bd 0%, #d4ba85 55%, #9d7e4a 92%, #594121 100%);
+      border: 3px solid #3c210e;
+      box-shadow: inset 0 4px 12px rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: transform 0.06s, filter 0.08s;
+    }
+
+    .gindang-head.hit-dung {
+      transform: scale(0.94);
+      filter: brightness(1.16);
+      box-shadow: 0 0 20px rgba(247, 215, 116, 0.75), inset 0 0 15px rgba(143, 29, 29, 0.35);
+    }
+
+    .gindang-head span {
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: #361d0b;
+      pointer-events: none;
+    }
+
+    .gindang-head small {
+      font-size: 0.6rem;
+      color: #693f1d;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* ================= 4. RUJIH (SIMBAL KUNINGAN) ================= */
+    .rujih-pad {
+      width: 100%;
+      min-height: 170px;
+      background: radial-gradient(circle at 50% 45%, rgba(143, 29, 29, 0.25), rgba(0,0,0,0.25));
+      border: 1px dashed rgba(217, 177, 74, 0.25);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.06s;
+    }
+
+    .cymbals-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 128px;
+      height: 98px;
+      pointer-events: none;
+    }
+
+    .cymbal-disc {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: conic-gradient(from 40deg, #fce79c, #ba8623, #f9dc7a, #8d6112, #fce79c);
+      border: 2px solid #f7d774;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.65);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease-out;
+    }
+
+    .cymbal-disc::after {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #a82424 0%, #5e1010 100%);
+      border: 2px solid var(--gold);
+    }
+
+    .cymbal-left  { transform: translateX(10px) rotate(-10deg); }
+    .cymbal-right { transform: translateX(-10px) rotate(10deg); }
+
+    .rujih-pad.hit .cymbal-left  { transform: translateX(18px) rotate(2deg) scale(1.04); filter: brightness(1.3); }
+    .rujih-pad.hit .cymbal-right { transform: translateX(-18px) rotate(-2deg) scale(1.04); filter: brightness(1.3); }
+    .rujih-pad.hit { box-shadow: inset 0 0 24px rgba(247, 215, 116, 0.35); }
+
+    .rujih-caption {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    /* ================= 5. SERDAM (SULING BAMBU LAMPUNG) ================= */
+    .serdam-body {
+      width: 100%;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .flute-tube {
+      width: 100%;
+      padding: 14px 12px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #e3c278 0%, #bd9240 42%, #755017 100%);
+      border: 2px solid #8a621f;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.6), inset 0 3px 5px rgba(255,248,215,0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 6px;
+      position: relative;
+    }
+
+    .flute-tube::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: #4e310a;
+      border-radius: 4px;
+    }
+
+    .serdam-hole {
+      width: 44px;
+      height: 52px;
+      border-radius: 22px;
+      background: radial-gradient(circle at 50% 40%, #3d210d 0%, #140903 85%);
+      border: 2px solid #f0cb6c;
+      color: var(--gold-bright);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.85), 0 2px 5px rgba(0,0,0,0.4);
+      transition: transform 0.08s, box-shadow 0.1s, border-color 0.1s;
+    }
+
+    .serdam-hole strong {
+      font-size: 0.9rem;
+      font-family: 'Georgia', serif;
+      pointer-events: none;
+    }
+
+    .serdam-hole span {
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .serdam-hole.active {
+      background: radial-gradient(circle at 50% 40%, #f7d774 0%, #a16f18 90%);
+      color: #1c0d04;
+      border-color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 18px rgba(247, 215, 116, 0.9);
+    }
+
+    .serdam-hole.active span {
+      color: #2b1506;
+      font-weight: 800;
+    }
+
+    .serdam-tip {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ================= 6. GAMBUS LUNIK (4 DAWAI PETIK) ================= */
+    .gambus-box {
+      width: 100%;
+      min-height: 165px;
+      background: radial-gradient(ellipse at 65% 50%, #5c2a16 0%, #331409 65%, #1d0a04 100%);
+      border: 2px solid #7d4a26;
+      border-radius: 16px 46px 46px 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.7), 0 6px 14px rgba(0,0,0,0.5);
+    }
+
+    /* Soundhole rosette dekoratif */
+    .gambus-rosette {
+      position: absolute;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #110602 0%, #1c0b04 62%, #d9b14a 66%, #45210e 74%, #d9b14a 82%, transparent 86%);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .gambus-strings {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .gambus-string-pad {
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(217, 177, 74, 0.16);
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      gap: 8px;
+      transition: background 0.08s;
+    }
+
+    .string-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      min-width: 44px;
+      background: rgba(20, 10, 5, 0.8);
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(217, 177, 74, 0.35);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .string-wire {
+      flex: 1;
+      height: 3px;
+      background: linear-gradient(180deg, #fff5cf 0%, #c9a24b 60%, #6e521b 100%);
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      pointer-events: none;
+      transition: transform 0.05s;
+    }
+
+    .gambus-string-pad[data-s="0"] .string-wire { height: 4px; }
+    .gambus-string-pad[data-s="3"] .string-wire { height: 2px; }
+
+    .gambus-string-pad.plucked {
+      background: rgba(217, 177, 74, 0.2);
+      border-color: var(--gold-bright);
+    }
+
+    .gambus-string-pad.plucked .string-wire {
+      background: #fff;
+      box-shadow: 0 0 12px var(--gold-bright);
+      animation: stringVibrate 0.28s linear;
+    }
+
+    @keyframes stringVibrate {
+      0%, 100% { transform: translateY(0); }
+      20% { transform: translateY(-2.5px); }
+      40% { transform: translateY(2.5px); }
+      60% { transform: translateY(-1.5px); }
+      80% { transform: translateY(1.5px); }
+    }
+
+    .gambus-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .strum-btn {
+      padding: 4px 12px;
+      font-size: 0.72rem;
+    }
+
+    /* ================= FOOTER CHEATSHEET ================= */
+    footer.app-footer {
+      text-align: center;
+      padding: 12px 16px 22px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(217, 177, 74, 0.16);
+      background: rgba(12, 7, 5, 0.8);
+    }
+
+    .kbd-map {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .kbd-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(217,177,74,0.2);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .kbd-item b {
+      color: var(--gold-bright);
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 1120px) {
+      .studio-bar { grid-template-columns: 1fr; }
+      .card-gamolan { grid-column: span 12; }
+      .card-tala    { grid-column: span 6; }
+      .card-gindang { grid-column: span 6; }
+      .card-rujih   { grid-column: span 4; }
+      .card-serdam  { grid-column: span 4; }
+      .card-gambus  { grid-column: span 4; }
+    }
+
+    @media (max-width: 780px) {
+      .card-tala, .card-gindang, .card-rujih, .card-serdam, .card-gambus {
+        grid-column: span 6;
+      }
+      .card-gambus { grid-column: span 12; }
+      .gamolan-bars { gap: 5px; min-height: 180px; }
+      .bamboo-bar[data-idx="0"] { height: 178px; }
+      .bamboo-bar[data-idx="1"] { height: 171px; }
+      .bamboo-bar[data-idx="2"] { height: 164px; }
+      .bamboo-bar[data-idx="3"] { height: 157px; }
+      .bamboo-bar[data-idx="4"] { height: 150px; }
+      .bamboo-bar[data-idx="5"] { height: 143px; }
+      .bamboo-bar[data-idx="6"] { height: 136px; }
+      .bamboo-bar[data-idx="7"] { height: 129px; }
+      .bamboo-bar .note-badge { width: 28px; height: 28px; font-size: 0.9rem; }
+      .gong-besar { width: 108px; height: 108px; }
+      .gong-kecil { width: 86px; height: 86px; }
+    }
+
+    @media (max-width: 520px) {
+      .card-tala, .card-gindang, .card-rujih, .card-serdam, .card-gambus {
+        grid-column: span 12;
+      }
+      header.app-header { padding: 10px 12px; }
+      main.studio { padding: 10px 10px 20px; }
+      .bamboo-bar .vel-guide { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tapis-border"></div>
+
+  <header class="app-header">
+    <div class="brand">
+      <!-- Ornamen Siger Lampung SVG -->
+      <svg class="siger-emblem" viewBox="0 0 120 74" xmlns="http://www.w3.org/2000/svg" aria-label="Siger Lampung">
+        <defs>
+          <linearGradient id="sigerGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0a6"/>
+            <stop offset="45%" stop-color="#e3b647"/>
+            <stop offset="100%" stop-color="#8c6216"/>
+          </linearGradient>
+        </defs>
+        <path d="M8,62 Q60,50 112,62 L106,68 Q60,57 14,68 Z" fill="#8f1d1d" stroke="#f7d774" stroke-width="1.5"/>
+        <path d="M12,60 L6,36 L20,46 L22,24 L34,42 L40,14 L49,38 L60,6 L71,38 L80,14 L86,42 L98,24 L100,46 L114,36 L108,60 Q60,48 12,60 Z"
+              fill="url(#sigerGold)" stroke="#472a07" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="60" cy="40" r="4.5" fill="#9e1e1e" stroke="#fff0a6" stroke-width="1"/>
+        <circle cx="43" cy="44" r="3" fill="#9e1e1e" stroke="#fff0a6" stroke-width="1"/>
+        <circle cx="77" cy="44" r="3" fill="#9e1e1e" stroke="#fff0a6" stroke-width="1"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Orkestra Gamolan Pekhing (Cetik)</h1>
+        <p>Simulasi Ansambel Musik Tradisional Lampung &bull; Multi-Touch &amp; Web Audio</p>
+      </div>
+    </div>
+
+    <div class="master-controls">
+      <div class="ctrl-pill" title="Mengatur sensitivitas & kekuatan pukulan global">
+        <label for="masterVelocity">Sensitivitas Pukulan</label>
+        <input id="masterVelocity" type="range" min="30" max="150" value="100" />
+        <span id="masterVelVal" class="val-badge">100%</span>
+      </div>
+
+      <div class="ctrl-pill">
+        <label for="masterVolume">Master Vol</label>
+        <input id="masterVolume" type="range" min="0" max="100" value="85" />
+        <span id="masterVolVal" class="val-badge">85%</span>
+      </div>
+
+      <button id="toggleHintsBtn" class="btn" title="Tampilkan / Sembunyikan Label Tombol Keyboard">
+        ⌨️ Label Key
+      </button>
+    </div>
+  </header>
+
+  <main class="studio">
+
+    <!-- PANEL KONTROL DEMO, TEMPO, VELOCITY METER & RECORDER -->
+    <section class="studio-bar">
+      <!-- Demo Musik & Tempo -->
+      <div class="bar-section">
+        <div class="section-label">
+          <span>🎵 Demo: Tabuh Tari Bedana</span>
+        </div>
+        <div class="btn-group">
+          <button id="btnDemoPlay" class="btn btn-gold">▶ Putar Demo</button>
+          <button id="btnDemoStop" class="btn" disabled>⏹ Berhenti</button>
+          <div class="ctrl-pill" style="padding: 4px 9px;">
+            <label for="bpmSlider">Tempo</label>
+            <input id="bpmSlider" type="range" min="60" max="160" value="108" style="width: 78px;" />
+            <span id="bpmVal" class="val-badge">108</span>
+            <span style="font-size:0.7rem;color:var(--text-muted);">BPM</span>
+          </div>
+        </div>
+        <div class="velocity-meter-wrap" title="Kekuatan pukulan terakhir (atas/tengah = Forte, pinggir/bawah = Piano)">
+          <span>Dinamika: <strong id="dynLabel" style="color:var(--gold-bright);">—</strong></span>
+          <div class="vel-bar-bg"><div id="velBarFill" class="vel-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <!-- Perekam Audio Internal (MediaRecorder) -->
+      <div class="bar-section">
+        <div class="section-label">
+          <span class="rec-dot"></span>
+          <span id="recStatusText">Perekam Orkestra</span>
+        </div>
+        <div class="btn-group">
+          <button id="btnRecStart" class="btn btn-crimson">● Rekam</button>
+          <button id="btnRecStop" class="btn" disabled>⏹ Berhenti</button>
+          <button id="btnRecPlay" class="btn" disabled>▶ Putar Ulang</button>
+          <button id="btnDownloadWav" class="btn" disabled title="Unduh rekaman jernih format WAV">⬇ .WAV</button>
+          <button id="btnDownloadWebm" class="btn" disabled title="Unduh rekaman asli format WEBM">⬇ .WEBM</button>
+          <span id="recTimer" class="timer-readout">00:00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL PARTITUR / NOTASI ANGKA INTERAKTIF -->
+    <section class="partitur-panel">
+      <div class="partitur-header">
+        <div class="section-label">🎼 Partitur Interaktif — Aransemen Tari Bedana (1 = D Pentatonis Lampung)</div>
+        <div class="partitur-legend">
+          <span class="legend-chip"><strong>1-3'</strong> Gamolan</span>
+          <span class="legend-chip"><strong>G1/G2</strong> Gong Besar/Kecil</span>
+          <span class="legend-chip"><strong>D/T</strong> Gindang Dung/Tak</span>
+          <span class="legend-chip"><strong>R</strong> Rujih</span>
+          <span class="legend-chip"><strong>S</strong> Serdam</span>
+          <span class="legend-chip"><strong>B</strong> Gambus</span>
+        </div>
+      </div>
+      <div id="scoreScroller" class="score-scroller"></div>
+    </section>
+
+    <!-- PANGGUNG ANSAMBEL INSTRUMEN -->
+    <section class="stage-grid">
+
+      <!-- 1. GAMOLAN PEKHING / CETIK -->
+      <article id="card-gamolan" class="inst-card card-gamolan">
+        <div class="mute-banner">🔇 MUTED (Visual Tetap Aktif)</div>
+        <div class="mixer-bar">
+          <div class="inst-title-wrap">
+            <span class="inst-title">🎍 Gamolan Pekhing (Cetik)</span>
+            <span class="inst-sub">8 Bilah Bambu Pentatonis &bull; Pukul atas/tengah (Keras) &ndash; bawah (Lembut)</span>
+          </div>
+          <div class="mixer-ctrls">
+            <button class="mix-btn" data-mute="gamolan" title="Mute / Diamkan Instrumen">M</button>
+            <button class="mix-btn" data-solo="gamolan" title="Solo Instrumen Ini">S</button>
+            <input class="mix-vol" type="range" min="0" max="100" value="95" data-vol="gamolan" title="Volume Gamolan" />
+          </div>
+        </div>
+        <div class="play-surface">
+          <div class="gamolan-rack">
+            <div id="gamolanBars" class="gamolan-bars"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. TALA (SEPASANG GONG) -->
+      <article id="card-tala" class="inst-card card-tala">
+        <div class="mute-banner">🔇 MUTED (Visual Tetap Aktif)</div>
+        <div class="mixer-bar">
+          <div class="inst-title-wrap">
+            <span class="inst-title">🥁 Tala (Sepasang Gong)</span>
+            <span class="inst-sub">Dengung Perunggu FM Synthesis</span>
+          </div>
+          <div class="mixer-ctrls">
+            <button class="mix-btn" data-mute="tala" title="Mute Tala">M</button>
+            <button class="mix-btn" data-solo="tala" title="Solo Tala">S</button>
+            <input class="mix-vol" type="range" min="0" max="100" value="90" data-vol="tala" title="Volume Tala" />
+          </div>
+        </div>
+        <div class="play-surface">
+          <div class="tala-stand">
+            <div class="gong-wrap">
+              <div id="gong-0" class="gong-pad gong-besar pad-interactive" data-inst="tala" data-idx="0">
+                <div class="gong-boss"></div>
+                <span class="key-hint" style="bottom:6px;right:8px;">Z</span>
+              </div>
+              <div class="gong-label">Gong Besar (D2)</div>
+            </div>
+            <div class="gong-wrap">
+              <div id="gong-1" class="gong-pad gong-kecil pad-interactive" data-inst="tala" data-idx="1">
+                <div class="gong-boss"></div>
+                <span class="key-hint" style="bottom:6px;right:8px;">X</span>
+              </div>
+              <div class="gong-label">Gong Sedang (A2)</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. GINDANG (GENDANG LAMPUNG) -->
+      <article id="card-gindang" class="inst-card card-gindang">
+        <div class="mute-banner">🔇 MUTED (Visual Tetap Aktif)</div>
+        <div class="mixer-bar">
+          <div class="inst-title-wrap">
+            <span class="inst-title">🪘 Gindang Lampung</span>
+            <span class="inst-sub">Tepi: Tak &bull; Tengah: Dung</span>
+          </div>
+          <div class="mixer-ctrls">
+            <button class="mix-btn" data-mute="gindang" title="Mute Gindang">M</button>
+            <button class="mix-btn" data-solo="gindang" title="Solo Gindang">S</button>
+            <input class="mix-vol" type="range" min="0" max="100" value="90" data-vol="gindang" title="Volume Gindang" />
+          </div>
+        </div>
+        <div class="play-surface">
+          <div class="gindang-stage">
+            <div id="gindang-tak" class="gindang-rim pad-interactive" data-inst="gindang" data-idx="1">
+              <span class="gindang-tak-label">TAK (TEPI)</span>
+              <span class="key-hint" style="top:8px;right:12px;">V</span>
+              <div id="gindang-dung" class="gindang-head pad-interactive" data-inst="gindang" data-idx="0">
+                <span>DUNG</span>
+                <small>Tengah</small>
+                <span class="key-hint" style="bottom:6px;">C</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. RUJIH (SIMBAL KUNINGAN) -->
+      <article id="card-rujih" class="inst-card card-rujih">
+        <div class="mute-banner">🔇 MUTED (Visual Tetap Aktif)</div>
+        <div class="mixer-bar">
+          <div class="inst-title-wrap">
+            <span class="inst-title">✨ Rujih</span>
+            <span class="inst-sub">Simbal Kuningan</span>
+          </div>
+          <div class="mixer-ctrls">
+            <button class="mix-btn" data-mute="rujih" title="Mute Rujih">M</button>
+            <button class="mix-btn" data-solo="rujih" title="Solo Rujih">S</button>
+            <input class="mix-vol" type="range" min="0" max="100" value="75" data-vol="rujih" title="Volume Rujih" />
+          </div>
+        </div>
+        <div class="play-surface">
+          <div id="rujih-pad" class="rujih-pad pad-interactive" data-inst="rujih" data-idx="0">
+            <div class="cymbals-pair">
+              <div class="cymbal-disc cymbal-left"></div>
+              <div class="cymbal-disc cymbal-right"></div>
+            </div>
+            <div class="rujih-caption">Sentuh / Ketuk Simbal</div>
+            <span class="key-hint" style="bottom:8px;right:8px;">B</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. SERDAM (SULING BAMBU LAMPUNG) -->
+      <article id="card-serdam" class="inst-card card-serdam">
+        <div class="mute-banner">🔇 MUTED (Visual Tetap Aktif)</div>
+        <div class="mixer-bar">
+          <div class="inst-title-wrap">
+            <span class="inst-title">🪈 Serdam (Suling Bambu)</span>
+            <span class="inst-sub">Pengaya Melodi &bull; Tekan &amp; Tahan</span>
+          </div>
+          <div class="mixer-ctrls">
+            <button class="mix-btn" data-mute="serdam" title="Mute Serdam">M</button>
+            <button class="mix-btn" data-solo="serdam" title="Solo Serdam">S</button>
+            <input class="mix-vol" type="range" min="0" max="100" value="75" data-vol="serdam" title="Volume Serdam" />
+          </div>
+        </div>
+        <div class="play-surface">
+          <div class="serdam-body">
+            <div id="serdamTube" class="flute-tube"></div>
+            <div class="serdam-tip">Tahan lubang nada untuk meniup panjang dengan vibrato bambu</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. GAMBUS LUNIK (4 DAWAI PETIK) -->
+      <article id="card-gambus" class="inst-card card-gambus">
+        <div class="mute-banner">🔇 MUTED (Visual Tetap Aktif)</div>
+        <div class="mixer-bar">
+          <div class="inst-title-wrap">
+            <span class="inst-title">🪕 Gambus Lunik (Petik)</span>
+            <span class="inst-sub">4 Dawai Harmoni Melayu-Lampung</span>
+          </div>
+          <div class="mixer-ctrls">
+            <button class="mix-btn" data-mute="gambus" title="Mute Gambus">M</button>
+            <button class="mix-btn" data-solo="gambus" title="Solo Gambus">S</button>
+            <input class="mix-vol" type="range" min="0" max="100" value="80" data-vol="gambus" title="Volume Gambus" />
+          </div>
+        </div>
+        <div class="play-surface">
+          <div class="gambus-box">
+            <div class="gambus-rosette"></div>
+            <div id="gambusStrings" class="gambus-strings"></div>
+            <div class="gambus-footer">
+              <span style="font-size:0.68rem;color:var(--text-muted);">Petik tiap dawai atau sapu akor:</span>
+              <button id="btnStrumGambus" class="btn btn-gold strum-btn">⚡ Petik Semua [Y]</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>
+      <strong>Panduan Pintasan Keyboard (Bisa Dimainkan Bersamaan):</strong>
+      &bull; Dukungan penuh <em>Multi-Touch</em> untuk Layar Sentuh / Tablet / IFP
+    </div>
+    <div class="kbd-map">
+      <span class="kbd-item"><b>A S D F G H J K</b> atau <b>1–8</b>: Gamolan</span>
+      <span class="kbd-item"><b>Z / X</b>: Tala Gong Besar / Kecil</span>
+      <span class="kbd-item"><b>C / V</b>: Gindang Dung / Tak</span>
+      <span class="kbd-item"><b>B</b>: Rujih Simbal</span>
+      <span class="kbd-item"><b>Q W E R T</b>: Serdam (Tahan)</span>
+      <span class="kbd-item"><b>U I O P</b> &amp; <b>Y</b>: Gambus Lunik</span>
+      <span class="kbd-item"><b>Spasi</b>: Putar / Jeda Demo</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ==========================================================================
+         1. DATA TANGGA NADA & KONFIGURASI ANSAMBEL LAMPUNG
+         ========================================================================== */
+      // Skala Pentatonis Gamolan Pekhing (1 = D4)
+      const GAMOLAN_NOTES = [
+        { idx: 0, num: "1",  sol: "Do",  freq: 293.66, keys: ["A", "1"] },
+        { idx: 1, num: "2",  sol: "Re",  freq: 329.63, keys: ["S", "2"] },
+        { idx: 2, num: "3",  sol: "Mi",  freq: 369.99, keys: ["D", "3"] },
+        { idx: 3, num: "5",  sol: "Sol", freq: 440.00, keys: ["F", "4"] },
+        { idx: 4, num: "6",  sol: "La",  freq: 493.88, keys: ["G", "5"] },
+        { idx: 5, num: "1'", sol: "Do'", freq: 587.33, keys: ["H", "6"] },
+        { idx: 6, num: "2'", sol: "Re'", freq: 659.25, keys: ["J", "7"] },
+        { idx: 7, num: "3'", sol: "Mi'", freq: 739.99, keys: ["K", "8"] }
+      ];
+
+      // Serdam (Suling Bambu Lampung - oktav manis D5..B5)
+      const SERDAM_NOTES = [
+        { idx: 0, num: "1", sol: "Do",  freq: 587.33, key: "Q" },
+        { idx: 1, num: "2", sol: "Re",  freq: 659.25, key: "W" },
+        { idx: 2, num: "3", sol: "Mi",  freq: 739.99, key: "E" },
+        { idx: 3, num: "5", sol: "Sol", freq: 880.00, key: "R" },
+        { idx: 4, num: "6", sol: "La",  freq: 987.77, key: "T" }
+      ];
+
+      // Gambus Lunik (4 dawai harmoni D Mayor: A3, D4, F#4, A4)
+      const GAMBUS_STRINGS = [
+        { idx: 0, label: "5. (A3)", freq: 220.00, key: "U" },
+        { idx: 1, label: "1  (D4)", freq: 293.66, key: "I" },
+        { idx: 2, label: "3  (F#4)",freq: 369.99, key: "O" },
+        { idx: 3, label: "5  (A4)", freq: 440.00, key: "P" }
+      ];
+
+      // Tala (Sepasang Gong)
+      const TALA_FREQS = [73.42, 110.00]; // D2 & A2
+
+      const INSTRUMENTS = ["gamolan", "tala", "gindang", "rujih", "serdam", "gambus"];
+
+      /* ==========================================================================
+         2. AUDIO ENGINE (WEB AUDIO API MURNI + BUS MIXER + RECORDER DEST)
+         ========================================================================== */
+      let audioCtx = null;
+      let masterGain = null;
+      let compressor = null;
+      let mediaStreamDest = null;
+      let noiseBuffer = null;
+
+      const instState = {};
+      INSTRUMENTS.forEach(id => {
+        instState[id] = {
+          muted: false,
+          solo: false,
+          volume: id === "gamolan" ? 0.95 : (id === "tala" || id === "gindang" ? 0.9 : (id === "gambus" ? 0.8 : 0.75)),
+          bus: null
+        };
+      });
+
+      let masterVolumeValue = 0.85;
+      let masterVelocityScale = 1.0;
+
+      function createNoiseBuffer(ctx) {
+        const bufferSize = ctx.sampleRate * 2;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      async function ensureAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = masterVolumeValue;
+
+          compressor = audioCtx.createDynamicsCompressor();
+          compressor.threshold.value = -14;
+          compressor.knee.value = 18;
+          compressor.ratio.value = 6;
+          compressor.attack.value = 0.003;
+          compressor.release.value = 0.2;
+
+          mediaStreamDest = audioCtx.createMediaStreamDestination();
+
+          masterGain.connect(compressor);
+          compressor.connect(audioCtx.destination);
+          compressor.connect(mediaStreamDest);
+
+          noiseBuffer = createNoiseBuffer(audioCtx);
+
+          INSTRUMENTS.forEach(id => {
+            const g = audioCtx.createGain();
+            g.gain.value = instState[id].volume;
+            g.connect(masterGain);
+            instState[id].bus = g;
+          });
+          updateAllBusGains();
+        }
+        if (audioCtx.state === "suspended") {
+          await audioCtx.resume();
+        }
+      }
+
+      function isAnySoloActive() {
+        return INSTRUMENTS.some(id => instState[id].solo);
+      }
+
+      function isInstrumentSilenced(id) {
+        const anySolo = isAnySoloActive();
+        return instState[id].muted || (anySolo && !instState[id].solo);
+      }
+
+      function updateAllBusGains() {
+        const anySolo = isAnySoloActive();
+        INSTRUMENTS.forEach(id => {
+          const st = instState[id];
+          const silenced = st.muted || (anySolo && !st.solo);
+          const card = document.getElementById(`card-${id}`);
+          if (card) {
+            card.classList.toggle("is-muted", st.muted);
+            card.classList.toggle("is-solo", st.solo);
+            card.classList.toggle("is-silenced", silenced);
+          }
+          if (st.bus && audioCtx) {
+            const target = silenced ? 0 : st.volume;
+            st.bus.gain.setTargetAtTime(target, audioCtx.currentTime, 0.012);
+          }
+        });
+      }
+
+      /* ==========================================================================
+         3. SINTESIS SUARA REALISTIS PER INSTRUMEN
+         ========================================================================== */
+
+      // A. GAMOLAN PEKHING: Resonansi bilah bambu berongga + pukulan kayu
+      function synthGamolan(idx, velocity = 0.85, when = null) {
+        if (!audioCtx || isInstrumentSilenced("gamolan")) return;
+        const t = when ?? audioCtx.currentTime;
+        const note = GAMOLAN_NOTES[idx];
+        const freq = note.freq;
+        const vel = Math.max(0.1, Math.min(1.0, velocity));
+        const decay = 1.05 - idx * 0.055; // Bilah pendek decay lebih cepat
+
+        const out = audioCtx.createGain();
+        out.gain.setValueAtTime(0.0001, t);
+        out.gain.linearRampToValueAtTime(vel * 0.72, t + 0.004);
+        out.gain.exponentialRampToValueAtTime(0.0008, t + decay);
+
+        // Resonansi rongga bambu
+        const bodyFilter = audioCtx.createBiquadFilter();
+        bodyFilter.type = "lowpass";
+        bodyFilter.frequency.setValueAtTime(freq * (4.5 + vel * 2.5), t);
+        bodyFilter.frequency.exponentialRampToValueAtTime(freq * 1.7, t + 0.28);
+        bodyFilter.Q.value = 1.6;
+
+        out.connect(bodyFilter);
+        bodyFilter.connect(instState.gamolan.bus);
+
+        // Nada dasar dengan sedikit pitch-drop khas pukulan bilah
+        const osc1 = audioCtx.createOscillator();
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq * 1.016, t);
+        osc1.frequency.exponentialRampToValueAtTime(freq, t + 0.015);
+        osc1.connect(out);
+        osc1.start(t);
+        osc1.stop(t + decay + 0.05);
+
+        // Karakter hangat bambu (triangle)
+        const osc2 = audioCtx.createOscillator();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq, t);
+        const osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.setValueAtTime(0.35 * vel, t);
+        osc2Gain.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(out);
+        osc2.start(t);
+        osc2.stop(t + 0.36);
+
+        // Harmonik bilah (~2.02x)
+        const over = audioCtx.createOscillator();
+        over.type = "sine";
+        over.frequency.setValueAtTime(freq * 2.02, t);
+        const overGain = audioCtx.createGain();
+        overGain.gain.setValueAtTime(0.24 * vel, t);
+        overGain.gain.exponentialRampToValueAtTime(0.0008, t + 0.14);
+        over.connect(overGain);
+        overGain.connect(instState.gamolan.bus);
+        over.start(t);
+        over.stop(t + 0.16);
+
+        // Transien ketukan pemukul kayu/bambu
+        const knock = audioCtx.createBufferSource();
+        knock.buffer = noiseBuffer;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(Math.min(3400, freq * 2.8), t);
+        bp.Q.value = 2.6;
+        const kGain = audioCtx.createGain();
+        kGain.gain.setValueAtTime(0.32 * vel, t);
+        kGain.gain.exponentialRampToValueAtTime(0.001, t + 0.022);
+        knock.connect(bp);
+        bp.connect(kGain);
+        kGain.connect(instState.gamolan.bus);
+        knock.start(t);
+        knock.stop(t + 0.03);
+      }
+
+      // B. TALA (GONG): FM Synthesis dengung logam perunggu panjang + efek ombak
+      function synthTala(idx, velocity = 0.85, when = null) {
+        if (!audioCtx || isInstrumentSilenced("tala")) return;
+        const t = when ?? audioCtx.currentTime;
+        const freq = TALA_FREQS[idx];
+        const vel = Math.max(0.12, Math.min(1.0, velocity));
+        const dur = idx === 0 ? 4.4 : 3.1;
+
+        const masterGong = audioCtx.createGain();
+        masterGong.gain.setValueAtTime(0.0001, t);
+        masterGong.gain.linearRampToValueAtTime(vel * 0.85, t + 0.025);
+        masterGong.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+        // Ombak (amplitudo berdenyut lembut khas gong Nusantara)
+        const ombakLfo = audioCtx.createOscillator();
+        ombakLfo.frequency.value = idx === 0 ? 3.2 : 4.1;
+        const ombakDepth = audioCtx.createGain();
+        ombakDepth.gain.value = 0.16;
+        ombakLfo.connect(ombakDepth);
+        ombakDepth.connect(masterGong.gain);
+        ombakLfo.start(t);
+        ombakLfo.stop(t + dur + 0.1);
+
+        masterGong.connect(instState.tala.bus);
+
+        // FM Carrier + Modulator rasio logam inhermonik
+        const carrier = audioCtx.createOscillator();
+        carrier.type = "sine";
+        carrier.frequency.setValueAtTime(freq, t);
+
+        const modulator = audioCtx.createOscillator();
+        modulator.type = "sine";
+        modulator.frequency.setValueAtTime(freq * 1.414, t);
+
+        const modIndex = audioCtx.createGain();
+        modIndex.gain.setValueAtTime(freq * (1.7 + vel * 1.1), t);
+        modIndex.gain.exponentialRampToValueAtTime(freq * 0.12, t + 1.35);
+
+        modulator.connect(modIndex);
+        modIndex.connect(carrier.frequency);
+        carrier.connect(masterGong);
+
+        carrier.start(t);
+        modulator.start(t);
+        carrier.stop(t + dur + 0.1);
+        modulator.stop(t + dur + 0.1);
+
+        // Parsial perunggu tambahan (shimmer)
+        [1.006, 1.98, 2.51, 3.18].forEach((ratio, pIdx) => {
+          const pOsc = audioCtx.createOscillator();
+          pOsc.type = "sine";
+          pOsc.frequency.setValueAtTime(freq * ratio, t);
+          const pGain = audioCtx.createGain();
+          const pLevel = (pIdx === 0 ? 0.55 : 0.22 / (pIdx + 0.5)) * vel;
+          const pDur = pIdx === 0 ? dur : dur * 0.45;
+          pGain.gain.setValueAtTime(pLevel, t);
+          pGain.gain.exponentialRampToValueAtTime(0.0008, t + pDur);
+          pOsc.connect(pGain);
+          pGain.connect(instState.tala.bus);
+          pOsc.start(t);
+          pOsc.stop(t + pDur + 0.05);
+        });
+      }
+
+      // C. GINDANG (GENDANG): 0 = Dung (tengah bass), 1 = Tak (tepi tajam)
+      function synthGindang(idx, velocity = 0.85, when = null) {
+        if (!audioCtx || isInstrumentSilenced("gindang")) return;
+        const t = when ?? audioCtx.currentTime;
+        const vel = Math.max(0.12, Math.min(1.0, velocity));
+
+        if (idx === 0) {
+          // DUNG (Tengah - dentuman membran bass)
+          const osc = audioCtx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(175 + vel * 25, t);
+          osc.frequency.exponentialRampToValueAtTime(64, t + 0.075);
+          osc.frequency.exponentialRampToValueAtTime(56, t + 0.35);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(vel * 0.95, t + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+
+          osc.connect(gain);
+          gain.connect(instState.gindang.bus);
+          osc.start(t);
+          osc.stop(t + 0.48);
+
+          // Body membran kedua
+          const warm = audioCtx.createOscillator();
+          warm.type = "triangle";
+          warm.frequency.setValueAtTime(240, t);
+          warm.frequency.exponentialRampToValueAtTime(102, t + 0.06);
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.value = 460;
+          const wGain = audioCtx.createGain();
+          wGain.gain.setValueAtTime(vel * 0.38, t);
+          wGain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          warm.connect(lp);
+          lp.connect(wGain);
+          wGain.connect(instState.gindang.bus);
+          warm.start(t);
+          warm.stop(t + 0.16);
+        } else {
+          // TAK (Tepi - tamparan kulit tajam bernada tinggi)
+          const osc = audioCtx.createOscillator();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(490 + vel * 60, t);
+          osc.frequency.exponentialRampToValueAtTime(235, t + 0.032);
+
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(vel * 0.72, t + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(gain);
+          gain.connect(instState.gindang.bus);
+          osc.start(t);
+          osc.stop(t + 0.16);
+
+          // Derau tamparan kulit (slap)
+          const slap = audioCtx.createBufferSource();
+          slap.buffer = noiseBuffer;
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2350, t);
+          bp.Q.value = 1.4;
+          const sGain = audioCtx.createGain();
+          sGain.gain.setValueAtTime(vel * 0.58, t);
+          sGain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+          slap.connect(bp);
+          bp.connect(sGain);
+          sGain.connect(instState.gindang.bus);
+          slap.start(t);
+          slap.stop(t + 0.09);
+        }
+      }
+
+      // D. RUJIH (SIMBAL KUNINGAN): Gemerincing logam nyaring berlayer
+      function synthRujih(velocity = 0.85, when = null) {
+        if (!audioCtx || isInstrumentSilenced("rujih")) return;
+        const t = when ?? audioCtx.currentTime;
+        const vel = Math.max(0.12, Math.min(1.0, velocity));
+
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(3600, t);
+
+        const peak = audioCtx.createBiquadFilter();
+        peak.type = "peaking";
+        peak.frequency.value = 6400;
+        peak.gain.value = 5;
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.001, t);
+        env.gain.linearRampToValueAtTime(vel * 0.42, t + 0.003);
+        env.gain.exponentialRampToValueAtTime(vel * 0.14, t + 0.16);
+        env.gain.exponentialRampToValueAtTime(0.0008, t + 0.72);
+
+        hp.connect(peak);
+        peak.connect(env);
+        env.connect(instState.rujih.bus);
+
+        // Klaster osilator metalik inhermonik
+        const ratios = [1.0, 1.34, 1.69, 2.14, 2.57, 3.11];
+        ratios.forEach(r => {
+          const osc = audioCtx.createOscillator();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(980 * r, t);
+          const g = audioCtx.createGain();
+          g.gain.value = 0.14;
+          osc.connect(g);
+          g.connect(hp);
+          osc.start(t);
+          osc.stop(t + 0.75);
+        });
+
+        // Desis logam putih
+        const shimmer = audioCtx.createBufferSource();
+        shimmer.buffer = noiseBuffer;
+        const nHp = audioCtx.createBiquadFilter();
+        nHp.type = "highpass";
+        nHp.frequency.setValueAtTime(5200, t);
+        const nGain = audioCtx.createGain();
+        nGain.gain.setValueAtTime(vel * 0.45, t);
+        nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+        shimmer.connect(nHp);
+        nHp.connect(nGain);
+        nGain.connect(instState.rujih.bus);
+        shimmer.start(t);
+        shimmer.stop(t + 0.6);
+      }
+
+      // E. SERDAM (SULING BAMBU): Gelombang lembut + napas + vibrato
+      function startSerdamVoice(idx, velocity = 0.8, when = null, fixedDuration = null) {
+        if (!audioCtx || isInstrumentSilenced("serdam")) return null;
+        const t = when ?? audioCtx.currentTime;
+        const freq = SERDAM_NOTES[idx].freq;
+        const vel = Math.max(0.15, Math.min(1.0, velocity));
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(vel * 0.38, t + 0.055);
+
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(2200, t);
+        env.connect(lp);
+        lp.connect(instState.serdam.bus);
+
+        const oscMain = audioCtx.createOscillator();
+        oscMain.type = "sine";
+        oscMain.frequency.setValueAtTime(freq, t);
+
+        const oscHarm = audioCtx.createOscillator();
+        oscHarm.type = "sine";
+        oscHarm.frequency.setValueAtTime(freq * 2, t);
+        const harmGain = audioCtx.createGain();
+        harmGain.gain.value = 0.15;
+
+        // Vibrato LFO halus (masuk bertahap)
+        const vib = audioCtx.createOscillator();
+        vib.frequency.setValueAtTime(5.2, t);
+        const vibDepth = audioCtx.createGain();
+        vibDepth.gain.setValueAtTime(0.5, t);
+        vibDepth.gain.linearRampToValueAtTime(freq * 0.0085, t + 0.25);
+
+        vib.connect(vibDepth);
+        vibDepth.connect(oscMain.frequency);
+        vibDepth.connect(oscHarm.frequency);
+
+        oscMain.connect(env);
+        oscHarm.connect(harmGain);
+        harmGain.connect(env);
+
+        // Tekstur embusan angin bambu
+        const breath = audioCtx.createBufferSource();
+        breath.buffer = noiseBuffer;
+        breath.loop = true;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.setValueAtTime(freq * 1.4, t);
+        bp.Q.value = 3.8;
+        const bGain = audioCtx.createGain();
+        bGain.gain.value = 0.065;
+        breath.connect(bp);
+        bp.connect(bGain);
+        bGain.connect(env);
+
+        oscMain.start(t);
+        oscHarm.start(t);
+        vib.start(t);
+        breath.start(t);
+
+        let stopped = false;
+        const startedAt = t;
+
+        const stopFn = (stopTime = null) => {
+          if (stopped || !audioCtx) return;
+          stopped = true;
+          const now = audioCtx.currentTime;
+          // Minimal sustain 190ms agar ketukan cepat tetap merdu
+          const releaseStart = stopTime ?? Math.max(now, startedAt + 0.19);
+          const releaseEnd = releaseStart + 0.22;
+
+          env.gain.cancelScheduledValues(releaseStart);
+          env.gain.setValueAtTime(Math.max(0.001, vel * 0.36), releaseStart);
+          env.gain.exponentialRampToValueAtTime(0.0005, releaseEnd);
+
+          oscMain.stop(releaseEnd + 0.04);
+          oscHarm.stop(releaseEnd + 0.04);
+          vib.stop(releaseEnd + 0.04);
+          breath.stop(releaseEnd + 0.04);
+        };
+
+        if (fixedDuration !== null) {
+          stopFn(t + fixedDuration);
+        }
+        return stopFn;
+      }
+
+      // F. GAMBUS LUNIK (4 DAWAI PETIK): Double-string oud/gambus Melayu-Lampung
+      function synthGambus(idx, velocity = 0.85, when = null) {
+        if (!audioCtx || isInstrumentSilenced("gambus")) return;
+        const t = when ?? audioCtx.currentTime;
+        const freq = GAMBUS_STRINGS[idx].freq;
+        const vel = Math.max(0.12, Math.min(1.0, velocity));
+        const dur = 1.35;
+
+        const pluckFilter = audioCtx.createBiquadFilter();
+        pluckFilter.type = "lowpass";
+        pluckFilter.frequency.setValueAtTime(freq * (5.5 + vel * 3.0), t);
+        pluckFilter.frequency.exponentialRampToValueAtTime(freq * 1.4, t + 0.36);
+        pluckFilter.Q.value = 1.7;
+
+        const bodyBoost = audioCtx.createBiquadFilter();
+        bodyBoost.type = "peaking";
+        bodyBoost.frequency.value = 280;
+        bodyBoost.gain.value = 4.5;
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(vel * 0.5, t + 0.005);
+        env.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+
+        pluckFilter.connect(bodyBoost);
+        bodyBoost.connect(env);
+        env.connect(instState.gambus.bus);
+
+        // Sepasang senar sedikit detune (ciri khas dawai gambus ganda)
+        const oscA = audioCtx.createOscillator();
+        oscA.type = "sawtooth";
+        oscA.frequency.setValueAtTime(freq, t);
+
+        const oscB = audioCtx.createOscillator();
+        oscB.type = "triangle";
+        oscB.frequency.setValueAtTime(freq * 1.0035, t);
+
+        oscA.connect(pluckFilter);
+        oscB.connect(pluckFilter);
+        oscA.start(t);
+        oscB.start(t);
+        oscA.stop(t + dur + 0.05);
+        oscB.stop(t + dur + 0.05);
+      }
+
+      /* ==========================================================================
+         4. PEMBANGUN ANTARMUKA DINAMIS & EFEK VISUAL + VELOCITY
+         ========================================================================== */
+      const gamolanBarsEl = document.getElementById("gamolanBars");
+      const serdamTubeEl  = document.getElementById("serdamTube");
+      const gambusStrEl   = document.getElementById("gambusStrings");
+      const velBarFill    = document.getElementById("velBarFill");
+      const dynLabel      = document.getElementById("dynLabel");
+
+      const gamolanEls = [];
+      GAMOLAN_NOTES.forEach(n => {
+        const bar = document.createElement("div");
+        bar.className = "bamboo-bar pad-interactive";
+        bar.dataset.inst = "gamolan";
+        bar.dataset.idx = n.idx;
+        bar.innerHTML = `
+          <span class="vel-guide">Forte</span>
+          <div class="note-badge">${n.num}</div>
+          <span class="solfege">${n.sol}</span>
+          <span class="key-hint">${n.keys[0]}/${n.keys[1]}</span>
+        `;
+        gamolanBarsEl.appendChild(bar);
+        gamolanEls.push(bar);
+      });
+
+      const serdamEls = [];
+      SERDAM_NOTES.forEach(n => {
+        const hole = document.createElement("div");
+        hole.className = "serdam-hole pad-interactive";
+        hole.dataset.inst = "serdam";
+        hole.dataset.idx = n.idx;
+        hole.innerHTML = `
+          <strong>${n.num}</strong>
+          <span>${n.sol}</span>
+          <span class="key-hint" style="top:-10px;right:-6px;">${n.key}</span>
+        `;
+        serdamTubeEl.appendChild(hole);
+        serdamEls.push(hole);
+      });
+
+      const gambusEls = [];
+      GAMBUS_STRINGS.forEach(s => {
+        const pad = document.createElement("div");
+        pad.className = "gambus-string-pad pad-interactive";
+        pad.dataset.inst = "gambus";
+        pad.dataset.s = s.idx;
+        pad.dataset.idx = s.idx;
+        pad.innerHTML = `
+          <span class="string-label">${s.label}</span>
+          <div class="string-wire"></div>
+          <span class="key-hint" style="position:static;">${s.key}</span>
+        `;
+        gambusStrEl.appendChild(pad);
+        gambusEls.push(pad);
+      });
+
+      // Hitung velocity berdasarkan posisi vertikal sentuhan/klik:
+      // Bagian atas/tengah = keras (forte ~0.9-1.0), bagian pinggir/bawah = lembut (piano ~0.25-0.55)
+      function computeVelocity(el, clientY) {
+        let baseVel = 0.85;
+        if (el && typeof clientY === "number") {
+          const rect = el.getBoundingClientRect();
+          if (rect.height > 0) {
+            const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+            if (relY <= 0.5) {
+              // Atas -> Tengah: 0.90 .. 1.00 (Forte)
+              baseVel = 0.92 + Math.sin((relY / 0.5) * Math.PI) * 0.08;
+            } else {
+              // Tengah -> Bawah: turun halus ke 0.24 (Piano)
+              baseVel = 0.92 - ((relY - 0.5) / 0.5) * 0.68;
+            }
+          }
+        }
+        return Math.max(0.15, Math.min(1.0, baseVel * masterVelocityScale));
+      }
+
+      function updateVelocityMeter(vel) {
+        const pct = Math.round(vel * 100);
+        velBarFill.style.width = pct + "%";
+        if (vel >= 0.8) dynLabel.textContent = "ff / f (Keras)";
+        else if (vel >= 0.52) dynLabel.textContent = "mf (Sedang)";
+        else dynLabel.textContent = "p (Lembut)";
+      }
+
+      function spawnRipple(el, clientX, clientY, vel) {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const x = typeof clientX === "number" ? clientX - rect.left : rect.width / 2;
+        const y = typeof clientY === "number" ? clientY - rect.top : rect.height / 2;
+        const size = 28 + vel * 46;
+
+        const rip = document.createElement("span");
+        rip.className = "strike-ripple";
+        rip.style.left = `${x}px`;
+        rip.style.top = `${y}px`;
+        rip.style.width = `${size}px`;
+        rip.style.height = `${size}px`;
+        rip.style.opacity = String(0.45 + vel * 0.55);
+        el.appendChild(rip);
+        setTimeout(() => rip.remove(), 460);
+      }
+
+      function flashClass(el, cls, ms = 140) {
+        if (!el) return;
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+        clearTimeout(el._flashTimer);
+        el._flashTimer = setTimeout(() => el.classList.remove(cls), ms);
+      }
+
+      // Pemicu terpadu Audio + Visual (dipakai baik oleh interaksi user maupun Demo)
+      function triggerInstrumentVisual(inst, idx, vel = 0.85, clientX = null, clientY = null) {
+        if (inst === "gamolan") {
+          const el = gamolanEls[idx];
+          flashClass(el, "hit", 160);
+          spawnRipple(el, clientX, clientY, vel);
+        } else if (inst === "tala") {
+          const el = document.getElementById(`gong-${idx}`);
+          flashClass(el, "hit", 360);
+          spawnRipple(el, clientX, clientY, vel);
+        } else if (inst === "gindang") {
+          const el = idx === 0 ? document.getElementById("gindang-dung") : document.getElementById("gindang-tak");
+          flashClass(el, idx === 0 ? "hit-dung" : "hit-tak", 150);
+          spawnRipple(el, clientX, clientY, vel);
+        } else if (inst === "rujih") {
+          const el = document.getElementById("rujih-pad");
+          flashClass(el, "hit", 180);
+          spawnRipple(el, clientX, clientY, vel);
+        } else if (inst === "gambus") {
+          const el = gambusEls[idx];
+          flashClass(el, "plucked", 260);
+          spawnRipple(el, clientX, clientY, vel);
+        } else if (inst === "serdam") {
+          const el = serdamEls[idx];
+          flashClass(el, "active", 320);
+        }
+      }
+
+      async function playPercussiveOrPluck(inst, idx, vel = 0.85, clientX = null, clientY = null) {
+        await ensureAudio();
+        updateVelocityMeter(vel);
+        triggerInstrumentVisual(inst, idx, vel, clientX, clientY);
+        if (inst === "gamolan") synthGamolan(idx, vel);
+        else if (inst === "tala") synthTala(idx, vel);
+        else if (inst === "gindang") synthGindang(idx, vel);
+        else if (inst === "rujih") synthRujih(vel);
+        else if (inst === "gambus") synthGambus(idx, vel);
+      }
+
+      /* ==========================================================================
+         5. MULTI-TOUCH POINTER HANDLERS & KEYBOARD SHORTCUTS
+         ========================================================================== */
+      const activeSerdamPointers = new Map(); // pointerId -> { idx, stopFn }
+
+      document.addEventListener("pointerdown", async (e) => {
+        const pad = e.target.closest(".pad-interactive");
+        if (!pad) return;
+        e.preventDefault();
+        e.stopPropagation();
+
+        const inst = pad.dataset.inst;
+        const idx = parseInt(pad.dataset.idx, 10);
+        const vel = computeVelocity(pad, e.clientY);
+
+        if (inst === "serdam") {
+          await ensureAudio();
+          updateVelocityMeter(vel);
+          pad.classList.add("active");
+          spawnRipple(pad, e.clientX, e.clientY, vel);
+          const stopFn = startSerdamVoice(idx, vel);
+          activeSerdamPointers.set(e.pointerId, { idx, stopFn, pad });
+        } else {
+          playPercussiveOrPluck(inst, idx, vel, e.clientX, e.clientY);
+        }
+      }, { passive: false });
+
+      function releaseSerdamPointer(pointerId) {
+        const entry = activeSerdamPointers.get(pointerId);
+        if (!entry) return;
+        activeSerdamPointers.delete(pointerId);
+        if (entry.stopFn) entry.stopFn();
+        // Cek apakah ada jari lain di lubang sama
+        let stillHeld = false;
+        activeSerdamPointers.forEach(v => { if (v.idx === entry.idx) stillHeld = true; });
+        if (!stillHeld && entry.pad) {
+          entry.pad.classList.remove("active");
+        }
+      }
+
+      window.addEventListener("pointerup", (e) => releaseSerdamPointer(e.pointerId));
+      window.addEventListener("pointercancel", (e) => releaseSerdamPointer(e.pointerId));
+
+      // Tombol Strum Gambus Lunik
+      async function strumGambus(vel = 0.88) {
+        await ensureAudio();
+        const now = audioCtx.currentTime;
+        GAMBUS_STRINGS.forEach((s, i) => {
+          const delay = i * 0.032;
+          synthGambus(i, vel, now + delay);
+          setTimeout(() => triggerInstrumentVisual("gambus", i, vel), delay * 1000);
+        });
+        updateVelocityMeter(vel);
+      }
+
+      document.getElementById("btnStrumGambus").addEventListener("click", () => {
+        strumGambus(0.9 * masterVelocityScale);
+      });
+
+      // Keyboard Shortcuts (Multi-key simultan)
+      const activeSerdamKeys = new Map(); // key -> { idx, stopFn }
+      const heldKeys = new Set();
+
+      window.addEventListener("keydown", async (e) => {
+        if (e.repeat) return;
+        if (e.target && (e.target.tagName === "INPUT" && e.target.type !== "range")) return;
+
+        const k = e.key.toUpperCase();
+        if (heldKeys.has(k)) return;
+        heldKeys.add(k);
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          toggleDemo();
+          return;
+        }
+
+        const vel = Math.min(1.0, 0.88 * masterVelocityScale);
+
+        // Gamolan (A-K atau 1-8)
+        const gIdx = GAMOLAN_NOTES.findIndex(n => n.keys.includes(k));
+        if (gIdx !== -1) {
+          playPercussiveOrPluck("gamolan", gIdx, vel);
+          return;
+        }
+
+        // Tala
+        if (k === "Z") { playPercussiveOrPluck("tala", 0, vel); return; }
+        if (k === "X") { playPercussiveOrPluck("tala", 1, vel); return; }
+
+        // Gindang
+        if (k === "C") { playPercussiveOrPluck("gindang", 0, vel); return; }
+        if (k === "V") { playPercussiveOrPluck("gindang", 1, vel); return; }
+
+        // Rujih
+        if (k === "B") { playPercussiveOrPluck("rujih", 0, vel); return; }
+
+        // Gambus
+        const bIdx = GAMBUS_STRINGS.findIndex(s => s.key === k);
+        if (bIdx !== -1) { playPercussiveOrPluck("gambus", bIdx, vel); return; }
+        if (k === "Y") { strumGambus(vel); return; }
+
+        // Serdam (hold)
+        const sIdx = SERDAM_NOTES.findIndex(s => s.key === k);
+        if (sIdx !== -1) {
+          await ensureAudio();
+          updateVelocityMeter(vel);
+          serdamEls[sIdx].classList.add("active");
+          const stopFn = startSerdamVoice(sIdx, vel);
+          activeSerdamKeys.set(k, { idx: sIdx, stopFn });
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        const k = e.key.toUpperCase();
+        heldKeys.delete(k);
+        const entry = activeSerdamKeys.get(k);
+        if (entry) {
+          activeSerdamKeys.delete(k);
+          if (entry.stopFn) entry.stopFn();
+          serdamEls[entry.idx].classList.remove("active");
+        }
+      });
+
+      /* ==========================================================================
+         6. KONTROL MIXER MUTE / SOLO / VOLUME & MASTER
+         ========================================================================== */
+      document.querySelectorAll("[data-mute]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.mute;
+          instState[id].muted = !instState[id].muted;
+          btn.classList.toggle("mute-on", instState[id].muted);
+          updateAllBusGains();
+        });
+      });
+
+      document.querySelectorAll("[data-solo]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.solo;
+          instState[id].solo = !instState[id].solo;
+          btn.classList.toggle("solo-on", instState[id].solo);
+          updateAllBusGains();
+        });
+      });
+
+      document.querySelectorAll("[data-vol]").forEach(slider => {
+        slider.addEventListener("input", () => {
+          const id = slider.dataset.vol;
+          instState[id].volume = slider.value / 100;
+          updateAllBusGains();
+        });
+      });
+
+      document.getElementById("masterVolume").addEventListener("input", (e) => {
+        masterVolumeValue = e.target.value / 100;
+        document.getElementById("masterVolVal").textContent = e.target.value + "%";
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(masterVolumeValue, audioCtx.currentTime, 0.015);
+        }
+      });
+
+      document.getElementById("masterVelocity").addEventListener("input", (e) => {
+        masterVelocityScale = e.target.value / 100;
+        document.getElementById("masterVelVal").textContent = e.target.value + "%";
+      });
+
+      const toggleHintsBtn = document.getElementById("toggleHintsBtn");
+      toggleHintsBtn.addEventListener("click", () => {
+        document.body.classList.toggle("hide-hints");
+        const hidden = document.body.classList.contains("hide-hints");
+        toggleHintsBtn.textContent = hidden ? "⌨️ Tampilkan Key" : "⌨️ Label Key";
+      });
+
+      /* ==========================================================================
+         7. ARANSEMEN DEMO TRADISIONAL LAMPUNG ("TARI BEDANA") & PARTITUR
+         ========================================================================== */
+      // 16 Birama x 8 subdivisi (ketukan seperdelapan: 1, 1+, 2, 2+, 3, 3+, 4, 4+)
+      // Indeks Gamolan: 0=1, 1=2, 2=3, 3=5, 4=6, 5=1', 6=2', 7=3', -1=diam
+      const BEDANA_MELODY = [
+        // Bagian A: Buka / Intro Anggun (Birama 1-4)
+        [0, -1, 2, -1, 3, 4, 3, -1],
+        [2, -1, 1,  2, 0, -1, -1, -1],
+        [3, -1, 4, -1, 5, 4, 3, -1],
+        [2,  3, 1,  2, 0, -1, 3, -1],
+        // Bagian B: Tabuh Bedana Lincah (Birama 5-12)
+        [5, -1, 6,  5, 7, -1, 6, 5],
+        [4, -1, 5,  4, 3, -1, 2, -1],
+        [5,  6, 7,  6, 5, 4, 3, -1],
+        [2,  3, 4,  3, 2, -1, 0, -1],
+        [0,  2, 3,  4, 3, 2, 1, -1],
+        [3,  4, 5,  6, 5, -1, 3, -1],
+        [7, -1, 6,  5, 6, 5, 4, 3],
+        [4,  5, 3,  4, 2, 3, 0, -1],
+        // Bagian C: Klimaks & Penutup Siklus (Birama 13-16)
+        [5, -1, 5,  6, 7, -1, 6, 5],
+        [4,  5, 4,  3, 2, 3, 1, -1],
+        [0,  2, 3,  4, 5, 6, 7, -1],
+        [6,  5, 4,  3, 2, 1, 0, -1]
+      ];
+
+      // Menyusun 128 langkah terstruktur untuk seluruh ansambel
+      const DEMO_STEPS = [];
+      for (let m = 0; m < BEDANA_MELODY.length; m++) {
+        for (let s = 0; s < 8; s++) {
+          const gNote = BEDANA_MELODY[m][s];
+          // Tala Gong: Besar di awal birama 1,5,9,13; Kecil di awal birama 3,7,11,15
+          let tala = null;
+          if (s === 0 && m % 4 === 0) tala = 0; // Gong Besar
+          else if (s === 0 && m % 4 === 2) tala = 1; // Gong Kecil
+
+          // Gindang Pola Bedana: D - T T D D T T
+          let gindang = null;
+          let gindangVel = 0.8;
+          if (s === 0)      { gindang = 0; gindangVel = 0.92; } // Dung
+          else if (s === 2) { gindang = 1; gindangVel = 0.78; } // Tak
+          else if (s === 3) { gindang = 1; gindangVel = 0.62; } // Tak
+          else if (s === 4) { gindang = 0; gindangVel = 0.85; } // Dung
+          else if (s === 5) { gindang = 0; gindangVel = 0.56; } // Dung lembut
+          else if (s === 6) { gindang = 1; gindangVel = 0.86; } // Tak
+          else if (s === 7 && m >= 4) { gindang = 1; gindangVel = 0.52; } // Tak
+
+          // Rujih Simbal: aksen pukulan gong & ketukan 1, 3 di bagian B/C
+          let rujih = false;
+          if (tala !== null) rujih = true;
+          else if (m >= 4 && (s === 0 || s === 4)) rujih = true;
+
+          // Gambus Lunik: arpeggio harmonis D mayor pada ketukan
+          let gambus = null;
+          if (s === 0) gambus = 0;      // A3
+          else if (s === 2) gambus = 1; // D4
+          else if (s === 4) gambus = 2; // F#4
+          else if (s === 6) gambus = 3; // A4
+
+          // Serdam: pengaya melodi lembut pada jeda frasa
+          let serdam = null;
+          if (s === 4) {
+            if (m === 1) serdam = 3;       // Sol
+            else if (m === 5) serdam = 2;  // Mi
+            else if (m === 7) serdam = 0;  // Do
+            else if (m === 9) serdam = 3;  // Sol
+            else if (m === 11) serdam = 0; // Do
+            else if (m === 14) serdam = 4; // La
+            else if (m === 15) serdam = 0; // Do
+          }
+
+          DEMO_STEPS.push({
+            measure: m,
+            sub: s,
+            gamolan: gNote,
+            tala,
+            gindang,
+            gindangVel,
+            rujih,
+            gambus,
+            serdam
+          });
+        }
+      }
+
+      // Render Partitur Interaktif ke DOM
+      const scoreScroller = document.getElementById("scoreScroller");
+      const measureBoxes = [];
+      const noteCells = [];
+
+      for (let m = 0; m < 16; m++) {
+        const box = document.createElement("div");
+        box.className = "measure-box";
+        const sectionTag = m < 4 ? "Buka" : (m < 12 ? "Bedana" : "Penutup");
+        box.innerHTML = `
+          <div class="measure-title">
+            <span>Birama ${m + 1}</span>
+            <span>${sectionTag}</span>
+          </div>
+          <div class="steps-row"></div>
+        `;
+        const row = box.querySelector(".steps-row");
+
+        for (let s = 0; s < 8; s++) {
+          const step = DEMO_STEPS[m * 8 + s];
+          const cell = document.createElement("div");
+          cell.className = "note-cell" + (s % 2 === 0 ? " beat-start" : "");
+
+          const mainText = step.gamolan >= 0 ? GAMOLAN_NOTES[step.gamolan].num : "·";
+          const mainCls = step.gamolan >= 0 ? "n-main" : "n-main n-rest";
+
+          const accTokens = [];
+          if (step.tala === 0) accTokens.push("G1");
+          if (step.tala === 1) accTokens.push("G2");
+          if (step.gindang === 0) accTokens.push("D");
+          if (step.gindang === 1) accTokens.push("T");
+          if (step.rujih) accTokens.push("R");
+          if (step.serdam !== null) accTokens.push("S");
+          if (step.gambus !== null && step.tala === null) accTokens.push("B");
+
+          cell.innerHTML = `
+            <span class="${mainCls}">${mainText}</span>
+            <span class="n-acc">${accTokens.slice(0, 3).join("")}</span>
+          `;
+          row.appendChild(cell);
+          noteCells.push(cell);
+        }
+        scoreScroller.appendChild(box);
+        measureBoxes.push(box);
+      }
+
+      // Lookahead Scheduler untuk Demo Presisi Tinggi
+      let demoPlaying = false;
+      let demoBpm = 108;
+      let currentStep = 0;
+      let nextNoteTime = 0;
+      let schedulerId = null;
+      const visualTimeouts = [];
+
+      const btnDemoPlay = document.getElementById("btnDemoPlay");
+      const btnDemoStop = document.getElementById("btnDemoStop");
+      const bpmSlider   = document.getElementById("bpmSlider");
+      const bpmVal      = document.getElementById("bpmVal");
+
+      bpmSlider.addEventListener("input", () => {
+        demoBpm = parseInt(bpmSlider.value, 10);
+        bpmVal.textContent = demoBpm;
+      });
+
+      function highlightPartiturStep(stepIdx) {
+        noteCells.forEach(c => c.classList.remove("is-playing"));
+        measureBoxes.forEach(b => b.classList.remove("active-measure"));
+
+        const cell = noteCells[stepIdx];
+        const mIdx = Math.floor(stepIdx / 8);
+        const mBox = measureBoxes[mIdx];
+
+        if (cell) cell.classList.add("is-playing");
+        if (mBox) {
+          mBox.classList.add("active-measure");
+          // Auto-scroll lembut mengikuti birama aktif
+          const targetLeft = mBox.offsetLeft - scoreScroller.clientWidth / 2 + mBox.clientWidth / 2;
+          scoreScroller.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+      }
+
+      function scheduleDemoStep(stepIdx, time) {
+        const st = DEMO_STEPS[stepIdx];
+        const eighthDur = (60 / demoBpm) / 2;
+        const gVel = Math.min(1.0, (st.sub % 2 === 0 ? 0.92 : 0.76) * masterVelocityScale);
+
+        // 1. Jadwalkan Audio Web Audio API (otomatis hormati Mute/Solo!)
+        if (st.gamolan >= 0) synthGamolan(st.gamolan, gVel, time);
+        if (st.tala !== null) synthTala(st.tala, 0.92, time);
+        if (st.gindang !== null) synthGindang(st.gindang, st.gindangVel * masterVelocityScale, time);
+        if (st.rujih) synthRujih(st.tala !== null ? 0.85 : 0.45, time);
+        if (st.gambus !== null) synthGambus(st.gambus, 0.65, time);
+        if (st.serdam !== null) startSerdamVoice(st.serdam, 0.72, time, eighthDur * 3.2);
+
+        // 2. Jadwalkan Visual (TETAP berjalan walau instrumen di-MUTE untuk latihan mandiri!)
+        const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+        const tid = setTimeout(() => {
+          if (!demoPlaying) return;
+          highlightPartiturStep(stepIdx);
+
+          if (st.gamolan >= 0) triggerInstrumentVisual("gamolan", st.gamolan, gVel);
+          if (st.tala !== null) triggerInstrumentVisual("tala", st.tala, 0.92);
+          if (st.gindang !== null) triggerInstrumentVisual("gindang", st.gindang, st.gindangVel);
+          if (st.rujih) triggerInstrumentVisual("rujih", 0, 0.7);
+          if (st.gambus !== null) triggerInstrumentVisual("gambus", st.gambus, 0.65);
+          if (st.serdam !== null) {
+            const hole = serdamEls[st.serdam];
+            if (hole) flashClass(hole, "active", Math.round(eighthDur * 3000));
+          }
+        }, delayMs);
+        visualTimeouts.push(tid);
+      }
+
+      function schedulerTick() {
+        const lookahead = 0.11; // 110ms
+        while (nextNoteTime < audioCtx.currentTime + lookahead) {
+          scheduleDemoStep(currentStep, nextNoteTime);
+          const eighthDur = (60 / demoBpm) / 2;
+          nextNoteTime += eighthDur;
+          currentStep = (currentStep + 1) % DEMO_STEPS.length;
+        }
+      }
+
+      async function startDemo() {
+        await ensureAudio();
+        if (demoPlaying) return;
+        demoPlaying = true;
+        nextNoteTime = audioCtx.currentTime + 0.05;
+        schedulerId = setInterval(schedulerTick, 25);
+        btnDemoPlay.textContent = "⏸ Jeda Demo";
+        btnDemoPlay.classList.add("btn-active");
+        btnDemoStop.disabled = false;
+      }
+
+      function pauseDemo() {
+        demoPlaying = false;
+        clearInterval(schedulerId);
+        schedulerId = null;
+        while (visualTimeouts.length) clearTimeout(visualTimeouts.pop());
+        btnDemoPlay.textContent = "▶ Lanjut Demo";
+        btnDemoPlay.classList.remove("btn-active");
+      }
+
+      function stopDemo() {
+        pauseDemo();
+        currentStep = 0;
+        btnDemoPlay.textContent = "▶ Putar Demo";
+        btnDemoStop.disabled = true;
+        noteCells.forEach(c => c.classList.remove("is-playing"));
+        measureBoxes.forEach(b => b.classList.remove("active-measure"));
+        scoreScroller.scrollTo({ left: 0, behavior: "smooth" });
+      }
+
+      function toggleDemo() {
+        if (demoPlaying) pauseDemo();
+        else startDemo();
+      }
+
+      btnDemoPlay.addEventListener("click", toggleDemo);
+      btnDemoStop.addEventListener("click", stopDemo);
+
+      /* ==========================================================================
+         8. MODE REKAM, PUTAR ULANG & UNDUH AUDIO (.WAV / .WEBM)
+         ========================================================================== */
+      const btnRecStart    = document.getElementById("btnRecStart");
+      const btnRecStop     = document.getElementById("btnRecStop");
+      const btnRecPlay     = document.getElementById("btnRecPlay");
+      const btnDownloadWav = document.getElementById("btnDownloadWav");
+      const btnDownloadWebm= document.getElementById("btnDownloadWebm");
+      const recTimer       = document.getElementById("recTimer");
+      const recStatusText  = document.getElementById("recStatusText");
+
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recordedBlob = null;
+      let recordedUrl = null;
+      let playbackAudio = null;
+      let recStartTime = 0;
+      let recTimerInterval = null;
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(Math.floor(sec % 60)).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function getSupportedMimeType() {
+        if (typeof MediaRecorder === "undefined") return "";
+        const types = [
+          "audio/webm;codecs=opus",
+          "audio/webm",
+          "audio/ogg;codecs=opus",
+          "audio/mp4"
+        ];
+        return types.find(t => MediaRecorder.isTypeSupported(t)) || "";
+      }
+
+      btnRecStart.addEventListener("click", async () => {
+        await ensureAudio();
+        if (typeof MediaRecorder === "undefined" || !mediaStreamDest) {
+          alert("Browser Anda tidak mendukung MediaRecorder API untuk merekam audio.");
+          return;
+        }
+
+        if (playbackAudio && !playbackAudio.paused) {
+          playbackAudio.pause();
+        }
+        if (recordedUrl) {
+          URL.revokeObjectURL(recordedUrl);
+          recordedUrl = null;
+        }
+
+        recordedChunks = [];
+        const mimeType = getSupportedMimeType();
+        try {
+          mediaRecorder = mimeType
+            ? new MediaRecorder(mediaStreamDest.stream, { mimeType })
+            : new MediaRecorder(mediaStreamDest.stream);
+        } catch (err) {
+          mediaRecorder = new MediaRecorder(mediaStreamDest.stream);
+        }
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          recordedBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+          recordedUrl = URL.createObjectURL(recordedBlob);
+
+          btnRecPlay.disabled = false;
+          btnDownloadWav.disabled = false;
+          btnDownloadWebm.disabled = false;
+          recStatusText.textContent = "Rekaman Siap";
+        };
+
+        mediaRecorder.start(100);
+        recStartTime = Date.now();
+        recTimer.textContent = "00:00";
+        recTimerInterval = setInterval(() => {
+          recTimer.textContent = formatTime((Date.now() - recStartTime) / 1000);
+        }, 250);
+
+        btnRecStart.disabled = true;
+        btnRecStop.disabled = false;
+        btnRecPlay.disabled = true;
+        btnDownloadWav.disabled = true;
+        btnDownloadWebm.disabled = true;
+        btnRecStart.parentElement.parentElement.classList.add("is-recording");
+        recStatusText.textContent = "Merekam Internal...";
+      });
+
+      btnRecStop.addEventListener("click", () => {
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          mediaRecorder.stop();
+        }
+        clearInterval(recTimerInterval);
+        btnRecStart.disabled = false;
+        btnRecStop.disabled = true;
+        btnRecStart.parentElement.parentElement.classList.remove("is-recording");
+      });
+
+      btnRecPlay.addEventListener("click", () => {
+        if (!recordedUrl) return;
+        if (playbackAudio && !playbackAudio.paused) {
+          playbackAudio.pause();
+          playbackAudio.currentTime = 0;
+          btnRecPlay.textContent = "▶ Putar Ulang";
+          btnRecPlay.classList.remove("btn-active");
+          return;
+        }
+
+        playbackAudio = new Audio(recordedUrl);
+        btnRecPlay.textContent = "⏸ Hentikan Putar";
+        btnRecPlay.classList.add("btn-active");
+
+        playbackAudio.onended = () => {
+          btnRecPlay.textContent = "▶ Putar Ulang";
+          btnRecPlay.classList.remove("btn-active");
+        };
+        playbackAudio.play();
+      });
+
+      function triggerDownload(blob, filename) {
+        const a = document.createElement("a");
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      // Encoder PCM WAV 16-bit murni dari AudioBuffer
+      function audioBufferToWav(buffer) {
+        const numChannels = buffer.numberOfChannels;
+        const sampleRate = buffer.sampleRate;
+        const length = buffer.length * numChannels * 2;
+        const arrayBuffer = new ArrayBuffer(44 + length);
+        const view = new DataView(arrayBuffer);
+
+        function writeString(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeString(0, "RIFF");
+        view.setUint32(4, 36 + length, true);
+        writeString(8, "WAVE");
+        writeString(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true); // PCM
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numChannels * 2, true);
+        view.setUint16(32, numChannels * 2, true);
+        view.setUint16(34, 16, true);
+        writeString(36, "data");
+        view.setUint32(40, length, true);
+
+        const channels = [];
+        for (let c = 0; c < numChannels; c++) {
+          channels.push(buffer.getChannelData(c));
+        }
+
+        let offset = 44;
+        for (let i = 0; i < buffer.length; i++) {
+          for (let c = 0; c < numChannels; c++) {
+            const sample = Math.max(-1, Math.min(1, channels[c][i]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+            offset += 2;
+          }
+        }
+        return new Blob([view], { type: "audio/wav" });
+      }
+
+      btnDownloadWav.addEventListener("click", async () => {
+        if (!recordedBlob) return;
+        await ensureAudio();
+        const oldLabel = btnDownloadWav.textContent;
+        btnDownloadWav.textContent = "⏳ Mengonversi...";
+        btnDownloadWav.disabled = true;
+        try {
+          const ab = await recordedBlob.arrayBuffer();
+          const decoded = await audioCtx.decodeAudioData(ab);
+          const wavBlob = audioBufferToWav(decoded);
+          triggerDownload(wavBlob, `orkestra-gamolan-lampung-${Date.now()}.wav`);
+        } catch (err) {
+          // Fallback ke format asli bila codec tidak dapat didekode browser
+          triggerDownload(recordedBlob, `orkestra-gamolan-lampung-${Date.now()}.webm`);
+        } finally {
+          btnDownloadWav.textContent = oldLabel;
+          btnDownloadWav.disabled = false;
+        }
+      });
+
+      btnDownloadWebm.addEventListener("click", () => {
+        if (!recordedBlob) return;
+        const ext = recordedBlob.type.includes("ogg") ? "ogg" : (recordedBlob.type.includes("mp4") ? "m4a" : "webm");
+        triggerDownload(recordedBlob, `orkestra-gamolan-lampung-${Date.now()}.${ext}`);
+      });
+
+    })();
+  </script>
+</body>
+</html>
