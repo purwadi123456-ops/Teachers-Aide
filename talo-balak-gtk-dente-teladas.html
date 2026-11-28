@@ -1,0 +1,3250 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Alat Musik Virtual Talo Balak oleh GTK DENTE TELADAS KABUPATEN TULANG BAWANG</title>
+  <style>
+    :root {
+      --bg-dark: #16070a;
+      --bg-panel: #250d12;
+      --bg-card: #311218;
+      --border-gold: #c9962c;
+      --gold-bright: #f7d774;
+      --gold-soft: #e0b84c;
+      --text-main: #fdf5e6;
+      --text-muted: #d6bfa9;
+      --crimson: #8f1d2c;
+
+      /* Warna Peran Pemain 1 - 6 */
+      --p1-color: #f59e0b;
+      --p2-color: #10b981;
+      --p3-color: #fb7185;
+      --p4-color: #38bdf8;
+      --p5-color: #c084fc;
+      --p6-color: #fb923c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top center, #3b121b 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Motif Garis Tapis Lampung */
+    .tapis-stripe {
+      height: 8px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #c9962c 0px, #c9962c 18px,
+        #7a121f 18px, #7a121f 30px,
+        #f7d774 30px, #f7d774 36px,
+        #1f090d 36px, #1f090d 48px
+      );
+      border-bottom: 1px solid rgba(247, 215, 116, 0.45);
+    }
+
+    .app-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 12px 28px;
+    }
+
+    /* HEADER DENGAN LOGO KABUPATEN TULANG BAWANG */
+    .app-header {
+      background: linear-gradient(135deg, rgba(64, 18, 28, 0.95), rgba(32, 9, 14, 0.98));
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 320px;
+    }
+
+    .tuba-logo-wrap {
+      flex-shrink: 0;
+      width: 64px;
+      height: 74px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tuba-logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: clamp(1.02rem, 2.5vw, 1.45rem);
+      line-height: 1.25;
+      color: var(--gold-bright);
+      letter-spacing: 0.2px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
+
+    .brand-title p {
+      margin: 4px 0 0;
+      font-size: clamp(0.76rem, 1.9vw, 0.9rem);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(224, 184, 76, 0.4);
+      color: var(--text-main);
+    }
+
+    .touch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #64748b;
+      transition: background 0.12s, transform 0.12s;
+    }
+
+    .touch-dot.active {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      transform: scale(1.25);
+    }
+
+    .live-note-feed {
+      min-width: 175px;
+      color: var(--gold-bright);
+    }
+
+    /* PANEL KONTROL MODE, VELOCITY & REKAM */
+    .control-bar {
+      background: var(--bg-panel);
+      border: 1px solid rgba(201, 150, 44, 0.45);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-select-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(224, 184, 76, 0.4);
+      padding: 4px 8px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+
+    .inline-select-box select {
+      background: #2b1015;
+      color: var(--gold-bright);
+      border: 1px solid rgba(224, 184, 76, 0.55);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* PANEL VELOCITY SENSITIVITY / TOUCH RESPONSE */
+    .velocity-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(20, 8, 12, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .velocity-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .velocity-meter-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 230px;
+      max-width: 390px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+
+    .vel-meter-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      min-width: 80px;
+    }
+
+    .vel-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #facc15 55%, #ef4444 100%);
+      transition: width 0.08s ease-out;
+    }
+
+    .vel-meter-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      white-space: nowrap;
+      min-width: 122px;
+      text-align: right;
+    }
+
+    /* BAR MODE REKAM */
+    .record-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(15, 5, 8, 0.55);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
+    .record-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .record-options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rec-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .rec-check-label input {
+      accent-color: var(--gold-bright);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .record-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+
+    .rec-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #64748b;
+      flex-shrink: 0;
+    }
+
+    .rec-led.recording {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+      animation: recPulse 0.85s infinite alternate;
+    }
+
+    .rec-led.playing {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    @keyframes recPulse {
+      from { opacity: 1; transform: scale(1.12); }
+      to { opacity: 0.3; transform: scale(0.85); }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(224, 184, 76, 0.45);
+      background: rgba(58, 21, 29, 0.9);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn.active-mode {
+      background: linear-gradient(135deg, #d4a12a, #9e6f11);
+      color: #1a0805;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 14px rgba(247, 215, 116, 0.35);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: #4ade80;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border-color: #f87171;
+      color: #fff;
+    }
+
+    .btn-record {
+      background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+      border-color: #fca5a5;
+      color: #fff;
+    }
+
+    .btn-record.is-recording {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.7);
+    }
+
+    .btn-info {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      border-color: #7dd3fc;
+      color: #fff;
+    }
+
+    .btn-test {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+      background: rgba(201, 150, 44, 0.18);
+      border: 1px solid rgba(247, 215, 116, 0.55);
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .btn-test:hover:not(:disabled) {
+      background: rgba(201, 150, 44, 0.32);
+    }
+
+    .orientation-tip {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* PEMBAGIAN PERAN PEMAIN 1 - 6 */
+    .player-roles-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(224, 184, 76, 0.3);
+      align-items: center;
+    }
+
+    .player-roles-bar.visible {
+      display: flex;
+    }
+
+    .role-chip {
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 8, 11, 0.75);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .role-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .role-chip.selected {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(247, 215, 116, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* NOTASI TITIK ATAS (1̇, 2̇) */
+    .dot-above {
+      position: relative;
+      display: inline-block;
+      line-height: 1;
+      padding-top: 0.28em;
+    }
+    .dot-above::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0.24em;
+      height: 0.24em;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* PANGGUNG INSTRUMEN */
+    .stage-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .instrument-section {
+      background: linear-gradient(180deg, rgba(54, 20, 27, 0.92), rgba(33, 12, 17, 0.96));
+      border: 1.5px solid rgba(201, 150, 44, 0.5);
+      border-radius: 14px;
+      padding: 11px 12px 13px;
+      position: relative;
+      transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .instrument-section.role-dimmed {
+      opacity: 0.34;
+      filter: grayscale(0.45);
+    }
+
+    .instrument-section.role-highlighted {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(247, 215, 116, 0.25);
+      opacity: 1;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .player-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #14080a;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .section-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin: 0;
+    }
+
+    .section-desc {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* KULITTANG: 9 PENCON MENDATAR */
+    .kulittang-rack {
+      background: linear-gradient(180deg, #512515, #31140b);
+      border: 2px solid #8a5624;
+      border-radius: 12px;
+      padding: 10px 8px;
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.65);
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 6px;
+      touch-action: none;
+    }
+
+    .pencon-pad {
+      touch-action: none;
+      position: relative;
+      background: linear-gradient(145deg, #421d11, #261009);
+      border: 1.5px solid rgba(224, 184, 76, 0.45);
+      border-radius: 10px;
+      min-height: 94px;
+      padding: 6px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      color: var(--text-main);
+      overflow: hidden;
+      transition: transform 0.06s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+    }
+
+    .pencon-disc {
+      width: clamp(30px, 5.2vw, 56px);
+      height: clamp(30px, 5.2vw, 56px);
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #fff2b2 0%, #e0ab3c 35%, #8f5c14 78%, #4d2e08 100%);
+      border: 2px solid #f6d56f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.45);
+      position: relative;
+      pointer-events: none;
+    }
+
+    .pencon-boss {
+      width: 44%;
+      height: 44%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff9db, #d4982a 65%, #73470b 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    .pencon-note {
+      font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+      font-weight: 800;
+      color: var(--gold-bright);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      line-height: 1.1;
+      pointer-events: none;
+    }
+
+    .pencon-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      opacity: 0.9;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* INDIKATOR VELOCITY MELAYANG DI PAD */
+    .vel-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.78);
+      color: #facc15;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      z-index: 3;
+    }
+
+    .vel-badge.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pad-active {
+      transform: scale(0.95) !important;
+      border-color: #fff6c2 !important;
+      box-shadow: 0 0 calc(10px + 18px * var(--vel-intensity, 0.8)) rgba(255, 210, 80, calc(0.45 + 0.55 * var(--vel-intensity, 0.8))),
+                  inset 0 0 14px rgba(255, 240, 170, calc(0.18 + 0.35 * var(--vel-intensity, 0.8))) !important;
+      background: linear-gradient(145deg, #754116, #4a230a) !important;
+    }
+
+    .pad-active .pencon-disc,
+    .pad-active .gong-visual,
+    .pad-active .cymbal-plate,
+    .pad-active .drum-head {
+      filter: brightness(calc(1.12 + 0.28 * var(--vel-intensity, 0.8)));
+      transform: scale(calc(1.01 + 0.05 * var(--vel-intensity, 0.8)));
+    }
+
+    /* GRID INSTRUMEN LAINNYA */
+    .ensemble-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .dual-units-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      touch-action: none;
+    }
+
+    .unit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(18, 6, 9, 0.45);
+      border: 1px solid rgba(224, 184, 76, 0.28);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .unit-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .unit-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #fce8b2;
+    }
+
+    .instrument-pad {
+      touch-action: none;
+      width: 100%;
+      min-height: 112px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(224, 184, 76, 0.5);
+      background: radial-gradient(circle at center, #3b1720 0%, #200b10 100%);
+      color: var(--text-main);
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.06s ease, box-shadow 0.08s ease;
+    }
+
+    .gong-visual {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #ffefad 0%, #d49b2f 42%, #7d4e11 80%, #3d2405 100%);
+      border: 3px solid #f3cd63;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.65);
+      transition: transform 0.08s, filter 0.08s;
+      pointer-events: none;
+    }
+
+    .gong-visual.gong-large {
+      width: 78px;
+      height: 78px;
+      background: radial-gradient(circle at 38% 35%, #ffe699 0%, #bd8222 45%, #5c3709 85%, #2b1803 100%);
+    }
+
+    .gong-visual.gong-bende {
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 38% 35%, #fff5c8 0%, #e4b54b 45%, #8f6318 85%, #4a310a 100%);
+    }
+
+    .gong-inner-boss {
+      width: 38%;
+      height: 38%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fffbe6, #c98c24 70%, #5c3906 100%);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #241102;
+      font-size: 1.1rem;
+    }
+
+    .pad-notation-badge {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(247, 215, 116, 0.4);
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .pad-sublabel {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    /* GUJIH / RUJIH */
+    .gujih-pair-pad {
+      touch-action: none;
+      min-height: 112px;
+      flex-direction: row;
+      gap: 14px;
+      justify-content: center;
+    }
+
+    .cymbal-plate {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle at center,
+        #fff3b0 0px,
+        #d9a53b 4px,
+        #b07d1f 7px,
+        #e5ba52 10px
+      );
+      border: 2px solid #ffe88d;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s, filter 0.08s;
+      pointer-events: none;
+    }
+
+    .cymbal-center {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #422505;
+      border: 2px solid #f7d774;
+    }
+
+    /* GINDANG */
+    .drum-head {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #f5e6c8 0%, #dfc293 58%, #b38b59 88%, #5e3819 100%);
+      border: 5px solid #6e3517;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.65), inset 0 0 10px rgba(80, 40, 10, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #3a1a08;
+      transition: transform 0.08s, filter 0.08s;
+      pointer-events: none;
+    }
+
+    .drum-head.drum-small {
+      width: 60px;
+      height: 60px;
+      border-width: 4px;
+      background: radial-gradient(circle at 40% 35%, #fbf0da 0%, #e7cfa5 58%, #c29b68 88%, #6d3a1a 100%);
+    }
+
+    /* PARTITUR, AUTO-PLAY & MODE MUTE DEMO */
+    .score-panel {
+      background: linear-gradient(180deg, #270e14, #19080c);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    .score-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(224, 184, 76, 0.3);
+    }
+
+    .score-title h2 {
+      margin: 0;
+      font-size: clamp(1.02rem, 2.5vw, 1.28rem);
+      color: var(--gold-bright);
+    }
+
+    .score-title p {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .transport-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tempo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(224, 184, 76, 0.4);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+    }
+
+    .tempo-box input[type="range"] {
+      width: 95px;
+      accent-color: var(--gold-bright);
+      cursor: pointer;
+    }
+
+    .demo-mute-bar {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(224, 184, 76, 0.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .demo-mute-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .demo-mute-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mute-chip {
+      appearance: none;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      background: rgba(22, 101, 52, 0.35);
+      color: #dcfce7;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.12s ease;
+    }
+
+    .mute-chip.is-muted {
+      border-color: rgba(248, 113, 113, 0.65);
+      background: rgba(127, 29, 29, 0.55);
+      color: #fecaca;
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .row-mute-btn {
+      appearance: none;
+      border: 1px solid rgba(224, 184, 76, 0.4);
+      background: rgba(22, 101, 52, 0.45);
+      color: #dcfce7;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .row-mute-btn.is-muted {
+      background: rgba(153, 27, 27, 0.75);
+      border-color: #f87171;
+      color: #fee2e2;
+    }
+
+    tr.row-demo-muted td:not(.inst-col) {
+      opacity: 0.34;
+    }
+
+    .beat-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      background: rgba(0, 0, 0, 0.25);
+      padding: 7px 12px;
+      border-radius: 8px;
+    }
+
+    /* TABEL NOTASI ANGKA LENGKAP */
+    .score-table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(224, 184, 76, 0.35);
+      background: #140609;
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1060px;
+      font-size: 0.82rem;
+    }
+
+    .score-table th,
+    .score-table td {
+      border: 1px solid rgba(224, 184, 76, 0.16);
+      text-align: center;
+      padding: 6px 3px;
+      transition: background 0.1s, color 0.1s;
+    }
+
+    .score-table th {
+      background: #2f1118;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .score-table th.phrase-head {
+      background: #441822;
+      font-size: 0.78rem;
+      letter-spacing: 0.3px;
+      border-left: 2px solid var(--border-gold);
+    }
+
+    .score-table td.inst-col,
+    .score-table th.inst-col {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: #260d13;
+      text-align: left;
+      padding: 6px 8px;
+      min-width: 215px;
+      font-weight: 700;
+      border-right: 2px solid var(--border-gold);
+      white-space: nowrap;
+    }
+
+    .score-table tr.row-dimmed {
+      opacity: 0.32;
+    }
+
+    .score-table tr.row-highlighted td.inst-col {
+      background: #4b1d27;
+      color: var(--gold-bright);
+    }
+
+    .beat-divider {
+      border-left: 2px solid rgba(224, 184, 76, 0.65) !important;
+    }
+
+    .subbeat-divider {
+      border-left: 1px dashed rgba(224, 184, 76, 0.32) !important;
+    }
+
+    .note-cell {
+      font-weight: 700;
+      cursor: pointer;
+      color: #f6e7cb;
+      min-width: 26px;
+    }
+
+    .note-cell.rest {
+      color: rgba(255, 255, 255, 0.22);
+      font-weight: 400;
+    }
+
+    .beat-col-active {
+      background: rgba(224, 184, 76, 0.16) !important;
+    }
+
+    .note-cell.beat-col-active:not(.rest) {
+      background: linear-gradient(135deg, #f59e0b, #d97706) !important;
+      color: #16070a !important;
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.65);
+    }
+
+    tr.row-demo-muted .note-cell.beat-col-active:not(.rest) {
+      background: rgba(248, 113, 113, 0.25) !important;
+      color: #fecaca !important;
+      box-shadow: none;
+    }
+
+    .th-beat-active {
+      background: #f59e0b !important;
+      color: #16070a !important;
+    }
+
+    .legend-footer {
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 8px 8px 24px;
+      }
+      .tuba-logo-wrap {
+        width: 54px;
+        height: 62px;
+      }
+      .kulittang-rack {
+        gap: 3px;
+        padding: 7px 4px;
+      }
+      .pencon-pad {
+        min-height: 82px;
+        padding: 5px 1px;
+        border-radius: 8px;
+      }
+      .pencon-disc {
+        width: 28px;
+        height: 28px;
+      }
+      .pencon-sub {
+        font-size: 0.54rem;
+      }
+      .ensemble-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .instrument-pad {
+        min-height: 98px;
+      }
+      .gong-visual {
+        width: 56px;
+        height: 56px;
+      }
+      .gong-visual.gong-large {
+        width: 64px;
+        height: 64px;
+      }
+      .cymbal-plate {
+        width: 52px;
+        height: 52px;
+      }
+      .drum-head {
+        width: 60px;
+        height: 60px;
+      }
+      .drum-head.drum-small {
+        width: 52px;
+        height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tapis-stripe"></div>
+
+  <div class="app-container">
+    <!-- IDENTITAS UTAMA + LOGO KABUPATEN TULANG BAWANG -->
+    <header class="app-header">
+      <div class="brand-left">
+        <div class="tuba-logo-wrap" title="Lambang Kabupaten Tulang Bawang">
+          <svg viewBox="0 0 220 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Kabupaten Tulang Bawang">
+            <defs>
+              <clipPath id="tubaShieldBody">
+                <path d="M 16,52 L 204,52 L 204,174 C 204,218 164,238 110,247 C 56,238 16,218 16,174 Z" />
+              </clipPath>
+              <clipPath id="tubaGlobeClip">
+                <circle cx="110" cy="158" r="24" />
+              </clipPath>
+              <path id="tubaRibbonTextPath" d="M 48,225 Q 110,242 172,225" />
+            </defs>
+
+            <rect x="8" y="6" width="204" height="38" rx="4" fill="#ffffff" stroke="#111111" stroke-width="3.5" />
+            <rect x="12" y="10" width="196" height="30" rx="2" fill="none" stroke="#111111" stroke-width="1.3" />
+            <text x="110" y="32" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="22" fill="#d91e18" letter-spacing="0.4">TULANG BAWANG</text>
+
+            <g clip-path="url(#tubaShieldBody)">
+              <rect x="14" y="50" width="64" height="202" fill="#ffffff" />
+              <rect x="78" y="50" width="64" height="202" fill="#ffeb00" />
+              <rect x="142" y="50" width="64" height="202" fill="#dc1c18" />
+              <line x1="78" y1="50" x2="78" y2="245" stroke="#111111" stroke-width="1.5" />
+              <line x1="142" y1="50" x2="142" y2="245" stroke="#111111" stroke-width="1.5" />
+            </g>
+
+            <path d="M 13,49 L 207,49 L 207,175 C 207,221 165,241 110,250 C 55,241 13,221 13,175 Z" fill="none" stroke="#111111" stroke-width="3.5" />
+            <path d="M 17,53 L 203,53 L 203,174 C 203,217 163,236 110,245 C 57,236 17,217 17,174 Z" fill="none" stroke="#111111" stroke-width="1.2" />
+
+            <line x1="110" y1="56" x2="110" y2="188" stroke="#111111" stroke-width="4" />
+
+            <path d="M 48,93 Q 110,48 172,93 Q 157,87 142,93 Q 126,87 110,93 Q 94,87 78,93 Q 63,87 48,93 Z" fill="#ffffff" stroke="#111111" stroke-width="2" />
+            <path d="M 110,61 Q 84,74 78,93 M 110,61 Q 98,77 95,90 M 110,61 L 110,93 M 110,61 Q 122,77 125,90 M 110,61 Q 136,74 142,93" fill="none" stroke="#111111" stroke-width="1.4" />
+            <g stroke="#111111" stroke-width="1.2" fill="#111111">
+              <line x1="53" y1="92" x2="53" y2="100" /><circle cx="53" cy="101" r="1.4" />
+              <line x1="62" y1="90" x2="62" y2="99" /><circle cx="62" cy="100" r="1.4" />
+              <line x1="72" y1="91" x2="72" y2="100" /><circle cx="72" cy="101" r="1.4" />
+              <line x1="84" y1="91" x2="84" y2="100" /><circle cx="84" cy="101" r="1.4" />
+              <line x1="94" y1="90" x2="94" y2="99" /><circle cx="94" cy="100" r="1.4" />
+              <line x1="103" y1="91" x2="103" y2="100" /><circle cx="103" cy="101" r="1.4" />
+              <line x1="117" y1="91" x2="117" y2="100" /><circle cx="117" cy="101" r="1.4" />
+              <line x1="126" y1="90" x2="126" y2="99" /><circle cx="126" cy="100" r="1.4" />
+              <line x1="136" y1="91" x2="136" y2="100" /><circle cx="136" cy="101" r="1.4" />
+              <line x1="148" y1="91" x2="148" y2="100" /><circle cx="148" cy="101" r="1.4" />
+              <line x1="158" y1="90" x2="158" y2="99" /><circle cx="158" cy="100" r="1.4" />
+              <line x1="167" y1="92" x2="167" y2="100" /><circle cx="167" cy="101" r="1.4" />
+            </g>
+
+            <path d="M 79,124 L 83,108 L 89,113 L 94,102 L 101,108 L 110,93 L 119,108 L 126,102 L 131,113 L 137,108 L 141,124 Q 110,132 79,124 Z" fill="#e58e26" stroke="#783f04" stroke-width="1.6" />
+            <polygon points="110,104 97,120 123,120" fill="#f3a638" stroke="#783f04" stroke-width="1.1" />
+            <circle cx="110" cy="114" r="3" fill="#783f04" />
+            <g fill="#f7c873" stroke="#783f04" stroke-width="0.7">
+              <circle cx="88" cy="124" r="1.8" /><circle cx="94" cy="125" r="1.8" /><circle cx="100" cy="125.5" r="1.8" />
+              <circle cx="106" cy="126" r="1.8" /><circle cx="114" cy="126" r="1.8" /><circle cx="120" cy="125.5" r="1.8" />
+              <circle cx="126" cy="125" r="1.8" /><circle cx="132" cy="124" r="1.8" />
+            </g>
+
+            <path d="M 80,184 L 135,134 L 138,137 L 84,187 Z" fill="#111111" />
+            <path d="M 140,184 L 85,134 L 82,137 L 136,187 Z" fill="#111111" />
+            <circle cx="82" cy="135" r="3.5" fill="#111111" />
+            <circle cx="138" cy="135" r="3.5" fill="#111111" />
+
+            <g clip-path="url(#tubaGlobeClip)">
+              <rect x="84" y="133" width="52" height="15" fill="#76b82a" />
+              <rect x="84" y="148" width="52" height="22" fill="#5cc2f2" />
+              <path d="M 84,154 Q 97,149 110,154 T 136,154" fill="none" stroke="#ffea00" stroke-width="3" />
+              <path d="M 84,162 Q 97,157 110,162 T 136,162" fill="none" stroke="#ffea00" stroke-width="3" />
+              <rect x="84" y="170" width="52" height="16" fill="#d97917" />
+            </g>
+            <circle cx="110" cy="158" r="24" fill="none" stroke="#2f4f1f" stroke-width="1" />
+
+            <path d="M 82,186 L 138,186 L 136,193 L 130,193 L 130,200 L 122,200 L 122,193 L 98,193 L 98,200 L 90,200 L 90,193 L 84,193 Z" fill="#111111" />
+
+            <path d="M 103,205 Q 48,185 52,115" fill="none" stroke="#2d7a22" stroke-width="2.2" />
+            <g fill="#eab308" stroke="#713f12" stroke-width="0.7">
+              <ellipse cx="52" cy="117" rx="3.2" ry="5.5" transform="rotate(-15 52 117)" />
+              <ellipse cx="48" cy="127" rx="3.2" ry="5.5" transform="rotate(-25 48 127)" />
+              <ellipse cx="47" cy="138" rx="3.2" ry="5.5" transform="rotate(-20 47 138)" />
+              <ellipse cx="49" cy="149" rx="3.2" ry="5.5" transform="rotate(-10 49 149)" />
+              <ellipse cx="52" cy="160" rx="3.2" ry="5.5" transform="rotate(5 52 160)" />
+              <ellipse cx="58" cy="170" rx="3.2" ry="5.5" transform="rotate(20 58 170)" />
+              <ellipse cx="66" cy="180" rx="3.2" ry="5.5" transform="rotate(32 66 180)" />
+              <ellipse cx="75" cy="189" rx="3.2" ry="5.5" transform="rotate(42 75 189)" />
+              <ellipse cx="86" cy="196" rx="3.2" ry="5.5" transform="rotate(52 86 196)" />
+            </g>
+
+            <path d="M 117,205 Q 172,185 168,115" fill="none" stroke="#15803d" stroke-width="2.2" />
+            <g fill="#ffffff" stroke="#15803d" stroke-width="1.2">
+              <circle cx="168" cy="118" r="5" /><circle cx="171" cy="132" r="5" />
+              <circle cx="171" cy="147" r="5" /><circle cx="167" cy="162" r="5" />
+              <circle cx="159" cy="176" r="5" /><circle cx="148" cy="188" r="5" />
+              <circle cx="135" cy="198" r="5" />
+            </g>
+
+            <rect x="98" y="201" width="24" height="8" rx="3" fill="#facc15" stroke="#713f12" stroke-width="1" />
+            <line x1="104" y1="201" x2="104" y2="209" stroke="#713f12" stroke-width="0.9" />
+            <line x1="110" y1="201" x2="110" y2="209" stroke="#713f12" stroke-width="0.9" />
+            <line x1="116" y1="201" x2="116" y2="209" stroke="#713f12" stroke-width="0.9" />
+
+            <path d="M 86,214 L 93,212 L 96,215 L 103,212 L 108,215 L 114,212 L 120,215 L 128,212 L 134,214" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" />
+
+            <polygon points="34,209 50,214 48,229 30,224 38,217" fill="#dc1c18" stroke="#111111" stroke-width="1.2" />
+            <polygon points="186,209 170,214 172,229 190,224 182,217" fill="#dc1c18" stroke="#111111" stroke-width="1.2" />
+            <path d="M 44,212 Q 110,231 176,212 L 174,230 Q 110,248 46,230 Z" fill="#ffffff" stroke="#111111" stroke-width="1.5" />
+            <text font-family="Arial Narrow, Arial, sans-serif" font-weight="900" font-size="9.5" fill="#b91c1c" text-anchor="middle">
+              <textPath href="#tubaRibbonTextPath" startOffset="50%">SAI BUMI NENGAH NYAPPUR</textPath>
+            </text>
+          </svg>
+        </div>
+
+        <div class="brand-title">
+          <h1>Alat Musik Virtual Talo Balak oleh GTK DENTE TELADAS KABUPATEN TULANG BAWANG</h1>
+          <p>Ansambel Tradisional Lampung Pepadun • Multi-Pemain Android</p>
+        </div>
+      </div>
+
+      <div class="status-badges">
+        <div class="pill-badge" title="Jumlah jari / sentuhan aktif bersamaan">
+          <span class="touch-dot" id="touchDot"></span>
+          <span>Sentuhan Aktif: <strong id="touchCount">0</strong></span>
+        </div>
+        <div class="pill-badge live-note-feed" id="liveFeed">
+          Siap Ditabuh
+        </div>
+      </div>
+    </header>
+
+    <!-- KONTROL MODE, VELOCITY SENSITIVITY & REKAM -->
+    <section class="control-bar" aria-label="Pengaturan Mode Bermain, Velocity, dan Rekam">
+      <div class="mode-row">
+        <div class="mode-tabs">
+          <button type="button" class="btn active-mode" id="btnModeFree">
+            🖐 Bebas / Multi-Sentuh (Banyak Pemain)
+          </button>
+          <button type="button" class="btn" id="btnModeRoles">
+            👥 Mode Pembagian Peran Pemain (Pemain 1 s.d. 6)
+          </button>
+          <div class="inline-select-box">
+            <span>🎵 Laras:</span>
+            <select id="larasSelect" title="Pilih sistem tangga nada">
+              <option value="pelog_lampung" selected>Pelog Khas Talo Balak (Asli Lampung)</option>
+              <option value="diatonis">Diatonis Kreasi (Do=F)</option>
+            </select>
+          </div>
+        </div>
+        <div class="orientation-tip">
+          💡 Putar ke <strong>Lanskap</strong> untuk ruang tabuh multi-pemain lebih lega
+        </div>
+      </div>
+
+      <!-- VELOCITY SENSITIVITY / TOUCH RESPONSE -->
+      <div class="velocity-bar">
+        <div class="velocity-controls">
+          <strong style="font-size:0.85rem; color: #7dd3fc;">⚡ Velocity / Touch Response:</strong>
+          <div class="inline-select-box">
+            <span>Deteksi:</span>
+            <select id="velocityModeSelect" title="Mode deteksi kekuatan tekan/pukul">
+              <option value="auto" selected>Otomatis (Tekanan + Luas Jari + Zona Pad)</option>
+              <option value="sensor">Sensor Tekan &amp; Luas Jari Murni</option>
+              <option value="off">Mati (Tetap 100% / Klasik)</option>
+            </select>
+          </div>
+          <div class="inline-select-box">
+            <span>Kurva:</span>
+            <select id="velocityCurveSelect" title="Sensitivitas respons pukulan">
+              <option value="soft">Lembut (Dinamis Luas)</option>
+              <option value="normal" selected>Normal</option>
+              <option value="sharp">Sensitif (Mudah Keras)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="velocity-meter-wrap" title="Indikator kekuatan pukulan terakhir (Velocity 0–127)">
+          <div class="vel-meter-track">
+            <div class="vel-meter-fill" id="velMeterFill"></div>
+          </div>
+          <span class="vel-meter-label" id="velMeterLabel">Kekuatan: -</span>
+        </div>
+      </div>
+
+      <!-- MODE REKAM PERMAINAN -->
+      <div class="record-bar">
+        <div class="record-controls">
+          <strong style="font-size:0.86rem; color: var(--gold-bright);">🎙 Mode Rekam:</strong>
+          <button type="button" class="btn btn-record" id="btnRecord">
+            ● Rekam
+          </button>
+          <button type="button" class="btn btn-danger" id="btnStopRecord" disabled>
+            ■ Stop Rekam
+          </button>
+          <button type="button" class="btn btn-primary" id="btnPlayRecord" disabled>
+            ▶ Putar Rekaman
+          </button>
+          <button type="button" class="btn btn-info" id="btnDownloadWav" disabled title="Render hasil rekaman menjadi file audio .WAV">
+            ⬇ Unduh Audio (.WAV)
+          </button>
+          <button type="button" class="btn" id="btnClearRecord" disabled>
+            🗑 Hapus
+          </button>
+        </div>
+
+        <div class="record-options">
+          <label class="rec-check-label" title="Jika dicentang, tabuhan iringan Demo (yang tidak di-Mute) ikut masuk ke rekaman">
+            <input type="checkbox" id="chkIncludeDemo" checked />
+            <span>Ikut rekam iringan Demo</span>
+          </label>
+          <div class="record-status-pill" id="recStatusPill">
+            <span class="rec-led" id="recLed"></span>
+            <span id="recStatusText">Belum ada rekaman • 00:00 (0 tabuhan)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILIHAN PERAN PEMAIN 1 - 6 -->
+      <div class="player-roles-bar" id="playerRolesBar">
+        <span style="font-size: 0.78rem; color: var(--gold-bright); font-weight: 700;">Sorot Peran:</span>
+        <button type="button" class="role-chip selected" data-player="all">Semua Pemain (1–6)</button>
+        <button type="button" class="role-chip" data-player="1">
+          <span class="role-dot" style="background: var(--p1-color);"></span>Pemain 1: Kulittang
+        </button>
+        <button type="button" class="role-chip" data-player="2">
+          <span class="role-dot" style="background: var(--p2-color);"></span>Pemain 2: Talo
+        </button>
+        <button type="button" class="role-chip" data-player="3">
+          <span class="role-dot" style="background: var(--p3-color);"></span>Pemain 3: Gung
+        </button>
+        <button type="button" class="role-chip" data-player="4">
+          <span class="role-dot" style="background: var(--p4-color);"></span>Pemain 4: Bende
+        </button>
+        <button type="button" class="role-chip" data-player="5">
+          <span class="role-dot" style="background: var(--p5-color);"></span>Pemain 5: Gujih/Rujih
+        </button>
+        <button type="button" class="role-chip" data-player="6">
+          <span class="role-dot" style="background: var(--p6-color);"></span>Pemain 6: Gindang
+        </button>
+      </div>
+    </section>
+
+    <!-- PANGGUNG INSTRUMEN ANSAMBEL -->
+    <main class="stage-grid">
+      <!-- 1. KULITTANG (KELITTANG): 9 PENCON MENDATAR -->
+      <section class="instrument-section" data-player-group="1" id="section-kulittang">
+        <div class="section-header">
+          <div class="section-title-group">
+            <span class="player-tag" style="background: var(--p1-color);">Pemain 1</span>
+            <h2 class="section-name">Kulittang (Kelittang)</h2>
+            <span class="section-desc">9 Pencon Perunggu Mendatar • Tengah/tekan kuat = nyaring, tepi/sentuh halus = lirih (<span id="kulittangLarasInfo">Laras Pelog 1=F</span>)</span>
+          </div>
+          <button type="button" class="btn btn-test" id="testKulittangBtn">
+            🔊 Mainkan / Tes Suara Kulittang (1–2&#775;)
+          </button>
+        </div>
+
+        <div class="kulittang-rack" id="kulittangRack">
+          <button type="button" class="pencon-pad" data-sound="kulittang_1" data-label="Kulittang 1 (Ji)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">1</div>
+            <div class="pencon-sub" data-freq-label="kulittang_1">Ji (1)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_2" data-label="Kulittang 2 (Ro)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">2</div>
+            <div class="pencon-sub" data-freq-label="kulittang_2">Ro (2)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_3" data-label="Kulittang 3 (Lu)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">3</div>
+            <div class="pencon-sub" data-freq-label="kulittang_3">Lu (3)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_4" data-label="Kulittang 4 (Pat)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">4</div>
+            <div class="pencon-sub" data-freq-label="kulittang_4">Pat (4)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_5" data-label="Kulittang 5 (Ma)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">5</div>
+            <div class="pencon-sub" data-freq-label="kulittang_5">Ma (5)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_6" data-label="Kulittang 6 (Nem)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">6</div>
+            <div class="pencon-sub" data-freq-label="kulittang_6">Nem (6)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_7" data-label="Kulittang 7 (Pi)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note">7</div>
+            <div class="pencon-sub" data-freq-label="kulittang_7">Pi (7)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_1h" data-label="Kulittang 1̇ (Ji Tinggi)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note"><span class="dot-above">1</span></div>
+            <div class="pencon-sub" data-freq-label="kulittang_1h">Ji' (1&#775;)</div>
+          </button>
+          <button type="button" class="pencon-pad" data-sound="kulittang_2h" data-label="Kulittang 2̇ (Ro Tinggi)">
+            <span class="vel-badge"></span>
+            <div class="pencon-disc"><div class="pencon-boss"></div></div>
+            <div class="pencon-note"><span class="dot-above">2</span></div>
+            <div class="pencon-sub" data-freq-label="kulittang_2h">Ro' (2&#775;)</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- BARIS INSTRUMEN ANSAMBEL LAINNYA -->
+      <div class="ensemble-cards-grid">
+        <!-- 2. TALO -->
+        <section class="instrument-section" data-player-group="2" id="section-talo">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="player-tag" style="background: var(--p2-color);">Pemain 2</span>
+              <h2 class="section-name">Talo</h2>
+              <span class="section-desc">2 Unit Terpisah (Kiri &amp; Kanan)</span>
+            </div>
+          </div>
+          <div class="dual-units-row">
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Talo Balak</span>
+                <button type="button" class="btn btn-test" data-test-sound="talo_balak">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="talo_balak" data-label="Talo Balak (5 / -)">
+                <span class="vel-badge"></span>
+                <div class="gong-visual">
+                  <div class="gong-inner-boss">5</div>
+                </div>
+                <span class="pad-notation-badge">5 (Besar / Aksen • -)</span>
+                <span class="pad-sublabel">Ø 55 cm • Gema Berat</span>
+              </button>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Talo Lunik</span>
+                <button type="button" class="btn btn-test" data-test-sound="talo_lunik">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="talo_lunik" data-label="Talo Lunik (3 / +)">
+                <span class="vel-badge"></span>
+                <div class="gong-visual gong-bende">
+                  <div class="gong-inner-boss">3</div>
+                </div>
+                <span class="pad-notation-badge">3 (Sedang • +)</span>
+                <span class="pad-sublabel">Ø 50 cm • Sahutan</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. GUNG -->
+        <section class="instrument-section" data-player-group="3" id="section-gung">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="player-tag" style="background: var(--p3-color);">Pemain 3</span>
+              <h2 class="section-name">Gung</h2>
+              <span class="section-desc">2 Unit Terpisah (Cagak Siger)</span>
+            </div>
+          </div>
+          <div class="dual-units-row">
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Gung 1</span>
+                <button type="button" class="btn btn-test" data-test-sound="gung_1">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="gung_1" data-label="Gung 1 (6 Rendah)">
+                <span class="vel-badge"></span>
+                <div class="gong-visual gong-large">
+                  <div class="gong-inner-boss">6</div>
+                </div>
+                <span class="pad-notation-badge">6 (Rendah)</span>
+                <span class="pad-sublabel">Penanda Tengah Kalimat</span>
+              </button>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Gung 2</span>
+                <button type="button" class="btn btn-test" data-test-sound="gung_2">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="gung_2" data-label="Gung 2 (1 Penutup)">
+                <span class="vel-badge"></span>
+                <div class="gong-visual gong-large">
+                  <div class="gong-inner-boss">1</div>
+                </div>
+                <span class="pad-notation-badge">1 (Penutup Kalimat)</span>
+                <span class="pad-sublabel">Gong Agung Berombak</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. BENDE / CANANG -->
+        <section class="instrument-section" data-player-group="4" id="section-bende">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="player-tag" style="background: var(--p4-color);">Pemain 4</span>
+              <h2 class="section-name">Bende / Canang</h2>
+              <span class="section-desc">2 Unit Terpisah (Pemangku Irama)</span>
+            </div>
+          </div>
+          <div class="dual-units-row">
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Bende 1</span>
+                <button type="button" class="btn btn-test" data-test-sound="bende_1">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="bende_1" data-label="Bende 1 (2)">
+                <span class="vel-badge"></span>
+                <div class="gong-visual gong-bende">
+                  <div class="gong-inner-boss">2</div>
+                </div>
+                <span class="pad-notation-badge">2</span>
+                <span class="pad-sublabel">Canang Gantung Pelog 2</span>
+              </button>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Bende 2</span>
+                <button type="button" class="btn btn-test" data-test-sound="bende_2">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="bende_2" data-label="Bende 2 (4)">
+                <span class="vel-badge"></span>
+                <div class="gong-visual gong-bende">
+                  <div class="gong-inner-boss">4</div>
+                </div>
+                <span class="pad-notation-badge">4</span>
+                <span class="pad-sublabel">Canang Gantung Pelog 4</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. GUJIH / RUJIH -->
+        <section class="instrument-section" data-player-group="5" id="section-gujih">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="player-tag" style="background: var(--p5-color);">Pemain 5</span>
+              <h2 class="section-name">Gujih / Rujih</h2>
+              <span class="section-desc">1 Pasang (2 Keping Simbal Kuningan)</span>
+            </div>
+          </div>
+          <div class="unit-box">
+            <div class="unit-top-bar">
+              <span class="unit-title">Sepasang Simbal Rujih</span>
+              <button type="button" class="btn btn-test" data-test-sound="gujih">🔊 Tes Suara</button>
+            </div>
+            <button type="button" class="instrument-pad gujih-pair-pad" data-sound="gujih" data-label="Gujih / Rujih (R / 7)">
+              <span class="vel-badge"></span>
+              <div class="cymbal-plate"><div class="cymbal-center"></div></div>
+              <div style="display:flex; flex-direction:column; align-items:center; gap:4px; pointer-events:none;">
+                <span class="pad-notation-badge">R / 7</span>
+                <span class="pad-sublabel">Adu Simbal Tajam (Crek)</span>
+              </div>
+              <div class="cymbal-plate"><div class="cymbal-center"></div></div>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. GINDANG -->
+        <section class="instrument-section" data-player-group="6" id="section-gindang">
+          <div class="section-header">
+            <div class="section-title-group">
+              <span class="player-tag" style="background: var(--p6-color);">Pemain 6</span>
+              <h2 class="section-name">Gindang</h2>
+              <span class="section-desc">2 Unit Terpisah (Membran Kulit)</span>
+            </div>
+          </div>
+          <div class="dual-units-row">
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Gindang Besar</span>
+                <button type="button" class="btn btn-test" data-test-sound="gindang_besar">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="gindang_besar" data-label="Gindang Besar (D / 1)">
+                <span class="vel-badge"></span>
+                <div class="drum-head">D</div>
+                <span class="pad-notation-badge">D / 1 (Dung)</span>
+                <span class="pad-sublabel">Suara Rendah / Berisi</span>
+              </button>
+            </div>
+
+            <div class="unit-box">
+              <div class="unit-top-bar">
+                <span class="unit-title">Gindang Kecil</span>
+                <button type="button" class="btn btn-test" data-test-sound="gindang_kecil">🔊 Tes Suara</button>
+              </div>
+              <button type="button" class="instrument-pad" data-sound="gindang_kecil" data-label="Gindang Kecil (T / 5)">
+                <span class="vel-badge"></span>
+                <div class="drum-head drum-small">T</div>
+                <span class="pad-notation-badge">T / 5 (Tak / Prak)</span>
+                <span class="pad-sublabel">Suara Tinggi / Tajam</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- PARTITUR, AUTO-PLAY & MODE MUTE ALAT PADA DEMO -->
+    <section class="score-panel" aria-label="Partitur Contoh Lagu">
+      <div class="score-header">
+        <div class="score-title">
+          <h2>📜 Tabuh Penyambutan Pepadun (1 Lagu Utuh)</h2>
+          <p>Gaya Tabuh Tari &amp; Gupek Lampung • 32 Ketuk (4 Frasa × 8 Langkah) • Alat yang di-Mute tetap bisa ditabuh langsung oleh pemain</p>
+        </div>
+
+        <div class="transport-controls">
+          <button type="button" class="btn btn-primary" id="btnAutoPlay">
+            ▶ Putar Contoh Lagu (Auto-Play)
+          </button>
+          <button type="button" class="btn btn-danger" id="btnStopSong" disabled>
+            ■ Stop
+          </button>
+          <button type="button" class="btn active-mode" id="btnLoopSong" title="Ulangi lagu otomatis saat selesai">
+            🔁 Ulangi: ON
+          </button>
+          <div class="tempo-box">
+            <span>Tempo:</span>
+            <button type="button" class="btn btn-test" id="bpmMinus" style="padding:3px 8px;">-</button>
+            <input type="range" id="bpmSlider" min="60" max="150" value="96" />
+            <button type="button" class="btn btn-test" id="bpmPlus" style="padding:3px 8px;">+</button>
+            <strong id="bpmValue">96 BPM</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE MUTE ALAT MUSIK PADA DEMO -->
+      <div class="demo-mute-bar">
+        <div class="demo-mute-header">
+          <span>🔇 Mode Mute Alat Musik pada Demo (Klik alat untuk bisukan/aktifkan saat Auto-Play):</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-test" id="btnUnmuteAll">🔊 Bunyikan Semua</button>
+            <button type="button" class="btn btn-test" id="btnMuteAll">🔇 Bisukan Semua</button>
+          </div>
+        </div>
+        <div class="demo-mute-chips" id="demoMuteChips"></div>
+      </div>
+
+      <div class="beat-status-bar">
+        <span id="playStatusText">Status: Siap diputar</span>
+        <span id="beatCounterText">Langkah: - / 32 • Frasa: -</span>
+      </div>
+
+      <div class="score-table-wrap">
+        <table class="score-table" id="scoreTable">
+          <thead>
+            <tr>
+              <th class="inst-col" rowspan="2">Alat Musik (Mute Demo) &amp; Pemain</th>
+              <th class="phrase-head beat-divider" colspan="8">Frasa I — Buka Arus</th>
+              <th class="phrase-head beat-divider" colspan="8">Frasa II — Cengkok Tabuh Tari</th>
+              <th class="phrase-head beat-divider" colspan="8">Frasa III — Rampak Naik</th>
+              <th class="phrase-head beat-divider" colspan="8">Frasa IV — Puncak &amp; Penutup</th>
+            </tr>
+            <tr id="beatHeaderRow"></tr>
+          </thead>
+          <tbody id="scoreTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="legend-footer">
+        <span>Notasi Talo Balak: <strong>1–7, 1&#775;, 2&#775;</strong> = Laras Pelog • <strong>Talo 5 (-) &amp; 3 (+)</strong> = Aksen Besar &amp; Kempul Lunik • <strong>R/7</strong> = Gujih • <strong>D/1</strong> = Dung • <strong>T/5</strong> = Tak/Prak</span>
+        <span>© Alat Musik Virtual Talo Balak oleh GTK DENTE TELADAS KABUPATEN TULANG BAWANG</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         1. SISTEM LARAS (TANGGA NADA PELOG KHAS TALO BALAK VS DIATONIS)
+         ===================================================================== */
+      const LARAS_PRESETS = {
+        pelog_lampung: {
+          label: "Laras Pelog 1=F",
+          notes: {
+            kulittang_1:  { freq: 349.23, sub: "Ji (1)" },
+            kulittang_2:  { freq: 382.50, sub: "Ro (2)" },
+            kulittang_3:  { freq: 421.00, sub: "Lu (3)" },
+            kulittang_4:  { freq: 472.00, sub: "Pat (4)" },
+            kulittang_5:  { freq: 523.25, sub: "Ma (5)" },
+            kulittang_6:  { freq: 564.00, sub: "Nem (6)" },
+            kulittang_7:  { freq: 626.00, sub: "Pi (7)" },
+            kulittang_1h: { freq: 698.46, sub: "Ji' (1̇)" },
+            kulittang_2h: { freq: 765.00, sub: "Ro' (2̇)" },
+            bende_1:      { freq: 382.50 },
+            bende_2:      { freq: 472.00 },
+            talo_lunik:   { freq: 210.50 },
+            talo_balak:   { freq: 130.81 },
+            gung_1:       { freq: 141.00 },
+            gung_2:       { freq: 87.31  }
+          }
+        },
+        diatonis: {
+          label: "Diatonis Kreasi 1=F",
+          notes: {
+            kulittang_1:  { freq: 349.23, sub: "Do (F4)" },
+            kulittang_2:  { freq: 392.00, sub: "Re (G4)" },
+            kulittang_3:  { freq: 440.00, sub: "Mi (A4)" },
+            kulittang_4:  { freq: 466.16, sub: "Fa (Bb4)" },
+            kulittang_5:  { freq: 523.25, sub: "Sol (C5)" },
+            kulittang_6:  { freq: 587.33, sub: "La (D5)" },
+            kulittang_7:  { freq: 659.25, sub: "Si (E5)" },
+            kulittang_1h: { freq: 698.46, sub: "Do' (F5)" },
+            kulittang_2h: { freq: 783.99, sub: "Re' (G5)" },
+            bende_1:      { freq: 392.00 },
+            bende_2:      { freq: 466.16 },
+            talo_lunik:   { freq: 220.00 },
+            talo_balak:   { freq: 130.81 },
+            gung_1:       { freq: 146.83 },
+            gung_2:       { freq: 87.31  }
+          }
+        }
+      };
+
+      let activeLarasKey = "pelog_lampung";
+
+      /* =====================================================================
+         2. MESIN SINTESIS PERUNGGU FM & MEMBRAN DENGAN VELOCITY SENSITIVITY
+            Velocity memengaruhi volume, kecerahan harmonik (FM), dan panjang gema
+         ===================================================================== */
+      class TaloBalakAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.compressor = null;
+          this.noiseBuffer = null;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+
+            this.compressor = this.ctx.createDynamicsCompressor();
+            this.compressor.threshold.value = -13;
+            this.compressor.knee.value = 16;
+            this.compressor.ratio.value = 5.5;
+            this.compressor.attack.value = 0.002;
+            this.compressor.release.value = 0.18;
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = 0.95;
+
+            this.compressor.connect(this.masterGain);
+            this.masterGain.connect(this.ctx.destination);
+
+            this.noiseBuffer = this.createNoiseBuffer(this.ctx, 1.0);
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume();
+          }
+          return this.ctx;
+        }
+
+        createNoiseBuffer(ctx, seconds) {
+          const sr = ctx.sampleRate;
+          const length = Math.floor(sr * seconds);
+          const buffer = ctx.createBuffer(1, length, sr);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          return buffer;
+        }
+
+        playPenconBronze(ctx, dest, noiseBuf, when, { freq, decay = 0.85, volume = 0.5, fmRatio = 2.41, fmDepth = 280, bloom = 0.006, beaterFreq = 1650 }, vel = 1.0) {
+          const vCurve = Math.pow(vel, 1.35);
+          const adjVol = volume * (0.18 + 0.82 * vCurve);
+          const adjDecay = decay * (0.72 + 0.30 * vel);
+          const adjFmDepth = fmDepth * (0.28 + 0.92 * vel);
+
+          const outGain = ctx.createGain();
+          outGain.gain.setValueAtTime(0.0001, when);
+          outGain.gain.linearRampToValueAtTime(adjVol, when + bloom);
+          outGain.gain.exponentialRampToValueAtTime(adjVol * 0.36, when + adjDecay * 0.28);
+          outGain.gain.exponentialRampToValueAtTime(0.0008, when + adjDecay);
+          outGain.connect(dest);
+
+          const carrier = ctx.createOscillator();
+          carrier.type = "sine";
+          carrier.frequency.setValueAtTime(freq * (1.008 + 0.016 * vel), when);
+          carrier.frequency.exponentialRampToValueAtTime(freq, when + 0.025);
+
+          const mod = ctx.createOscillator();
+          mod.type = "sine";
+          mod.frequency.setValueAtTime(freq * fmRatio, when);
+
+          const modGain = ctx.createGain();
+          modGain.gain.setValueAtTime(adjFmDepth, when);
+          modGain.gain.exponentialRampToValueAtTime(4, when + Math.min(0.24, adjDecay * 0.35));
+
+          mod.connect(modGain);
+          modGain.connect(carrier.frequency);
+          carrier.connect(outGain);
+
+          carrier.start(when);
+          mod.start(when);
+          carrier.stop(when + adjDecay + 0.05);
+          mod.stop(when + adjDecay + 0.05);
+
+          const brightScale = 0.35 + 0.75 * vel;
+          const modes = [
+            { r: 1.52, amp: 0.22 * brightScale, dur: adjDecay * 0.55 },
+            { r: 2.01, amp: 0.26 * brightScale, dur: adjDecay * 0.65 },
+            { r: 2.94, amp: 0.14 * brightScale, dur: adjDecay * 0.28 }
+          ];
+          modes.forEach((m) => {
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq * m.r, when);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, when);
+            g.gain.linearRampToValueAtTime(m.amp * adjVol, when + bloom);
+            g.gain.exponentialRampToValueAtTime(0.0006, when + m.dur);
+            osc.connect(g);
+            g.connect(dest);
+            osc.start(when);
+            osc.stop(when + m.dur + 0.03);
+          });
+
+          const stick = ctx.createBufferSource();
+          stick.buffer = noiseBuf;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(beaterFreq * (0.75 + 0.3 * vel), when);
+          bp.Q.value = 2.6;
+          const sGain = ctx.createGain();
+          sGain.gain.setValueAtTime(adjVol * (0.20 + 0.25 * vel), when);
+          sGain.gain.exponentialRampToValueAtTime(0.001, when + 0.018);
+
+          stick.connect(bp);
+          bp.connect(sGain);
+          sGain.connect(dest);
+          stick.start(when);
+          stick.stop(when + 0.025);
+        }
+
+        playHeavyGong(ctx, dest, noiseBuf, when, { freq, decay = 2.8, volume = 0.72, ombakHz = 1.65, subBoost = 0.55 }, vel = 1.0) {
+          const vCurve = Math.pow(vel, 1.35);
+          const adjVol = volume * (0.18 + 0.82 * vCurve);
+          const adjDecay = decay * (0.75 + 0.28 * vel);
+
+          const outGain = ctx.createGain();
+          outGain.gain.setValueAtTime(0.0001, when);
+          outGain.gain.linearRampToValueAtTime(adjVol * 0.72, when + 0.012);
+          outGain.gain.linearRampToValueAtTime(adjVol, when + 0.048);
+          outGain.gain.exponentialRampToValueAtTime(0.0008, when + adjDecay);
+          outGain.connect(dest);
+
+          const oscA = ctx.createOscillator();
+          oscA.type = "sine";
+          oscA.frequency.setValueAtTime(freq * (1.01 + 0.022 * vel), when);
+          oscA.frequency.exponentialRampToValueAtTime(freq, when + 0.06);
+
+          const oscB = ctx.createOscillator();
+          oscB.type = "sine";
+          oscB.frequency.setValueAtTime(freq + ombakHz, when);
+
+          const fmMod = ctx.createOscillator();
+          fmMod.type = "sine";
+          fmMod.frequency.setValueAtTime(freq * 1.5, when);
+          const fmGain = ctx.createGain();
+          fmGain.gain.setValueAtTime(freq * (0.30 + 0.65 * vel), when);
+          fmGain.gain.exponentialRampToValueAtTime(2, when + 0.35);
+          fmMod.connect(fmGain);
+          fmGain.connect(oscA.frequency);
+
+          oscA.connect(outGain);
+          oscB.connect(outGain);
+
+          const oct = ctx.createOscillator();
+          oct.type = "triangle";
+          oct.frequency.setValueAtTime(freq * 2.0, when);
+          const octFilter = ctx.createBiquadFilter();
+          octFilter.type = "lowpass";
+          octFilter.frequency.setValueAtTime(freq * (2.6 + 2.2 * vel), when);
+          octFilter.frequency.exponentialRampToValueAtTime(freq * 1.9, when + adjDecay * 0.6);
+
+          const octGain = ctx.createGain();
+          octGain.gain.setValueAtTime(adjVol * (0.28 + 0.20 * vel), when);
+          octGain.gain.exponentialRampToValueAtTime(0.0008, when + adjDecay * 0.85);
+          oct.connect(octFilter);
+          octFilter.connect(octGain);
+          octGain.connect(dest);
+
+          if (subBoost > 0) {
+            const sub = ctx.createOscillator();
+            sub.type = "sine";
+            sub.frequency.setValueAtTime(freq * 0.5, when);
+            const sGain = ctx.createGain();
+            sGain.gain.setValueAtTime(adjVol * subBoost, when);
+            sGain.gain.exponentialRampToValueAtTime(0.001, when + adjDecay * 0.9);
+            sub.connect(sGain);
+            sGain.connect(dest);
+            sub.start(when);
+            sub.stop(when + adjDecay + 0.04);
+          }
+
+          const thud = ctx.createBufferSource();
+          thud.buffer = noiseBuf;
+          const lp = ctx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.frequency.setValueAtTime(280 + 140 * vel, when);
+          const tGain = ctx.createGain();
+          tGain.gain.setValueAtTime(adjVol * (0.18 + 0.22 * vel), when);
+          tGain.gain.exponentialRampToValueAtTime(0.001, when + 0.055);
+          thud.connect(lp);
+          lp.connect(tGain);
+          tGain.connect(dest);
+
+          oscA.start(when);
+          oscB.start(when);
+          fmMod.start(when);
+          oct.start(when);
+          thud.start(when);
+
+          oscA.stop(when + adjDecay + 0.05);
+          oscB.stop(when + adjDecay + 0.05);
+          fmMod.stop(when + 0.45);
+          oct.stop(when + adjDecay + 0.05);
+          thud.stop(when + 0.06);
+        }
+
+        playGujih(ctx, dest, noiseBuf, when, vel = 1.0) {
+          const vCurve = Math.pow(vel, 1.3);
+          const adjVol = 0.18 + 0.82 * vCurve;
+          const decay = 0.18 + 0.14 * vel;
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuf;
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(4600 + 1600 * vel, when);
+          bp.Q.value = 1.25;
+
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.001, when);
+          nGain.gain.linearRampToValueAtTime(0.46 * adjVol, when + 0.003);
+          nGain.gain.exponentialRampToValueAtTime(0.001, when + decay);
+
+          noise.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(dest);
+          noise.start(when);
+          noise.stop(when + decay + 0.02);
+
+          const clashFreqs = [2780, 3690, 4820, 6190];
+          clashFreqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, when);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime((0.09 * adjVol) / (idx * 0.35 + 1), when);
+            g.gain.exponentialRampToValueAtTime(0.0005, when + 0.12 + 0.06 * vel);
+            osc.connect(g);
+            g.connect(dest);
+            osc.start(when);
+            osc.stop(when + 0.20);
+          });
+        }
+
+        playGindang(ctx, dest, noiseBuf, when, isLarge, vel = 1.0) {
+          const vCurve = Math.pow(vel, 1.3);
+          const adjVol = 0.20 + 0.80 * vCurve;
+
+          if (isLarge) {
+            const decay = 0.36 + 0.10 * vel;
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(125 + 48 * vel, when);
+            osc.frequency.exponentialRampToValueAtTime(76, when + 0.075);
+            osc.frequency.exponentialRampToValueAtTime(64, when + decay);
+
+            const warmHarm = ctx.createOscillator();
+            warmHarm.type = "triangle";
+            warmHarm.frequency.setValueAtTime(185 + 65 * vel, when);
+            warmHarm.frequency.exponentialRampToValueAtTime(118, when + 0.07);
+
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, when);
+            g.gain.linearRampToValueAtTime(0.88 * adjVol, when + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.001, when + decay);
+
+            const hGain = ctx.createGain();
+            hGain.gain.setValueAtTime(0.35 * (0.4 + 0.7 * vel), when);
+            hGain.gain.exponentialRampToValueAtTime(0.001, when + 0.18);
+
+            osc.connect(g);
+            warmHarm.connect(hGain);
+            hGain.connect(g);
+            g.connect(dest);
+
+            osc.start(when);
+            warmHarm.start(when);
+            osc.stop(when + decay + 0.02);
+            warmHarm.stop(when + 0.2);
+
+            const slap = ctx.createBufferSource();
+            slap.buffer = noiseBuf;
+            const lp = ctx.createBiquadFilter();
+            lp.type = "lowpass";
+            lp.frequency.setValueAtTime(340 + 220 * vel, when);
+            const sGain = ctx.createGain();
+            sGain.gain.setValueAtTime(0.32 * adjVol, when);
+            sGain.gain.exponentialRampToValueAtTime(0.001, when + 0.035);
+            slap.connect(lp);
+            lp.connect(sGain);
+            sGain.connect(dest);
+            slap.start(when);
+            slap.stop(when + 0.04);
+          } else {
+            const decay = 0.16 + 0.06 * vel;
+            const osc = ctx.createOscillator();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(420 + 85 * vel, when);
+            osc.frequency.exponentialRampToValueAtTime(245, when + 0.035);
+
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, when);
+            g.gain.linearRampToValueAtTime(0.60 * adjVol, when + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.001, when + decay);
+            osc.connect(g);
+            g.connect(dest);
+            osc.start(when);
+            osc.stop(when + decay + 0.02);
+
+            const snap = ctx.createBufferSource();
+            snap.buffer = noiseBuf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.setValueAtTime(1350 + 450 * vel, when);
+            bp.Q.value = 1.5;
+            const sGain = ctx.createGain();
+            sGain.gain.setValueAtTime(0.48 * adjVol, when);
+            sGain.gain.exponentialRampToValueAtTime(0.001, when + 0.065);
+            snap.connect(bp);
+            bp.connect(sGain);
+            sGain.connect(dest);
+            snap.start(when);
+            snap.stop(when + 0.075);
+          }
+        }
+
+        triggerOnContext(ctx, dest, noiseBuf, when, soundId, larasKey, vel = 1.0) {
+          const preset = LARAS_PRESETS[larasKey || activeLarasKey].notes;
+          const clampedVel = Math.max(0.15, Math.min(1.0, vel));
+
+          if (soundId.startsWith("kulittang_")) {
+            const f = preset[soundId].freq;
+            this.playPenconBronze(ctx, dest, noiseBuf, when, {
+              freq: f,
+              decay: 0.88,
+              volume: 0.56,
+              fmRatio: 2.38,
+              fmDepth: f * 0.85,
+              beaterFreq: Math.min(2600, f * 3.4)
+            }, clampedVel);
+            return;
+          }
+
+          switch (soundId) {
+            case "bende_1":
+            case "bende_2": {
+              const f = preset[soundId].freq;
+              this.playPenconBronze(ctx, dest, noiseBuf, when, {
+                freq: f,
+                decay: 1.55,
+                volume: 0.50,
+                fmRatio: 2.65,
+                fmDepth: f * 0.95,
+                bloom: 0.01,
+                beaterFreq: 1350
+              }, clampedVel);
+              break;
+            }
+            case "talo_lunik":
+              this.playHeavyGong(ctx, dest, noiseBuf, when, {
+                freq: preset.talo_lunik.freq,
+                decay: 1.95,
+                volume: 0.60,
+                ombakHz: 1.4,
+                subBoost: 0.15
+              }, clampedVel);
+              break;
+            case "talo_balak":
+              this.playHeavyGong(ctx, dest, noiseBuf, when, {
+                freq: preset.talo_balak.freq,
+                decay: 2.55,
+                volume: 0.72,
+                ombakHz: 1.8,
+                subBoost: 0.35
+              }, clampedVel);
+              break;
+            case "gung_1":
+              this.playHeavyGong(ctx, dest, noiseBuf, when, {
+                freq: preset.gung_1.freq,
+                decay: 3.40,
+                volume: 0.78,
+                ombakHz: 1.5,
+                subBoost: 0.65
+              }, clampedVel);
+              break;
+            case "gung_2":
+              this.playHeavyGong(ctx, dest, noiseBuf, when, {
+                freq: preset.gung_2.freq,
+                decay: 4.30,
+                volume: 0.86,
+                ombakHz: 1.65,
+                subBoost: 0.45
+              }, clampedVel);
+              break;
+            case "gujih":
+              this.playGujih(ctx, dest, noiseBuf, when, clampedVel);
+              break;
+            case "gindang_besar":
+              this.playGindang(ctx, dest, noiseBuf, when, true, clampedVel);
+              break;
+            case "gindang_kecil":
+              this.playGindang(ctx, dest, noiseBuf, when, false, clampedVel);
+              break;
+          }
+        }
+
+        trigger(soundId, larasKey, vel = 1.0) {
+          const ctx = this.ensureContext();
+          this.triggerOnContext(ctx, this.compressor, this.noiseBuffer, ctx.currentTime, soundId, larasKey, vel);
+        }
+      }
+
+      const audio = new TaloBalakAudioEngine();
+
+      /* =====================================================================
+         3. MESIN DETEKSI VELOCITY SENSITIVITY / TOUCH RESPONSE
+            Menggabungkan: Tekanan (e.pressure), Luas Sentuh Jari (width*height),
+            dan Zona Pukulan (Tengah = Aksen Kuat, Tepi = Halus/Lirih)
+         ===================================================================== */
+      const velocityModeSelect = document.getElementById("velocityModeSelect");
+      const velocityCurveSelect = document.getElementById("velocityCurveSelect");
+      const velMeterFill = document.getElementById("velMeterFill");
+      const velMeterLabel = document.getElementById("velMeterLabel");
+
+      let velocityMode = "auto";
+      let velocityCurve = "normal";
+      let pressureVariationDetected = false;
+      let adaptiveMinArea = 320;
+      let adaptiveMaxArea = 2200;
+
+      velocityModeSelect.addEventListener("change", (e) => {
+        velocityMode = e.target.value;
+        if (velocityMode === "off") {
+          updateVelocityMeter(1.0);
+        }
+      });
+
+      velocityCurveSelect.addEventListener("change", (e) => {
+        velocityCurve = e.target.value;
+      });
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function computeTouchVelocity(e, pad) {
+        if (velocityMode === "off") return 1.0;
+
+        // 1. Hitung skor zona pukulan (jarak dari pusat target visual/pad)
+        let zoneScore = 0.85;
+        if (pad && typeof e.clientX === "number" && typeof e.clientY === "number") {
+          const targetEl = pad.querySelector(".pencon-disc, .gong-visual, .drum-head") || pad;
+          const rect = targetEl.getBoundingClientRect();
+          const padRect = pad.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const maxR = Math.max(24, Math.hypot(padRect.width * 0.55, padRect.height * 0.55));
+          const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+          const normDist = clamp(dist / maxR, 0, 1);
+          // Tengah = 1.0, semakin ke tepi semakin lirih (~0.38)
+          zoneScore = 1.0 - normDist * 0.62;
+        }
+
+        // 2. Hitung skor tekanan sensor hardware (e.pressure)
+        const hasPressure = typeof e.pressure === "number" && e.pressure > 0;
+        if (hasPressure && e.pressure !== 0.5 && e.pressure !== 1.0) {
+          pressureVariationDetected = true;
+        }
+        const pressureScore = hasPressure ? clamp(e.pressure, 0.15, 1.0) : 0.72;
+
+        // 3. Hitung skor luas sentuhan ujung jari di layar sentuh kapasitif Android
+        const w = typeof e.width === "number" ? e.width : 1;
+        const h = typeof e.height === "number" ? e.height : 1;
+        const hasContactArea = e.pointerType === "touch" && w > 2 && h > 2;
+        let areaScore = 0.72;
+        if (hasContactArea) {
+          const area = w * h;
+          if (area < adaptiveMinArea) adaptiveMinArea = Math.max(120, area * 0.9);
+          if (area > adaptiveMaxArea) adaptiveMaxArea = Math.min(5500, area * 1.05);
+          const span = Math.max(350, adaptiveMaxArea - adaptiveMinArea);
+          areaScore = clamp(0.28 + 0.72 * ((area - adaptiveMinArea) / span), 0.25, 1.0);
+        }
+
+        // 4. Gabungkan sesuai mode yang dipilih
+        let rawVel = 0.85;
+        if (velocityMode === "sensor") {
+          if (e.pointerType === "pen") {
+            rawVel = pressureScore;
+          } else if (e.pointerType === "touch") {
+            if (pressureVariationDetected && hasContactArea) {
+              rawVel = 0.55 * pressureScore + 0.45 * areaScore;
+            } else if (pressureVariationDetected) {
+              rawVel = pressureScore;
+            } else if (hasContactArea) {
+              rawVel = areaScore;
+            } else {
+              rawVel = pressureScore;
+            }
+          } else {
+            rawVel = 0.85;
+          }
+        } else {
+          // Mode Otomatis (Terbaik untuk semua HP Android & Desktop)
+          if (e.pointerType === "pen") {
+            rawVel = 0.72 * pressureScore + 0.28 * zoneScore;
+          } else if (e.pointerType === "touch") {
+            if (pressureVariationDetected && hasContactArea) {
+              rawVel = 0.42 * pressureScore + 0.33 * areaScore + 0.25 * zoneScore;
+            } else if (pressureVariationDetected) {
+              rawVel = 0.65 * pressureScore + 0.35 * zoneScore;
+            } else if (hasContactArea) {
+              rawVel = 0.54 * areaScore + 0.46 * zoneScore;
+            } else {
+              rawVel = zoneScore;
+            }
+          } else {
+            // Mouse / Trackpad: gunakan zona pukul (tengah keras, pinggir lirih)
+            rawVel = zoneScore;
+          }
+        }
+
+        // 5. Terapkan kurva respons
+        let curved = rawVel;
+        if (velocityCurve === "soft") {
+          curved = Math.pow(rawVel, 1.38);
+        } else if (velocityCurve === "sharp") {
+          curved = Math.pow(rawVel, 0.70);
+        }
+
+        return clamp(curved, 0.20, 1.0);
+      }
+
+      function describeVelocity(vel) {
+        if (vel >= 0.85) return "Aksen Kuat";
+        if (vel >= 0.62) return "Sedang";
+        if (vel >= 0.40) return "Halus";
+        return "Lirih";
+      }
+
+      function updateVelocityMeter(vel) {
+        const pct = Math.round(vel * 100);
+        const midi = Math.round(vel * 127);
+        velMeterFill.style.width = `${pct}%`;
+        velMeterLabel.textContent = `${pct}% (MIDI ${midi} • ${describeVelocity(vel)})`;
+      }
+
+      function showPadVelocityBadge(pad, vel) {
+        if (!pad) return;
+        const badge = pad.querySelector(".vel-badge");
+        if (!badge) return;
+        const pct = Math.round(vel * 100);
+        badge.textContent = `${pct}%`;
+        badge.style.color = vel >= 0.85 ? "#fca5a5" : (vel >= 0.6 ? "#facc15" : "#7dd3fc");
+        badge.classList.add("show");
+        clearTimeout(pad._velBadgeTimer);
+        pad._velBadgeTimer = setTimeout(() => {
+          badge.classList.remove("show");
+        }, 520);
+      }
+
+      /* =====================================================================
+         4. KOMPOSISI LAGU: "TABUH PENYAMBUTAN PEPADUN (1 LAGU UTUH)"
+         ===================================================================== */
+      const K = (n) => {
+        if (n === "1̇") return { disp: "1̇", sound: "kulittang_1h", dotAbove: "1" };
+        if (n === "2̇") return { disp: "2̇", sound: "kulittang_2h", dotAbove: "2" };
+        return { disp: String(n), sound: `kulittang_${n}` };
+      };
+      const TL = { disp: "3", sound: "talo_lunik" };
+      const TB = { disp: "5", sound: "talo_balak" };
+      const G1 = { disp: "6", sound: "gung_1" };
+      const G2 = { disp: "1", sound: "gung_2" };
+      const B1 = { disp: "2", sound: "bende_1" };
+      const B2 = { disp: "4", sound: "bende_2" };
+      const RJ = { disp: "R/7", sound: "gujih" };
+      const GD = { disp: "D", sound: "gindang_besar" };
+      const GT = { disp: "T", sound: "gindang_kecil" };
+
+      const SONG_ROWS = [
+        {
+          id: "kulittang",
+          shortName: "Kulittang",
+          player: 1,
+          name: "Kulittang (1–2̇)",
+          playerColor: "var(--p1-color)",
+          beats: [
+            K(3), null, K(2), K(3),   K(2), K(1), K(2), K(3),
+            K(6), K(6), K(6), K(3),   K(6), K(6), K(3), K(6),
+            K(3), K(6), K(5), K(2),   K(3), K(5), K(6), K("1̇"),
+            K("2̇"), K("1̇"), K(6), K(5), K(3), K(2), K(1), null
+          ]
+        },
+        {
+          id: "talo_balak",
+          shortName: "Talo Balak",
+          player: 2,
+          name: "Talo Balak (5 / -)",
+          playerColor: "var(--p2-color)",
+          beats: [
+            null, null, null, null,   TB,   null, null, null,
+            TB,   null, null, null,   TB,   null, TB,   null,
+            TB,   null, TB,   null,   TB,   null, TB,   null,
+            TB,   null, TB,   null,   TB,   null, TB,   null
+          ]
+        },
+        {
+          id: "talo_lunik",
+          shortName: "Talo Lunik",
+          player: 2,
+          name: "Talo Lunik (3 / +)",
+          playerColor: "var(--p2-color)",
+          beats: [
+            null, null, TL,   null,   null, null, TL,   null,
+            null, TL,   null, TL,     null, TL,   null, TL,
+            null, TL,   null, TL,     null, TL,   null, TL,
+            null, TL,   null, TL,     null, TL,   null, null
+          ]
+        },
+        {
+          id: "gung_1",
+          shortName: "Gung 1",
+          player: 3,
+          name: "Gung 1 (6 Rendah)",
+          playerColor: "var(--p3-color)",
+          beats: [
+            null, null, null, null,   null, null, null, G1,
+            null, null, null, null,   null, null, null, null,
+            null, null, null, null,   null, null, null, G1,
+            null, null, null, null,   null, null, null, null
+          ]
+        },
+        {
+          id: "gung_2",
+          shortName: "Gung 2",
+          player: 3,
+          name: "Gung 2 (1 Penutup)",
+          playerColor: "var(--p3-color)",
+          beats: [
+            null, null, null, null,   null, null, null, null,
+            null, null, null, null,   null, null, null, G2,
+            null, null, null, null,   null, null, null, null,
+            null, null, null, null,   null, null, null, G2
+          ]
+        },
+        {
+          id: "bende_1",
+          shortName: "Bende 1",
+          player: 4,
+          name: "Bende 1 (2)",
+          playerColor: "var(--p4-color)",
+          beats: [
+            B1,   null, null, null,   B1,   null, null, null,
+            B1,   null, null, null,   B1,   null, null, null,
+            B1,   null, null, null,   B1,   null, null, null,
+            B1,   null, null, null,   B1,   null, null, null
+          ]
+        },
+        {
+          id: "bende_2",
+          shortName: "Bende 2",
+          player: 4,
+          name: "Bende 2 (4)",
+          playerColor: "var(--p4-color)",
+          beats: [
+            null, null, B2,   null,   null, null, B2,   null,
+            null, null, B2,   null,   null, null, B2,   null,
+            null, null, B2,   null,   null, null, B2,   null,
+            null, null, B2,   null,   null, null, B2,   null
+          ]
+        },
+        {
+          id: "gujih",
+          shortName: "Gujih/Rujih",
+          player: 5,
+          name: "Gujih / Rujih (R/7)",
+          playerColor: "var(--p5-color)",
+          beats: [
+            RJ, null, RJ, RJ,   RJ, null, RJ, RJ,
+            RJ, RJ,   RJ, null, RJ, RJ,   RJ, RJ,
+            RJ, null, RJ, RJ,   RJ, RJ,   RJ, null,
+            RJ, RJ,   RJ, RJ,   RJ, RJ,   RJ, null
+          ]
+        },
+        {
+          id: "gindang_besar",
+          shortName: "Gindang Besar",
+          player: 6,
+          name: "Gindang Besar (D/1)",
+          playerColor: "var(--p6-color)",
+          beats: [
+            GD, null, null, GD,   null, null, GD, null,
+            GD, null, GD,   null, GD,   null, GD, null,
+            GD, null, null, GD,   GD,   null, GD, null,
+            GD, null, GD,   null, GD,   GD,   GD, null
+          ]
+        },
+        {
+          id: "gindang_kecil",
+          shortName: "Gindang Kecil",
+          player: 6,
+          name: "Gindang Kecil (T/5)",
+          playerColor: "var(--p6-color)",
+          beats: [
+            null, GT, GT, null,   GT, GT, null, GT,
+            null, GT, null, GT,   null, GT, GT, GT,
+            null, GT, GT, null,   null, GT, null, GT,
+            null, GT, null, GT,   null, null, null, null
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         5. SINKRONISASI LARAS & MULTI-TOUCH
+         ===================================================================== */
+      const larasSelect = document.getElementById("larasSelect");
+      const kulittangLarasInfo = document.getElementById("kulittangLarasInfo");
+
+      function updateLarasUI() {
+        const preset = LARAS_PRESETS[activeLarasKey];
+        kulittangLarasInfo.textContent = preset.label;
+        document.querySelectorAll("[data-freq-label]").forEach((el) => {
+          const key = el.dataset.freqLabel;
+          if (preset.notes[key]) {
+            el.textContent = preset.notes[key].sub;
+          }
+        });
+      }
+
+      larasSelect.addEventListener("change", (e) => {
+        activeLarasKey = e.target.value;
+        updateLarasUI();
+        showLiveFeed("Laras: " + LARAS_PRESETS[activeLarasKey].label);
+      });
+      updateLarasUI();
+
+      const touchCountEl = document.getElementById("touchCount");
+      const touchDotEl = document.getElementById("touchDot");
+      const liveFeedEl = document.getElementById("liveFeed");
+
+      const activePointers = new Map();
+      const padElementsBySound = new Map();
+
+      document.querySelectorAll("[data-sound]").forEach((pad) => {
+        padElementsBySound.set(pad.dataset.sound, pad);
+      });
+
+      function updateTouchIndicator() {
+        const count = activePointers.size;
+        touchCountEl.textContent = String(count);
+        touchDotEl.classList.toggle("active", count > 0);
+      }
+
+      let feedTimeout = null;
+      function showLiveFeed(text) {
+        liveFeedEl.textContent = "♪ " + text;
+        clearTimeout(feedTimeout);
+        feedTimeout = setTimeout(() => {
+          if (!isPlaying && !isRecording && !isPlayingRecording) {
+            liveFeedEl.textContent = "Siap Ditabuh";
+          }
+        }, 1200);
+      }
+
+      function flashPad(pad, duration = 170, vel = 0.85) {
+        if (!pad) return;
+        pad.style.setProperty("--vel-intensity", vel.toFixed(2));
+        pad.classList.add("pad-active");
+        clearTimeout(pad._flashTimer);
+        pad._flashTimer = setTimeout(() => {
+          pad.classList.remove("pad-active");
+        }, duration);
+      }
+
+      /* =====================================================================
+         6. MODE REKAM LENGKAP + EKSPOR FILE AUDIO .WAV (MENYIMPAN VELOCITY)
+         ===================================================================== */
+      const STORAGE_KEY = "talo_balak_gtk_dente_teladas_rec_v2";
+      const btnRecord = document.getElementById("btnRecord");
+      const btnStopRecord = document.getElementById("btnStopRecord");
+      const btnPlayRecord = document.getElementById("btnPlayRecord");
+      const btnDownloadWav = document.getElementById("btnDownloadWav");
+      const btnClearRecord = document.getElementById("btnClearRecord");
+      const chkIncludeDemo = document.getElementById("chkIncludeDemo");
+      const recLed = document.getElementById("recLed");
+      const recStatusText = document.getElementById("recStatusText");
+
+      let isRecording = false;
+      let isPlayingRecording = false;
+      let recordStartTime = 0;
+      let recordTimerInterval = null;
+      let recordedEvents = []; // [{ timeMs, soundId, label, laras, vel }]
+      let playbackTimers = [];
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+        const s = String(totalSec % 60).padStart(2, "0");
+        return `${m}:${s}`;
+      }
+
+      function saveRecordingLocally() {
+        try {
+          if (recordedEvents.length > 0) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(recordedEvents));
+          } else {
+            localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {}
+      }
+
+      function loadRecordingLocally() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              recordedEvents = parsed;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function updateRecordUI() {
+        recLed.classList.toggle("recording", isRecording);
+        recLed.classList.toggle("playing", isPlayingRecording);
+
+        const hasData = recordedEvents.length > 0;
+        btnRecord.classList.toggle("is-recording", isRecording);
+        btnRecord.disabled = isRecording;
+        btnStopRecord.disabled = !isRecording;
+        btnPlayRecord.disabled = isRecording || !hasData;
+        btnDownloadWav.disabled = isRecording || !hasData;
+        btnClearRecord.disabled = isRecording || !hasData;
+
+        if (isRecording) {
+          const elapsed = performance.now() - recordStartTime;
+          recStatusText.textContent = `Merekam... ${formatDuration(elapsed)} (${recordedEvents.length} tabuhan)`;
+        } else if (isPlayingRecording) {
+          recStatusText.textContent = `Memutar Rekaman (${recordedEvents.length} tabuhan)...`;
+        } else if (hasData) {
+          const spanMs = recordedEvents[recordedEvents.length - 1].timeMs - recordedEvents[0].timeMs;
+          recStatusText.textContent = `Rekaman siap • ${formatDuration(spanMs)} (${recordedEvents.length} tabuhan)`;
+        } else {
+          recStatusText.textContent = "Belum ada rekaman • 00:00 (0 tabuhan)";
+        }
+      }
+
+      function recordHit(soundId, label, vel = 1.0) {
+        if (!isRecording) return;
+        recordedEvents.push({
+          timeMs: performance.now() - recordStartTime,
+          soundId,
+          label,
+          laras: activeLarasKey,
+          vel: Number(vel.toFixed(3))
+        });
+        updateRecordUI();
+      }
+
+      function stopRecordingPlayback() {
+        playbackTimers.forEach((t) => clearTimeout(t));
+        playbackTimers = [];
+        isPlayingRecording = false;
+        btnPlayRecord.textContent = "▶ Putar Rekaman";
+        updateRecordUI();
+      }
+
+      function startRecording() {
+        audio.ensureContext();
+        if (isPlayingRecording) stopRecordingPlayback();
+
+        recordedEvents = [];
+        isRecording = true;
+        recordStartTime = performance.now();
+        liveFeedEl.textContent = "● Merekam Tabuhan";
+
+        clearInterval(recordTimerInterval);
+        recordTimerInterval = setInterval(updateRecordUI, 250);
+        updateRecordUI();
+      }
+
+      function stopRecording() {
+        if (!isRecording) return;
+        isRecording = false;
+        clearInterval(recordTimerInterval);
+        saveRecordingLocally();
+        liveFeedEl.textContent = recordedEvents.length > 0 ? "Rekaman Tersimpan" : "Siap Ditabuh";
+        updateRecordUI();
+      }
+
+      function playRecordedPerformance() {
+        if (recordedEvents.length === 0) return;
+        audio.ensureContext();
+        if (isPlaying) stopAutoPlay(true);
+
+        if (isPlayingRecording) {
+          stopRecordingPlayback();
+          return;
+        }
+
+        isPlayingRecording = true;
+        btnPlayRecord.textContent = "■ Stop Putar";
+        updateRecordUI();
+
+        const firstOffset = recordedEvents[0].timeMs;
+        let maxDelay = 0;
+
+        recordedEvents.forEach((ev) => {
+          const delay = Math.max(0, ev.timeMs - firstOffset);
+          if (delay > maxDelay) maxDelay = delay;
+          const vel = typeof ev.vel === "number" ? ev.vel : 1.0;
+
+          const t = setTimeout(() => {
+            if (!isPlayingRecording) return;
+            audio.trigger(ev.soundId, ev.laras || activeLarasKey, vel);
+            const pad = padElementsBySound.get(ev.soundId);
+            flashPad(pad, 190, vel);
+            showPadVelocityBadge(pad, vel);
+            updateVelocityMeter(vel);
+            showLiveFeed(`Putar: ${ev.label} (${Math.round(vel * 100)}%)`);
+          }, delay);
+          playbackTimers.push(t);
+        });
+
+        const endTimer = setTimeout(() => {
+          stopRecordingPlayback();
+          liveFeedEl.textContent = "Selesai Putar Rekaman";
+        }, maxDelay + 500);
+        playbackTimers.push(endTimer);
+      }
+
+      function encodeAudioBufferToWav(audioBuffer) {
+        const numChannels = audioBuffer.numberOfChannels;
+        const sampleRate = audioBuffer.sampleRate;
+        const length = audioBuffer.length;
+        const bytesPerSample = 2;
+        const blockAlign = numChannels * bytesPerSample;
+        const byteRate = sampleRate * blockAlign;
+        const dataSize = length * blockAlign;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+
+        const writeStr = (offset, str) => {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        };
+
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, dataSize, true);
+
+        const channels = [];
+        for (let c = 0; c < numChannels; c++) {
+          channels.push(audioBuffer.getChannelData(c));
+        }
+
+        let offset = 44;
+        for (let i = 0; i < length; i++) {
+          for (let c = 0; c < numChannels; c++) {
+            const sample = Math.max(-1, Math.min(1, channels[c][i]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+            offset += 2;
+          }
+        }
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      async function downloadRecordedWav() {
+        if (recordedEvents.length === 0) return;
+
+        const originalText = btnDownloadWav.textContent;
+        btnDownloadWav.disabled = true;
+        btnDownloadWav.textContent = "⏳ Memproses WAV...";
+
+        try {
+          const OfflineCtx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+          const sampleRate = 44100;
+          const firstOffset = recordedEvents[0].timeMs;
+          const lastOffset = recordedEvents[recordedEvents.length - 1].timeMs - firstOffset;
+          const durationSec = (lastOffset / 1000) + 4.8;
+
+          const offCtx = new OfflineCtx(2, Math.ceil(sampleRate * durationSec), sampleRate);
+          const offComp = offCtx.createDynamicsCompressor();
+          offComp.threshold.value = -13;
+          offComp.knee.value = 16;
+          offComp.ratio.value = 5.5;
+          offComp.attack.value = 0.002;
+          offComp.release.value = 0.18;
+
+          const offMaster = offCtx.createGain();
+          offMaster.gain.value = 0.95;
+          offComp.connect(offMaster);
+          offMaster.connect(offCtx.destination);
+
+          const offNoise = audio.createNoiseBuffer(offCtx, 1.0);
+
+          recordedEvents.forEach((ev) => {
+            const whenSec = Math.max(0.05, ((ev.timeMs - firstOffset) / 1000) + 0.12);
+            const vel = typeof ev.vel === "number" ? ev.vel : 1.0;
+            audio.triggerOnContext(offCtx, offComp, offNoise, whenSec, ev.soundId, ev.laras || activeLarasKey, vel);
+          });
+
+          const renderedBuffer = await offCtx.startRendering();
+          const wavBlob = encodeAudioBufferToWav(renderedBuffer);
+          const url = URL.createObjectURL(wavBlob);
+
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `talo-balak-gtk-dente-teladas-${Date.now()}.wav`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          showLiveFeed("File WAV Diunduh!");
+        } catch (err) {
+          alert("Gagal memproses file WAV di browser ini: " + err.message);
+        } finally {
+          btnDownloadWav.textContent = originalText;
+          updateRecordUI();
+        }
+      }
+
+      btnRecord.addEventListener("click", startRecording);
+      btnStopRecord.addEventListener("click", stopRecording);
+      btnPlayRecord.addEventListener("click", playRecordedPerformance);
+      btnDownloadWav.addEventListener("click", downloadRecordedWav);
+
+      btnClearRecord.addEventListener("click", () => {
+        if (isPlayingRecording) stopRecordingPlayback();
+        recordedEvents = [];
+        saveRecordingLocally();
+        updateRecordUI();
+        liveFeedEl.textContent = "Rekaman Dihapus";
+      });
+
+      loadRecordingLocally();
+      updateRecordUI();
+
+      /* =====================================================================
+         7. PEMUTARAN PAD INSTRUMEN DENGAN VELOCITY SENSITIVITY
+         ===================================================================== */
+      function playInstrumentPad(pad, vel = 1.0) {
+        const soundId = pad.dataset.sound;
+        const label = pad.dataset.label || soundId;
+        const pct = Math.round(vel * 100);
+
+        audio.trigger(soundId, activeLarasKey, vel);
+        flashPad(pad, 190, vel);
+        showPadVelocityBadge(pad, vel);
+        updateVelocityMeter(vel);
+        showLiveFeed(`${label} • ${pct}%`);
+        recordHit(soundId, label, vel);
+      }
+
+      document.querySelectorAll("[data-sound]").forEach((pad) => {
+        pad.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          if (!activePointers.has(e.pointerId)) {
+            activePointers.set(e.pointerId, pad);
+            updateTouchIndicator();
+          }
+          const vel = computeTouchVelocity(e, pad);
+          playInstrumentPad(pad, vel);
+        });
+
+        const releasePointer = (e) => {
+          if (activePointers.has(e.pointerId)) {
+            activePointers.delete(e.pointerId);
+            updateTouchIndicator();
+          }
+        };
+
+        pad.addEventListener("pointerup", releasePointer);
+        pad.addEventListener("pointercancel", releasePointer);
+        pad.addEventListener("pointerleave", releasePointer);
+        pad.addEventListener("contextmenu", (e) => e.preventDefault());
+      });
+
+      window.addEventListener("pointerup", (e) => {
+        if (activePointers.has(e.pointerId)) {
+          activePointers.delete(e.pointerId);
+          updateTouchIndicator();
+        }
+      });
+      window.addEventListener("pointercancel", (e) => {
+        if (activePointers.has(e.pointerId)) {
+          activePointers.delete(e.pointerId);
+          updateTouchIndicator();
+        }
+      });
+
+      // Tes Suara per Unit
+      document.querySelectorAll("[data-test-sound]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const soundId = btn.dataset.testSound;
+          const pad = padElementsBySound.get(soundId);
+          const label = pad ? pad.dataset.label : soundId;
+          audio.trigger(soundId, activeLarasKey, 0.92);
+          flashPad(pad, 280, 0.92);
+          updateVelocityMeter(0.92);
+          showLiveFeed("Tes: " + label);
+        });
+      });
+
+      // Tes Suara Tangga Nada Kulittang
+      let kulittangSweepTimers = [];
+      document.getElementById("testKulittangBtn").addEventListener("click", () => {
+        kulittangSweepTimers.forEach((t) => clearTimeout(t));
+        kulittangSweepTimers = [];
+        const seq = [
+          "kulittang_1", "kulittang_2", "kulittang_3",
+          "kulittang_4", "kulittang_5", "kulittang_6",
+          "kulittang_7", "kulittang_1h", "kulittang_2h"
+        ];
+        seq.forEach((sId, idx) => {
+          const t = setTimeout(() => {
+            const pad = padElementsBySound.get(sId);
+            const vel = 0.72 + (idx / seq.length) * 0.25;
+            audio.trigger(sId, activeLarasKey, vel);
+            flashPad(pad, 240, vel);
+            updateVelocityMeter(vel);
+            showLiveFeed("Tes: " + (pad ? pad.dataset.label : sId));
+          }, idx * 185);
+          kulittangSweepTimers.push(t);
+        });
+      });
+
+      /* =====================================================================
+         8. MODE BEBAS VS MODE PEMBAGIAN PERAN PEMAIN (P1 - P6)
+         ===================================================================== */
+      const btnModeFree = document.getElementById("btnModeFree");
+      const btnModeRoles = document.getElementById("btnModeRoles");
+      const playerRolesBar = document.getElementById("playerRolesBar");
+      const roleChips = document.querySelectorAll(".role-chip");
+      const instrumentSections = document.querySelectorAll(".instrument-section");
+
+      let currentMode = "free";
+      let selectedPlayer = "all";
+
+      function applyRoleHighlight() {
+        const scoreRows = document.querySelectorAll("#scoreTableBody tr");
+        if (currentMode === "free" || selectedPlayer === "all") {
+          instrumentSections.forEach((sec) => sec.classList.remove("role-dimmed", "role-highlighted"));
+          scoreRows.forEach((tr) => tr.classList.remove("row-dimmed", "row-highlighted"));
+          return;
+        }
+        instrumentSections.forEach((sec) => {
+          const isMatch = sec.dataset.playerGroup === selectedPlayer;
+          sec.classList.toggle("role-highlighted", isMatch);
+          sec.classList.toggle("role-dimmed", !isMatch);
+        });
+        scoreRows.forEach((tr) => {
+          const isMatch = tr.dataset.playerGroup === selectedPlayer;
+          tr.classList.toggle("row-highlighted", isMatch);
+          tr.classList.toggle("row-dimmed", !isMatch);
+        });
+      }
+
+      btnModeFree.addEventListener("click", () => {
+        currentMode = "free";
+        btnModeFree.classList.add("active-mode");
+        btnModeRoles.classList.remove("active-mode");
+        playerRolesBar.classList.remove("visible");
+        applyRoleHighlight();
+      });
+
+      btnModeRoles.addEventListener("click", () => {
+        currentMode = "roles";
+        btnModeRoles.classList.add("active-mode");
+        btnModeFree.classList.remove("active-mode");
+        playerRolesBar.classList.add("visible");
+        applyRoleHighlight();
+      });
+
+      roleChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          roleChips.forEach((c) => c.classList.remove("selected"));
+          chip.classList.add("selected");
+          selectedPlayer = chip.dataset.player;
+          applyRoleHighlight();
+          if (selectedPlayer !== "all") {
+            const targetSec = document.querySelector(`.instrument-section[data-player-group="${selectedPlayer}"]`);
+            if (targetSec) targetSec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      });
+
+      /* =====================================================================
+         9. MODE MUTE ALAT MUSIK PADA DEMO & TABEL PARTITUR 32 LANGKAH
+         ===================================================================== */
+      const mutedDemoInstruments = new Set();
+      const demoMuteChipsEl = document.getElementById("demoMuteChips");
+      const beatHeaderRow = document.getElementById("beatHeaderRow");
+      const scoreTableBody = document.getElementById("scoreTableBody");
+      const TOTAL_STEPS = 32;
+
+      function syncMuteUI() {
+        SONG_ROWS.forEach((row) => {
+          const isMuted = mutedDemoInstruments.has(row.id);
+          const chip = demoMuteChipsEl.querySelector(`[data-mute-chip="${row.id}"]`);
+          if (chip) {
+            chip.classList.toggle("is-muted", isMuted);
+            chip.innerHTML = `${isMuted ? "🔇" : "🔊"} ${row.shortName}`;
+          }
+          const tr = scoreTableBody.querySelector(`tr[data-row-id="${row.id}"]`);
+          if (tr) {
+            tr.classList.toggle("row-demo-muted", isMuted);
+            const rowBtn = tr.querySelector(".row-mute-btn");
+            if (rowBtn) {
+              rowBtn.classList.toggle("is-muted", isMuted);
+              rowBtn.textContent = isMuted ? "🔇 MUTE" : "🔊 ON";
+            }
+          }
+        });
+      }
+
+      function toggleDemoMute(rowId) {
+        if (mutedDemoInstruments.has(rowId)) {
+          mutedDemoInstruments.delete(rowId);
+        } else {
+          mutedDemoInstruments.add(rowId);
+        }
+        syncMuteUI();
+      }
+
+      document.getElementById("btnUnmuteAll").addEventListener("click", () => {
+        mutedDemoInstruments.clear();
+        syncMuteUI();
+      });
+
+      document.getElementById("btnMuteAll").addEventListener("click", () => {
+        SONG_ROWS.forEach((r) => mutedDemoInstruments.add(r.id));
+        syncMuteUI();
+      });
+
+      SONG_ROWS.forEach((row) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "mute-chip";
+        chip.dataset.muteChip = row.id;
+        chip.innerHTML = `🔊 ${row.shortName}`;
+        chip.title = `Klik untuk Mute/Unmute ${row.name} saat Demo Auto-Play`;
+        chip.addEventListener("click", () => toggleDemoMute(row.id));
+        demoMuteChipsEl.appendChild(chip);
+      });
+
+      for (let b = 0; b < TOTAL_STEPS; b++) {
+        const th = document.createElement("th");
+        th.textContent = String(b + 1);
+        th.dataset.beatCol = String(b);
+        if (b % 8 === 0) th.classList.add("beat-divider");
+        else if (b % 4 === 0) th.classList.add("subbeat-divider");
+        beatHeaderRow.appendChild(th);
+      }
+
+      SONG_ROWS.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.dataset.playerGroup = String(row.player);
+        tr.dataset.rowId = row.id;
+
+        const tdLabel = document.createElement("td");
+        tdLabel.className = "inst-col";
+
+        const muteBtn = document.createElement("button");
+        muteBtn.type = "button";
+        muteBtn.className = "row-mute-btn";
+        muteBtn.textContent = "🔊 ON";
+        muteBtn.title = `Mute/Unmute ${row.name} pada Demo`;
+        muteBtn.addEventListener("click", () => toggleDemoMute(row.id));
+
+        const dotSpan = document.createElement("span");
+        dotSpan.style.cssText = `display:inline-block;width:8px;height:8px;border-radius:50%;background:${row.playerColor};margin-right:6px;`;
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = row.name;
+
+        tdLabel.appendChild(muteBtn);
+        tdLabel.appendChild(dotSpan);
+        tdLabel.appendChild(nameSpan);
+        tr.appendChild(tdLabel);
+
+        row.beats.forEach((beatObj, bIdx) => {
+          const td = document.createElement("td");
+          td.className = "note-cell";
+          td.dataset.beatCol = String(bIdx);
+          if (bIdx % 8 === 0) td.classList.add("beat-divider");
+          else if (bIdx % 4 === 0) td.classList.add("subbeat-divider");
+
+          if (!beatObj) {
+            td.classList.add("rest");
+            td.textContent = "·";
+          } else {
+            if (beatObj.dotAbove) {
+              td.innerHTML = `<span class="dot-above">${beatObj.dotAbove}</span>`;
+            } else {
+              td.textContent = beatObj.disp;
+            }
+            td.title = `Ketuk untuk tes ${row.name} (Langkah ${bIdx + 1})`;
+            td.addEventListener("click", () => {
+              audio.trigger(beatObj.sound, activeLarasKey, 0.9);
+              const pad = padElementsBySound.get(beatObj.sound);
+              flashPad(pad, 240, 0.9);
+              showLiveFeed(pad ? pad.dataset.label : beatObj.sound);
+            });
+          }
+          tr.appendChild(td);
+        });
+
+        scoreTableBody.appendChild(tr);
+      });
+
+      /* =====================================================================
+         10. AUTO-PLAY DEMO LAGU (DENGAN AKSEN DINAMIKA & MUTE PER ALAT)
+         ===================================================================== */
+      const btnAutoPlay = document.getElementById("btnAutoPlay");
+      const btnStopSong = document.getElementById("btnStopSong");
+      const btnLoopSong = document.getElementById("btnLoopSong");
+      const bpmSlider = document.getElementById("bpmSlider");
+      const bpmMinus = document.getElementById("bpmMinus");
+      const bpmPlus = document.getElementById("bpmPlus");
+      const bpmValueEl = document.getElementById("bpmValue");
+      const playStatusText = document.getElementById("playStatusText");
+      const beatCounterText = document.getElementById("beatCounterText");
+
+      let bpm = 96;
+      let isPlaying = false;
+      let loopEnabled = true;
+      let currentBeat = 0;
+      let beatTimer = null;
+
+      function setBpm(newVal) {
+        bpm = Math.max(60, Math.min(150, Number(newVal)));
+        bpmSlider.value = String(bpm);
+        bpmValueEl.textContent = `${bpm} BPM`;
+      }
+
+      bpmSlider.addEventListener("input", (e) => setBpm(e.target.value));
+      bpmMinus.addEventListener("click", () => setBpm(bpm - 4));
+      bpmPlus.addEventListener("click", () => setBpm(bpm + 4));
+
+      btnLoopSong.addEventListener("click", () => {
+        loopEnabled = !loopEnabled;
+        btnLoopSong.classList.toggle("active-mode", loopEnabled);
+        btnLoopSong.textContent = loopEnabled ? "🔁 Ulangi: ON" : "🔁 Ulangi: OFF";
+      });
+
+      function clearScoreHighlights() {
+        document.querySelectorAll(".th-beat-active").forEach((el) => el.classList.remove("th-beat-active"));
+        document.querySelectorAll(".beat-col-active").forEach((el) => el.classList.remove("beat-col-active"));
+      }
+
+      function highlightBeatColumn(beatIdx) {
+        clearScoreHighlights();
+        const th = document.querySelector(`#beatHeaderRow th[data-beat-col="${beatIdx}"]`);
+        if (th) th.classList.add("th-beat-active");
+
+        document.querySelectorAll(`#scoreTableBody td[data-beat-col="${beatIdx}"]`).forEach((td) => {
+          td.classList.add("beat-col-active");
+        });
+
+        const phraseNames = [
+          "I (Buka Arus)",
+          "II (Cengkok Tabuh Tari)",
+          "III (Rampak Naik)",
+          "IV (Puncak & Penutup)"
+        ];
+        const phraseIdx = Math.floor(beatIdx / 8);
+        const muteInfo = mutedDemoInstruments.size > 0 ? ` • ${mutedDemoInstruments.size} Alat di-Mute` : "";
+        beatCounterText.textContent = `Langkah: ${beatIdx + 1} / ${TOTAL_STEPS} • Frasa: ${phraseNames[phraseIdx]}${muteInfo}`;
+      }
+
+      function getDemoAccentVelocity(rowId, beatIdx) {
+        // Beri aksen alami pada ketukan kuat (kelipatan 4) & instrumen aksen
+        const isDownbeat = beatIdx % 4 === 0;
+        if (rowId === "gung_1" || rowId === "gung_2" || rowId === "talo_balak") {
+          return isDownbeat ? 0.96 : 0.88;
+        }
+        if (rowId === "gujih") {
+          return isDownbeat ? 0.80 : 0.62;
+        }
+        return isDownbeat ? 0.92 : 0.78;
+      }
+
+      function playStep(beatIdx) {
+        if (!isPlaying) return;
+
+        highlightBeatColumn(beatIdx);
+        const stepMs = (60 / (bpm * 2)) * 1000;
+
+        SONG_ROWS.forEach((row) => {
+          if (mutedDemoInstruments.has(row.id)) return;
+
+          const item = row.beats[beatIdx];
+          if (item && item.sound) {
+            const demoVel = getDemoAccentVelocity(row.id, beatIdx);
+            audio.trigger(item.sound, activeLarasKey, demoVel);
+            const pad = padElementsBySound.get(item.sound);
+            flashPad(pad, Math.min(220, stepMs * 0.85), demoVel);
+
+            if (isRecording && chkIncludeDemo.checked) {
+              recordHit(item.sound, (pad ? pad.dataset.label : item.sound) + " (Demo)", demoVel);
+            }
+          }
+        });
+
+        if (beatIdx + 1 < TOTAL_STEPS) {
+          currentBeat = beatIdx + 1;
+          beatTimer = setTimeout(() => playStep(currentBeat), stepMs);
+        } else if (loopEnabled) {
+          currentBeat = 0;
+          beatTimer = setTimeout(() => playStep(0), stepMs);
+        } else {
+          beatTimer = setTimeout(() => stopAutoPlay(false), stepMs);
+        }
+      }
+
+      function startAutoPlay() {
+        audio.ensureContext();
+        if (isPlayingRecording) stopRecordingPlayback();
+        if (isPlaying) return;
+        isPlaying = true;
+        currentBeat = 0;
+        btnAutoPlay.disabled = true;
+        btnAutoPlay.textContent = "▶ Sedang Memutar...";
+        btnStopSong.disabled = false;
+        playStatusText.textContent = `Status: Memutar Demo (${LARAS_PRESETS[activeLarasKey].label})`;
+        liveFeedEl.textContent = "♪ Auto-Play Aktif";
+        playStep(0);
+      }
+
+      function stopAutoPlay(manual = true) {
+        isPlaying = false;
+        clearTimeout(beatTimer);
+        beatTimer = null;
+        currentBeat = 0;
+        clearScoreHighlights();
+        btnAutoPlay.disabled = false;
+        btnAutoPlay.textContent = "▶ Putar Contoh Lagu (Auto-Play)";
+        btnStopSong.disabled = true;
+        playStatusText.textContent = manual ? "Status: Dihentikan" : "Status: Selesai (1 Lagu Utuh)";
+        beatCounterText.textContent = `Langkah: - / ${TOTAL_STEPS} • Frasa: -`;
+        if (!isRecording) liveFeedEl.textContent = "Siap Ditabuh";
+      }
+
+      btnAutoPlay.addEventListener("click", startAutoPlay);
+      btnStopSong.addEventListener("click", () => stopAutoPlay(true));
+    })();
+  </script>
+</body>
+</html>
+
