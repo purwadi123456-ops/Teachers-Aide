@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Orkestra Virtual Terbangan Modern — Purwadi Application</title>
+  <style>
+    :root {
+      --bg-deep: #071310;
+      --bg-panel: #0d211b;
+      --bg-card: #112a22;
+      --bg-card-hover: #16362c;
+      --border-gold: rgba(212, 175, 55, 0.34);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --gold: #d4af37;
+      --gold-bright: #f5d778;
+      --emerald: #1f8a65;
+      --emerald-bright: #32c994;
+      --crimson: #d9534f;
+      --amber: #f0ad4e;
+      --text-main: #f5f2e9;
+      --text-muted: #a6bdb4;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(31, 138, 101, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.12), transparent 38%),
+        repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 2px, transparent 2px, transparent 18px),
+        repeating-linear-gradient(-45deg, rgba(31, 138, 101, 0.025) 0px, rgba(31, 138, 101, 0.025) 2px, transparent 2px, transparent 18px);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* HEADER & BRANDING */
+    .app-header {
+      background: linear-gradient(135deg, rgba(16, 42, 34, 0.96), rgba(8, 22, 18, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 360px;
+    }
+
+    .brand-logo-box {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), rgba(7, 19, 16, 0.9));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--gold-bright);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .brand-sub span {
+      color: var(--emerald-bright);
+    }
+
+    .brand-context {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      max-width: 720px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-gold);
+      background: rgba(20, 48, 39, 0.9);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: rgba(31, 74, 60, 0.95);
+      border-color: var(--gold-bright);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1d7e5b, #145b42);
+      border-color: var(--emerald-bright);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c69d2c, #997619);
+      border-color: var(--gold-bright);
+      color: #111;
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #b63b37, #842623);
+      border-color: #f0807d;
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+    }
+
+    .btn.active {
+      box-shadow: 0 0 0 2px rgba(245, 215, 120, 0.45);
+      border-color: var(--gold-bright);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .status-pill.ready .status-dot {
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+    }
+
+    /* STUDIO CONTROL BAR */
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold-bright);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    label.inline-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    select, input[type="range"] {
+      accent-color: var(--gold);
+    }
+
+    select.studio-select {
+      background: #081713;
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .range-wrap input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .mono-badge {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* INSTRUMENT PADS GRID */
+    .pads-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .live-hit-monitor {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--emerald-bright);
+      background: rgba(7, 19, 16, 0.85);
+      border: 1px solid rgba(50, 201, 148, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .pads-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .pads-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .app-shell {
+        padding: 10px;
+        gap: 10px;
+      }
+      .pads-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+    }
+
+    .inst-card {
+      background: linear-gradient(160deg, var(--bg-card), #0b1c17);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      transition: border-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .inst-card.muted {
+      opacity: 0.52;
+      border-color: rgba(217, 83, 79, 0.5);
+    }
+
+    .inst-card.triggered {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.28);
+    }
+
+    .inst-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .inst-title-group {
+      min-width: 0;
+    }
+
+    .inst-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .inst-role {
+      font-size: 0.71rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .inst-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .ms-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-soft);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ms-btn.mute-active {
+      background: var(--crimson);
+      color: #fff;
+      border-color: #ff9c99;
+    }
+
+    .ms-btn.solo-active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold-bright);
+    }
+
+    /* TOUCH-SENSITIVE DRUM SURFACE */
+    .drum-surface {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 0.86;
+      max-height: 185px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, rgba(16, 44, 35, 0.85) 0%, rgba(7, 18, 14, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .drum-head {
+      width: 78%;
+      aspect-ratio: 1 / 1;
+      max-width: 146px;
+      border-radius: 50%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.06s ease-out;
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.65),
+        0 4px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .drum-surface.hit .drum-head {
+      transform: scale(0.95);
+    }
+
+    /* Distinct drum skin styles */
+    .skin-terbangan {
+      background: radial-gradient(circle at 42% 38%, #f5e5c4 0%, #d8b982 54%, #9c7742 84%, #5e421d 100%);
+      border: 5px solid #6b471e;
+    }
+
+    .skin-terbangan-w {
+      background: radial-gradient(circle at 42% 38%, #faedd3 0%, #e1c48e 54%, #a8824b 84%, #6a4b23 100%);
+      border: 5px solid #8a6429;
+    }
+
+    .skin-jidur {
+      background: radial-gradient(circle at 45% 40%, #3d352e 0%, #241e19 60%, #14100d 90%, #5c3a1e 100%);
+      border: 6px solid #7d5228;
+    }
+
+    .skin-darbuka {
+      background: radial-gradient(circle at 45% 38%, #e4edf2 0%, #b5c7d1 55%, #6d818e 86%, #31414a 100%);
+      border: 5px solid #9bb1bd;
+    }
+
+    .skin-keprak {
+      background: radial-gradient(circle at 45% 38%, #efd6ad 0%, #c89f64 56%, #835e2f 88%, #473015 100%);
+      border: 4px solid #a87c3c;
+    }
+
+    .skin-harmoni {
+      background: radial-gradient(circle at 50% 45%, #23785a 0%, #124835 58%, #09261c 90%, #d4af37 100%);
+      border: 4px solid var(--gold);
+    }
+
+    /* Center & Rim zone guide inside drum head */
+    .zone-ring {
+      width: 54%;
+      height: 54%;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .skin-terbangan .zone-ring,
+    .skin-terbangan-w .zone-ring,
+    .skin-darbuka .zone-ring,
+    .skin-keprak .zone-ring {
+      border-color: rgba(40, 24, 10, 0.45);
+      background: rgba(40, 24, 10, 0.08);
+      color: #241507;
+    }
+
+    .skin-jidur .zone-ring,
+    .skin-harmoni .zone-ring {
+      color: #f5f2e9;
+    }
+
+    .zone-center-lbl {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .zone-edge-lbl {
+      position: absolute;
+      bottom: 6px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.85;
+      color: inherit;
+    }
+
+    .skin-terbangan .zone-edge-lbl,
+    .skin-terbangan-w .zone-edge-lbl,
+    .skin-darbuka .zone-edge-lbl,
+    .skin-keprak .zone-edge-lbl {
+      color: #2c1a08;
+    }
+
+    .skin-jidur .zone-edge-lbl,
+    .skin-harmoni .zone-edge-lbl {
+      color: #f5d778;
+    }
+
+    .ripple-fx {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold-bright);
+      background: rgba(245, 215, 120, 0.32);
+      transform: translate(-50%, -50%) scale(0.4);
+      pointer-events: none;
+      animation: rippleOut 0.38s ease-out forwards;
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: translate(-50%, -50%) scale(3.2);
+        opacity: 0;
+      }
+    }
+
+    .inst-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .key-hint {
+      font-family: ui-monospace, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .last-zone-tag {
+      font-weight: 700;
+      color: var(--emerald-bright);
+    }
+
+    /* HARMONY CHORD SELECTOR BAR */
+    .chord-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chord-chip {
+      border: 1px solid var(--border-gold);
+      background: rgba(8, 22, 18, 0.9);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chord-chip.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold-bright);
+    }
+
+    /* RUNNING NOTATION & MIXER MATRIX */
+    .notation-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .notation-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+
+    .notation-table th,
+    .notation-table td {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 5px 4px;
+      text-align: center;
+    }
+
+    .notation-table thead th {
+      background: rgba(8, 22, 18, 0.95);
+      color: var(--gold-bright);
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.74rem;
+    }
+
+    .notation-table thead th.beat-start {
+      border-left: 2px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .notation-table td.beat-start {
+      border-left: 2px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .track-label-cell {
+      text-align: left !important;
+      padding: 5px 8px !important;
+      min-width: 185px;
+      background: rgba(11, 28, 23, 0.9);
+    }
+
+    .track-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .track-name-txt {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.76rem;
+    }
+
+    .track-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+    }
+
+    .track-vol-row input[type="range"] {
+      width: 82px;
+      height: 14px;
+    }
+
+    .step-cell {
+      cursor: pointer;
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.76rem;
+      user-select: none;
+      transition: background 0.08s ease;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text-muted);
+    }
+
+    .step-cell:hover {
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .step-cell.val-D {
+      color: #6df0be;
+      background: rgba(31, 138, 101, 0.25);
+    }
+
+    .step-cell.val-T {
+      color: #ffd970;
+      background: rgba(212, 175, 55, 0.22);
+    }
+
+    .step-cell.val-C {
+      color: #9ed7ff;
+      background: rgba(66, 153, 225, 0.22);
+    }
+
+    .step-cell.current-col,
+    th.current-col {
+      background: rgba(245, 215, 120, 0.34) !important;
+      color: #fff !important;
+      box-shadow: inset 0 0 0 1.5px var(--gold-bright);
+    }
+
+    .notation-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* RECORDING LOG TABLE */
+    .log-table-wrap {
+      overflow-x: auto;
+    }
+
+    .log-table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    .log-table th, .log-table td {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .log-table th {
+      background: rgba(8, 22, 18, 0.9);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .log-table td.mono {
+      font-family: ui-monospace, Consolas, monospace;
+    }
+
+    .empty-log {
+      text-align: center !important;
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 16px !important;
+    }
+
+    /* CULTURAL CONTEXT FOOTER */
+    .cultural-footer {
+      background: rgba(10, 26, 21, 0.9);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cultural-footer strong {
+      color: var(--gold-bright);
+    }
+
+    /* PRINT ONLY SUMMARY */
+    .print-only-bar {
+      display: none;
+    }
+
+    /* PRINT MODE A4 LANDSCAPE */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 10pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only-bar {
+        display: flex !important;
+        justify-content: space-between;
+        border: 1px solid #333;
+        padding: 6px 10px;
+        margin-bottom: 8px;
+        font-size: 9pt;
+        background: #f6f6f6;
+      }
+
+      .app-shell {
+        max-width: 100%;
+        padding: 0;
+        gap: 10px;
+      }
+
+      .app-header, .panel, .cultural-footer {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #444 !important;
+        box-shadow: none !important;
+        padding: 8px 10px !important;
+        break-inside: avoid;
+      }
+
+      .brand-text h1, .panel-title, .brand-sub span, .cultural-footer strong {
+        color: #111111 !important;
+      }
+
+      .brand-sub, .brand-context, .cultural-footer {
+        color: #333333 !important;
+      }
+
+      .brand-logo-box {
+        border: 1px solid #444 !important;
+        background: #fff !important;
+      }
+
+      .notation-table {
+        min-width: 100%;
+        font-size: 8.5pt;
+      }
+
+      .notation-table th, .notation-table td {
+        border: 1px solid #555 !important;
+        color: #111 !important;
+        background: #fff !important;
+      }
+
+      .notation-table thead th {
+        background: #eaeaea !important;
+        font-weight: bold;
+      }
+
+      .step-cell.val-D {
+        background: #dcefe6 !important;
+        color: #0b462e !important;
+      }
+
+      .step-cell.val-T {
+        background: #f9eed0 !important;
+        color: #5c4105 !important;
+      }
+
+      .step-cell.val-C {
+        background: #e1effa !important;
+        color: #0e3d66 !important;
+      }
+
+      .log-table th, .log-table td {
+        border: 1px solid #555 !important;
+        color: #111 !important;
+        background: #fff !important;
+      }
+
+      .log-table th {
+        background: #eaeaea !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER BRANDING -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-logo-box" title="Purwadi Application">
+          <img
+            src="https://iili.io/Cd6VTSS.png"
+            alt="Logo Purwadi Application"
+            onerror="this.style.display='none'; document.getElementById('fallbackLogoSvg').style.display='block';"
+          />
+          <svg id="fallbackLogoSvg" style="display:none; width:42px; height:42px;" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" stroke="#d4af37" stroke-width="3" fill="#0d211b"/>
+            <circle cx="32" cy="32" r="18" stroke="#f5d778" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="32" y="38" text-anchor="middle" fill="#f5d778" font-family="Georgia, serif" font-weight="bold" font-size="20">PA</text>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Orkestra Virtual Terbangan Modern</h1>
+          <div class="brand-sub"><span>Purwadi Application</span> • Studio Perkusi Islami &amp; Tradisi Nusantara</div>
+          <p class="brand-context">
+            Terinspirasi dari kesenian <strong>Terbangan / Kerenceng (Rebana)</strong> bernuansa Islami, lantunan <em>marhaban</em>, serta kemeriahan irama <strong>arak-arakan pengantin adat Tulang Bawang</strong> yang memadukan pola saling sahut (<em>lanangan &amp; wedokan</em>) dengan orkestrasi modern.
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions no-print">
+        <div id="audioStatusPill" class="status-pill" title="Ketuk untuk mengaktifkan mesin audio Web Audio API">
+          <span class="status-dot"></span>
+          <span id="audioStatusText">Ketuk Layar untuk Audio</span>
+        </div>
+        <button id="btnPrintA4" class="btn btn-gold" type="button" title="Cetak Notasi & Riwayat dalam format A4 Landscape">
+          🖨️ Cetak / Mode A4 Landscape
+        </button>
+      </div>
+    </header>
+
+    <!-- PRINT SUMMARY BAR -->
+    <div class="print-only-bar">
+      <div><strong>Dokumen Latihan &amp; Partitur Orkestra Terbangan</strong> — Purwadi Application</div>
+      <div id="printMetaSummary">Pola: - | Tempo: - BPM | Tanggal Cetak: -</div>
+    </div>
+
+    <!-- STUDIO CONTROLS: VELOCITY, DEMO & RECORDER -->
+    <section class="control-grid no-print">
+      <!-- VELOCITY & POSISI SENTUH -->
+      <div class="panel">
+        <h2 class="panel-title">
+          <span>🎛️ Kontrol Velocity &amp; Dinamika</span>
+          <span id="velBadge" class="mono-badge">108 / 127 (85%)</span>
+        </h2>
+        <div class="control-row">
+          <label class="inline-label" for="velocitySlider">Velocity:</label>
+          <div class="range-wrap">
+            <input id="velocitySlider" type="range" min="13" max="127" value="108" />
+          </div>
+        </div>
+        <div class="control-row">
+          <button class="btn btn-sm vel-preset" data-vel="64" type="button">Lembut (50%)</button>
+          <button class="btn btn-sm vel-preset active" data-vel="108" type="button">Standar (85%)</button>
+          <button class="btn btn-sm vel-preset" data-vel="127" type="button">Penuh (100%)</button>
+        </div>
+        <div style="font-size:0.73rem; color:var(--text-muted); margin-top:4px;">
+          Sentuh <strong>Tengah</strong> rebana untuk suara <em>Dung</em> (berat/bulat), atau <strong>Tepi</strong> untuk suara <em>Tak/Kecrek</em> (nyaring/tajam).
+        </div>
+      </div>
+
+      <!-- DEMO & HARMONI -->
+      <div class="panel">
+        <h2 class="panel-title">
+          <span>🎶 Mode Demo &amp; Harmoni Modern</span>
+          <span id="bpmBadge" class="mono-badge">112 BPM</span>
+        </h2>
+        <div class="control-row">
+          <select id="patternSelect" class="studio-select" aria-label="Pilih Pola Irama Demo">
+            <option value="marhaban">Pola 1: Marhaban &amp; Arak-arakan Tulang Bawang</option>
+            <option value="hadroh">Pola 2: Hadroh Cepat (Al-Banjari Enerjik)</option>
+            <option value="modern">Pola 3: Orkestra Terbangan Modern (Simfoni)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <button id="btnDemoPlay" class="btn btn-primary btn-sm" type="button">▶ Putar Demo</button>
+          <button id="btnDemoStop" class="btn btn-sm" type="button">⏹ Stop</button>
+          <div class="range-wrap">
+            <label class="inline-label" for="bpmSlider">Tempo:</label>
+            <input id="bpmSlider" type="range" min="65" max="165" value="112" />
+          </div>
+        </div>
+        <div class="control-row">
+          <button id="btnHarmonyToggle" class="btn btn-sm active" type="button">🎹 Harmoni: ON</button>
+          <div id="chordSelector" class="chord-bar" aria-label="Pilih Akor Harmoni"></div>
+        </div>
+      </div>
+
+      <!-- PEREKAM & LOG -->
+      <div class="panel">
+        <h2 class="panel-title">
+          <span>⏺️ Perekam &amp; Sesi Latihan</span>
+          <span id="recTimerBadge" class="mono-badge">SIAP</span>
+        </h2>
+        <div class="control-row">
+          <button id="btnRecToggle" class="btn btn-danger btn-sm" type="button">● Mulai Rekam</button>
+          <button id="btnClearLog" class="btn btn-sm" type="button">🗑️ Bersihkan Log</button>
+        </div>
+        <div style="font-size:0.74rem; color:var(--text-muted); line-height:1.4;">
+          Merekam setiap ketukan (instrumen, zona <em>Dung/Tak</em>, velocity) dan audio master (jika didukung browser) ke Riwayat Log dengan format tanggal <strong>DD/MM/YYYY</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE INSTRUMENT PADS -->
+    <section class="panel no-print">
+      <div class="pads-section-header">
+        <h2 class="panel-title" style="margin:0;">
+          <span>🥁 Instrumen Orkestra Terbangan (Multi-Touch &amp; Keyboard)</span>
+        </h2>
+        <div id="liveHitMonitor" class="live-hit-monitor">Siap dimainkan — ketuk zona Tengah (Dung) atau Tepi (Tak)</div>
+      </div>
+
+      <div id="padsGrid" class="pads-grid">
+        <!-- Pads injected by JS -->
+      </div>
+    </section>
+
+    <!-- RUNNING NOTATION & INSTRUMENT MIXER -->
+    <section class="panel">
+      <h2 class="panel-title">
+        <span>🎼 Panel Notasi Berjalan (16 Ketukan / 1 Birama) &amp; Kontrol Mute/Solo</span>
+        <span id="activePatternLabel" class="mono-badge">Marhaban Tulang Bawang</span>
+      </h2>
+      <div class="notation-wrap">
+        <table class="notation-table" id="notationTable">
+          <thead>
+            <tr id="notationHeaderRow">
+              <th style="text-align:left; padding-left:8px;">Instrumen / Jalur</th>
+              <!-- 1..16 steps injected by JS -->
+            </tr>
+          </thead>
+          <tbody id="notationBody">
+            <!-- Track rows injected by JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="notation-legend">
+        <span><strong>D</strong> = Dung / Tengah / Bass</span>
+        <span><strong>T</strong> = Tak / Tepi / Kecrek Nyaring</span>
+        <span><strong>C</strong> = Akor Harmoni Modern</span>
+        <span><strong>•</strong> = Diam (Klik sel notasi di atas untuk ubah pola ketukan)</span>
+        <span><strong>M / S</strong> = Mute / Solo per instrumen</span>
+      </div>
+    </section>
+
+    <!-- HISTORY / RECORDING LOG (DD/MM/YYYY) -->
+    <section class="panel">
+      <h2 class="panel-title">
+        <span>📜 Riwayat Rekaman &amp; Log Aktivitas (Format DD/MM/YYYY)</span>
+        <span id="logCountBadge" class="mono-badge">0 Sesi</span>
+      </h2>
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Tanggal (DD/MM/YYYY)</th>
+              <th>Jam</th>
+              <th>Keterangan / Pola</th>
+              <th>Durasi</th>
+              <th>Total Pukulan</th>
+              <th class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="logTableBody">
+            <tr><td colspan="6" class="empty-log">Belum ada riwayat rekaman. Tekan "Mulai Rekam" lalu mainkan instrumen atau Mode Demo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CULTURAL FOOTER -->
+    <footer class="cultural-footer">
+      <div>
+        <strong>Orkestra Virtual Terbangan Modern — Purwadi Application</strong><br />
+        Melestarikan seni musik Islami Terbangan / Kerenceng (Rebana), tradisi marhaban, dan arak-arakan pengantin adat Tulang Bawang melalui teknologi Web Audio API offline-ready.
+      </div>
+      <div class="mono-badge" id="todayDateBadge">Tanggal: --/--/----</div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+       * 1. DATE & UTILITY HELPERS (STRICT DD/MM/YYYY)
+       * ========================================================= */
+      function formatDateDDMMYYYY(date = new Date()) {
+        const d = String(date.getDate()).padStart(2, '0');
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const y = date.getFullYear();
+        return `${d}/${m}/${y}`;
+      }
+
+      function formatTimeHHMMSS(date = new Date()) {
+        const h = String(date.getHours()).padStart(2, '0');
+        const m = String(date.getMinutes()).padStart(2, '0');
+        const s = String(date.getSeconds()).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.round(ms / 1000));
+        const min = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const sec = String(totalSec % 60).padStart(2, '0');
+        return `${min}:${sec}`;
+      }
+
+      /* =========================================================
+       * 2. INSTRUMENT DEFINITIONS & PATTERNS
+       * ========================================================= */
+      const INSTRUMENTS = [
+        {
+          id: 'lanangan',
+          name: 'Terbangan Lanangan',
+          role: 'Rebana Utama A + Kecrek',
+          skinClass: 'skin-terbangan',
+          centerLabel: 'DUNG\nKulit',
+          edgeLabel: 'TAK + KECREK',
+          keys: { center: 'A', edge: 'Q' },
+          volume: 0.92,
+          muted: false,
+          solo: false
+        },
+        {
+          id: 'wedokan',
+          name: 'Terbangan Wedokan',
+          role: 'Rebana Sahut B + Kencer',
+          skinClass: 'skin-terbangan-w',
+          centerLabel: 'DUNG\nSahut',
+          edgeLabel: 'TAK + KENCER',
+          keys: { center: 'S', edge: 'W' },
+          volume: 0.9,
+          muted: false,
+          solo: false
+        },
+        {
+          id: 'jidur',
+          name: 'Bass Hadroh / Jidur',
+          role: 'Dentuman Nada Rendah',
+          skinClass: 'skin-jidur',
+          centerLabel: 'BOOM\nJidur',
+          edgeLabel: 'SLAP BASS',
+          keys: { center: 'D', edge: 'E' },
+          volume: 0.95,
+          muted: false,
+          solo: false
+        },
+        {
+          id: 'darbuka',
+          name: 'Darbuka / Calty',
+          role: 'Dung Bulat & Tak Nyaring',
+          skinClass: 'skin-darbuka',
+          centerLabel: 'DOUM\nRendah',
+          edgeLabel: 'TAK TAJAM',
+          keys: { center: 'F', edge: 'R' },
+          volume: 0.88,
+          muted: false,
+          solo: false
+        },
+        {
+          id: 'keprak',
+          name: 'Keprak & Tam / Tung',
+          role: 'Perkusi Cepat & Aksen',
+          skinClass: 'skin-keprak',
+          centerLabel: 'TAM\nTung',
+          edgeLabel: 'KEPRAK',
+          keys: { center: 'J', edge: 'U' },
+          volume: 0.85,
+          muted: false,
+          solo: false
+        },
+        {
+          id: 'harmoni',
+          name: 'Paduan Harmoni Modern',
+          role: 'Akor & Bass Sintetis',
+          skinClass: 'skin-harmoni',
+          centerLabel: 'BASS\nAkar',
+          edgeLabel: 'AKOR PAD',
+          keys: { center: 'K', edge: 'I' },
+          volume: 0.72,
+          muted: false,
+          solo: false
+        }
+      ];
+
+      // Chords in Hijaz / Modern Islamic scale
+      const CHORDS = {
+        Dm:  { label: 'Dm (Hijaz)',  bass: 73.42,  notes: [293.66, 349.23, 440.00] },
+        Eb:  { label: 'Eb',          bass: 77.78,  notes: [311.13, 392.00, 466.16] },
+        Gm:  { label: 'Gm',          bass: 98.00,  notes: [293.66, 392.00, 466.16] },
+        A7:  { label: 'A (Dominan)', bass: 110.00, notes: [277.18, 329.63, 440.00] },
+        Am:  { label: 'Am',          bass: 110.00, notes: [261.63, 329.63, 440.00] },
+        F:   { label: 'F',           bass: 87.31,  notes: [261.63, 349.23, 440.00] }
+      };
+
+      const DEMO_PATTERNS = {
+        marhaban: {
+          title: 'Marhaban & Arak-arakan Pengantin Tulang Bawang',
+          bpm: 112,
+          chordProgression: ['Dm', 'Dm', 'Eb', 'Dm', 'Gm', 'Gm', 'A7', 'Dm'],
+          tracks: {
+            lanangan: ['D', '.', 'T', '.', 'D', 'T', '.', 'T', 'D', '.', 'T', '.', 'D', 'T', 'T', '.'],
+            wedokan:  ['.', 'T', '.', 'D', '.', '.', 'T', '.', '.', 'T', '.', 'D', '.', '.', 'T', 'T'],
+            jidur:    ['D', '.', '.', '.', 'D', '.', 'T', '.', 'D', '.', '.', '.', 'D', '.', 'T', '.'],
+            darbuka:  ['D', '.', 'T', 'T', 'D', '.', 'T', '.', 'D', '.', 'T', 'T', 'D', 'T', 'T', 'T'],
+            keprak:   ['.', '.', 'T', '.', '.', 'D', '.', 'T', '.', '.', 'T', '.', 'D', '.', 'T', 'T'],
+            harmoni:  ['C', '.', '.', '.', '.', '.', '.', '.', 'C', '.', '.', '.', '.', '.', '.', '.']
+          }
+        },
+        hadroh: {
+          title: 'Hadroh Cepat (Al-Banjari Enerjik)',
+          bpm: 132,
+          chordProgression: ['Am', 'Am', 'Dm', 'Dm', 'F', 'F', 'A7', 'Am'],
+          tracks: {
+            lanangan: ['D', 'T', 'T', 'D', 'T', '.', 'D', 'T', 'D', 'T', 'T', 'D', 'T', 'T', 'D', 'T'],
+            wedokan:  ['T', '.', 'D', 'T', '.', 'D', 'T', '.', 'T', '.', 'D', 'T', '.', 'D', 'T', 'T'],
+            jidur:    ['D', '.', '.', 'D', '.', '.', 'D', '.', 'D', '.', '.', 'D', '.', 'T', 'D', '.'],
+            darbuka:  ['D', 'T', 'T', 'D', 'T', 'T', 'D', 'T', 'D', 'T', 'T', 'D', 'T', 'T', 'T', 'T'],
+            keprak:   ['.', 'T', '.', 'D', '.', 'T', '.', 'T', '.', 'T', '.', 'D', '.', 'T', 'D', 'T'],
+            harmoni:  ['C', '.', '.', '.', '.', '.', '.', '.', 'C', '.', '.', '.', '.', '.', '.', '.']
+          }
+        },
+        modern: {
+          title: 'Orkestra Terbangan Modern (Simfoni Islami)',
+          bpm: 104,
+          chordProgression: ['Dm', 'Gm', 'Eb', 'A7', 'Dm', 'F', 'Gm', 'A7'],
+          tracks: {
+            lanangan: ['D', '.', 'T', 'T', 'D', '.', 'T', '.', 'D', 'T', '.', 'T', 'D', '.', 'T', 'T'],
+            wedokan:  ['.', 'T', 'D', '.', '.', 'T', 'D', 'T', '.', 'D', 'T', '.', '.', 'T', 'D', '.'],
+            jidur:    ['D', '.', '.', '.', '.', '.', 'D', '.', 'D', '.', '.', 'D', '.', '.', 'T', '.'],
+            darbuka:  ['D', 'T', '.', 'T', 'D', 'T', 'T', '.', 'D', 'T', 'D', 'T', 'D', 'T', 'T', 'T'],
+            keprak:   ['.', '.', 'D', '.', 'T', '.', '.', 'T', '.', '.', 'D', '.', 'T', 'T', '.', 'T'],
+            harmoni:  ['C', '.', '.', '.', 'C', '.', '.', '.', 'C', '.', '.', '.', 'C', '.', '.', '.']
+          }
+        }
+      };
+
+      /* =========================================================
+       * 3. APPLICATION STATE
+       * ========================================================= */
+      const state = {
+        velocity: 108, // 1..127
+        bpm: 112,
+        patternKey: 'marhaban',
+        harmonyEnabled: true,
+        activeChord: 'Dm',
+        isPlayingDemo: false,
+        currentStep: 0,
+        barCount: 0,
+        isRecording: false,
+        recStartTime: 0,
+        recEvents: [],
+        logs: [],
+        // Live editable copy of track steps
+        grid: JSON.parse(JSON.stringify(DEMO_PATTERNS.marhaban.tracks))
+      };
+
+      // Load persisted log safely
+      try {
+        const savedLogs = localStorage.getItem('purwadi_terbangan_logs_v1');
+        if (savedLogs) {
+          state.logs = JSON.parse(savedLogs);
+        }
+      } catch (err) {
+        // Ignore storage errors in strict sandbox
+      }
+
+      /* =========================================================
+       * 4. WEB AUDIO API SYNTHESIS ENGINE
+       * ========================================================= */
+      let audioCtx = null;
+      let masterGain = null;
+      let masterCompressor = null;
+      let mediaDest = null;
+      let noiseBuffer = null;
+      let mediaRecorder = null;
+      let audioChunks = [];
+
+      function createNoiseBuffer(ctx) {
+        const length = ctx.sampleRate * 1.5;
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioCtx();
+
+          masterCompressor = audioCtx.createDynamicsCompressor();
+          masterCompressor.threshold.setValueAtTime(-14, audioCtx.currentTime);
+          masterCompressor.knee.setValueAtTime(16, audioCtx.currentTime);
+          masterCompressor.ratio.setValueAtTime(4, audioCtx.currentTime);
+          masterCompressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
+          masterCompressor.release.setValueAtTime(0.18, audioCtx.currentTime);
+
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.92, audioCtx.currentTime);
+
+          masterCompressor.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+
+          if (audioCtx.createMediaStreamDestination) {
+            try {
+              mediaDest = audioCtx.createMediaStreamDestination();
+              masterGain.connect(mediaDest);
+            } catch (e) {
+              mediaDest = null;
+            }
+          }
+
+          noiseBuffer = createNoiseBuffer(audioCtx);
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        updateAudioStatusUI();
+        return audioCtx;
+      }
+
+      function updateAudioStatusUI() {
+        const pill = document.getElementById('audioStatusPill');
+        const txt = document.getElementById('audioStatusText');
+        if (audioCtx && audioCtx.state === 'running') {
+          pill.classList.add('ready');
+          txt.textContent = 'Web Audio Aktif (Offline Ready)';
+        } else {
+          pill.classList.remove('ready');
+          txt.textContent = 'Ketuk Layar untuk Audio';
+        }
+      }
+
+      function isInstrumentAudible(inst) {
+        const anySolo = INSTRUMENTS.some(i => i.solo);
+        if (anySolo) {
+          return inst.solo && !inst.muted;
+        }
+        return !inst.muted;
+      }
+
+      // Metallic jingles (Kecrek / Kencer) for Terbangan / Kerenceng
+      function triggerKecrek(ctx, time, gainLevel, brightness, isEdge) {
+        const shimmerGain = ctx.createGain();
+        const peak = gainLevel * (isEdge ? 0.58 : 0.22);
+        shimmerGain.gain.setValueAtTime(0.0001, time);
+        shimmerGain.gain.linearRampToValueAtTime(peak, time + 0.003);
+        shimmerGain.gain.exponentialRampToValueAtTime(peak * 0.35, time + 0.025);
+        shimmerGain.gain.linearRampToValueAtTime(peak * 0.55, time + 0.036); // Double rattle shimmer
+        shimmerGain.gain.exponentialRampToValueAtTime(0.0001, time + (isEdge ? 0.16 : 0.1));
+
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(3600 + brightness * 1800, time);
+
+        // Noise shimmer
+        const noise = ctx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        noise.connect(hp);
+
+        // Inharmonic metallic partials
+        const freqs = [3120, 4480, 5890, 7420];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const pGain = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'triangle' : 'square';
+          osc.frequency.setValueAtTime(f * (0.97 + brightness * 0.06), time);
+          pGain.gain.setValueAtTime(0.11 / (idx + 1), time);
+          osc.connect(pGain);
+          pGain.connect(hp);
+          osc.start(time);
+          osc.stop(time + 0.18);
+        });
+
+        hp.connect(shimmerGain);
+        shimmerGain.connect(masterCompressor);
+
+        noise.start(time);
+        noise.stop(time + 0.18);
+      }
+
+      // 1. Terbangan / Kerenceng (Lanangan & Wedokan)
+      function synthTerbangan(ctx, time, velNorm, zone, isWedokan, instVol) {
+        const isEdge = zone === 'T';
+        const level = Math.pow(velNorm, 1.15) * instVol;
+        const bright = velNorm;
+
+        // Goat-skin membrane oscillator
+        const osc = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const memGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        const basePitch = isWedokan ? 176 : 142;
+        if (!isEdge) {
+          // DUNG: warm resonant body
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(basePitch * 1.45, time);
+          osc.frequency.exponentialRampToValueAtTime(basePitch * 0.88, time + 0.055);
+
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(basePitch * 2.1, time);
+          osc2.frequency.exponentialRampToValueAtTime(basePitch * 1.2, time + 0.045);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(650 + bright * 900, time);
+          filter.Q.setValueAtTime(1.8, time);
+
+          memGain.gain.setValueAtTime(0.0001, time);
+          memGain.gain.linearRampToValueAtTime(level * 0.95, time + 0.004);
+          memGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.25);
+        } else {
+          // TAK: crisp high rim slap
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(basePitch * 2.25, time);
+          osc.frequency.exponentialRampToValueAtTime(basePitch * 1.55, time + 0.03);
+
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(basePitch * 3.4, time);
+          osc2.frequency.exponentialRampToValueAtTime(basePitch * 2.3, time + 0.025);
+
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1100 + bright * 1200, time);
+          filter.Q.setValueAtTime(1.1, time);
+
+          memGain.gain.setValueAtTime(0.0001, time);
+          memGain.gain.linearRampToValueAtTime(level * 0.72, time + 0.002);
+          memGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.095);
+        }
+
+        const subMix = ctx.createGain();
+        subMix.gain.setValueAtTime(0.45, time);
+        osc.connect(filter);
+        osc2.connect(subMix);
+        subMix.connect(filter);
+
+        filter.connect(memGain);
+        memGain.connect(masterCompressor);
+
+        osc.start(time);
+        osc2.start(time);
+        osc.stop(time + 0.28);
+        osc2.stop(time + 0.28);
+
+        // Palm/finger slap transient
+        const slap = ctx.createBufferSource();
+        slap.buffer = noiseBuffer;
+        const slapFilter = ctx.createBiquadFilter();
+        slapFilter.type = 'bandpass';
+        slapFilter.frequency.setValueAtTime(isEdge ? 2300 : 880, time);
+        slapFilter.Q.setValueAtTime(1.5, time);
+        const slapGain = ctx.createGain();
+        slapGain.gain.setValueAtTime(level * (isEdge ? 0.55 : 0.24), time);
+        slapGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.024);
+
+        slap.connect(slapFilter);
+        slapFilter.connect(slapGain);
+        slapGain.connect(masterCompressor);
+        slap.start(time);
+        slap.stop(time + 0.03);
+
+        // Kecrek / Kencer metallic jingles
+        triggerKecrek(ctx, time, level, bright, isEdge);
+      }
+
+      // 2. Bass Hadroh / Jidur
+      function synthJidur(ctx, time, velNorm, zone, instVol) {
+        const isEdge = zone === 'T';
+        const level = Math.pow(velNorm, 1.1) * instVol;
+
+        const sub = ctx.createOscillator();
+        const body = ctx.createOscillator();
+        const lp = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        if (!isEdge) {
+          // Deep Jidur Boom
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(102, time);
+          sub.frequency.exponentialRampToValueAtTime(48, time + 0.09);
+
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(135, time);
+          body.frequency.exponentialRampToValueAtTime(64, time + 0.07);
+
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(280 + velNorm * 280, time);
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(level * 1.15, time + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.44);
+        } else {
+          // Edge Slap Bass
+          sub.type = 'sine';
+          sub.frequency.setValueAtTime(145, time);
+          sub.frequency.exponentialRampToValueAtTime(76, time + 0.055);
+
+          body.type = 'triangle';
+          body.frequency.setValueAtTime(210, time);
+          body.frequency.exponentialRampToValueAtTime(105, time + 0.045);
+
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(620 + velNorm * 450, time);
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(level * 0.85, time + 0.004);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.19);
+        }
+
+        const bodyMix = ctx.createGain();
+        bodyMix.gain.setValueAtTime(0.35, time);
+
+        sub.connect(lp);
+        body.connect(bodyMix);
+        bodyMix.connect(lp);
+        lp.connect(gain);
+        gain.connect(masterCompressor);
+
+        sub.start(time);
+        body.start(time);
+        sub.stop(time + 0.48);
+        body.stop(time + 0.48);
+
+        // Mallet thump
+        const mallet = ctx.createBufferSource();
+        mallet.buffer = noiseBuffer;
+        const mFilter = ctx.createBiquadFilter();
+        mFilter.type = 'lowpass';
+        mFilter.frequency.setValueAtTime(isEdge ? 750 : 260, time);
+        const mGain = ctx.createGain();
+        mGain.gain.setValueAtTime(level * 0.38, time);
+        mGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.035);
+        mallet.connect(mFilter);
+        mFilter.connect(mGain);
+        mGain.connect(masterCompressor);
+        mallet.start(time);
+        mallet.stop(time + 0.04);
+      }
+
+      // 3. Darbuka / Calty
+      function synthDarbuka(ctx, time, velNorm, zone, instVol) {
+        const isEdge = zone === 'T';
+        const level = Math.pow(velNorm, 1.1) * instVol;
+
+        if (!isEdge) {
+          // DOUM: hollow goblet drum resonance
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(215, time);
+          osc.frequency.exponentialRampToValueAtTime(108, time + 0.042);
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(level * 1.0, time + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+
+          // Subtle attack click
+          const click = ctx.createOscillator();
+          const cGain = ctx.createGain();
+          click.type = 'triangle';
+          click.frequency.setValueAtTime(580, time);
+          click.frequency.exponentialRampToValueAtTime(190, time + 0.015);
+          cGain.gain.setValueAtTime(level * 0.3, time);
+          cGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.02);
+
+          osc.connect(gain);
+          click.connect(cGain);
+          gain.connect(masterCompressor);
+          cGain.connect(masterCompressor);
+
+          osc.start(time);
+          click.start(time);
+          osc.stop(time + 0.26);
+          click.stop(time + 0.03);
+        } else {
+          // TAK: sharp, metallic-ringing rim snap
+          const ping = ctx.createOscillator();
+          const pGain = ctx.createGain();
+          ping.type = 'triangle';
+          ping.frequency.setValueAtTime(540 + velNorm * 80, time);
+          ping.frequency.exponentialRampToValueAtTime(340, time + 0.025);
+          pGain.gain.setValueAtTime(level * 0.55, time);
+          pGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.065);
+
+          const snap = ctx.createBufferSource();
+          snap.buffer = noiseBuffer;
+          const bp1 = ctx.createBiquadFilter();
+          bp1.type = 'bandpass';
+          bp1.frequency.setValueAtTime(2600 + velNorm * 900, time);
+          bp1.Q.setValueAtTime(1.8, time);
+
+          const sGain = ctx.createGain();
+          sGain.gain.setValueAtTime(level * 0.95, time);
+          sGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.06);
+
+          ping.connect(pGain);
+          pGain.connect(masterCompressor);
+          snap.connect(bp1);
+          bp1.connect(sGain);
+          sGain.connect(masterCompressor);
+
+          ping.start(time);
+          snap.start(time);
+          ping.stop(time + 0.075);
+          snap.stop(time + 0.07);
+        }
+      }
+
+      // 4. Keprak & Tam / Tung
+      function synthKeprak(ctx, time, velNorm, zone, instVol) {
+        const isEdge = zone === 'T';
+        const level = Math.pow(velNorm, 1.1) * instVol;
+
+        if (!isEdge) {
+          // TAM / TUNG: taut high-pitched rhythmic membrane
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(310, time);
+          osc.frequency.exponentialRampToValueAtTime(215, time + 0.028);
+
+          gain.gain.setValueAtTime(0.0001, time);
+          gain.gain.linearRampToValueAtTime(level * 0.85, time + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.13);
+
+          osc.connect(gain);
+          gain.connect(masterCompressor);
+          osc.start(time);
+          osc.stop(time + 0.15);
+        } else {
+          // KEPRAK: dry snappy accent crack
+          const wood = ctx.createOscillator();
+          const wGain = ctx.createGain();
+          wood.type = 'square';
+          wood.frequency.setValueAtTime(680, time);
+          wood.frequency.exponentialRampToValueAtTime(410, time + 0.015);
+          wGain.gain.setValueAtTime(level * 0.28, time);
+          wGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.038);
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(1750 + velNorm * 650, time);
+          bp.Q.setValueAtTime(2.2, time);
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(level * 0.78, time);
+          nGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+
+          wood.connect(wGain);
+          wGain.connect(masterCompressor);
+          noise.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(masterCompressor);
+
+          wood.start(time);
+          noise.start(time);
+          wood.stop(time + 0.045);
+          noise.stop(time + 0.055);
+        }
+      }
+
+      // 5. Paduan Harmoni Modern (Bass & Chord Pad)
+      function synthHarmoni(ctx, time, velNorm, zone, instVol, chordKey) {
+        if (!state.harmonyEnabled) return;
+        const chord = CHORDS[chordKey] || CHORDS.Dm;
+        const isEdge = zone === 'T' || zone === 'C';
+        const level = Math.pow(velNorm, 1.1) * instVol * 0.45;
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(750 + velNorm * 700, time);
+        lp.Q.setValueAtTime(0.9, time);
+
+        const masterPad = ctx.createGain();
+        masterPad.gain.setValueAtTime(0.0001, time);
+        masterPad.gain.linearRampToValueAtTime(level, time + 0.045);
+        masterPad.gain.exponentialRampToValueAtTime(0.0001, time + 0.85);
+
+        // Warm Bass root
+        const bassOsc = ctx.createOscillator();
+        bassOsc.type = 'triangle';
+        bassOsc.frequency.setValueAtTime(chord.bass, time);
+        const bassGain = ctx.createGain();
+        bassGain.gain.setValueAtTime(0.65, time);
+        bassOsc.connect(bassGain);
+        bassGain.connect(lp);
+        bassOsc.start(time);
+        bassOsc.stop(time + 0.9);
+
+        // Lush Chord Triad when on Edge / C mode
+        if (isEdge) {
+          chord.notes.forEach((freq) => {
+            [-5, 5].forEach((detune) => {
+              const osc = ctx.createOscillator();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(freq, time);
+              osc.detune.setValueAtTime(detune, time);
+              const g = ctx.createGain();
+              g.gain.setValueAtTime(0.14, time);
+              osc.connect(g);
+              g.connect(lp);
+              osc.start(time);
+              osc.stop(time + 0.9);
+            });
+          });
+        }
+
+        lp.connect(masterPad);
+        masterPad.connect(masterCompressor);
+      }
+
+      /* =========================================================
+       * 5. UNIFIED TRIGGER ENGINE + VISUALS + RECORDING
+       * ========================================================= */
+      function triggerInstrument(instId, zone = 'D', velocity = state.velocity, scheduledTime = null, chordOverride = null, skipRecord = false) {
+        const ctx = ensureAudio();
+        const inst = INSTRUMENTS.find(i => i.id === instId);
+        if (!inst) return;
+
+        const time = scheduledTime !== null ? scheduledTime : ctx.currentTime;
+        const velNorm = Math.max(0.08, Math.min(1, velocity / 127));
+
+        if (isInstrumentAudible(inst)) {
+          switch (instId) {
+            case 'lanangan':
+              synthTerbangan(ctx, time, velNorm, zone, false, inst.volume);
+              break;
+            case 'wedokan':
+              synthTerbangan(ctx, time, velNorm, zone, true, inst.volume);
+              break;
+            case 'jidur':
+              synthJidur(ctx, time, velNorm, zone, inst.volume);
+              break;
+            case 'darbuka':
+              synthDarbuka(ctx, time, velNorm, zone, inst.volume);
+              break;
+            case 'keprak':
+              synthKeprak(ctx, time, velNorm, zone, inst.volume);
+              break;
+            case 'harmoni':
+              synthHarmoni(ctx, time, velNorm, zone, inst.volume, chordOverride || state.activeChord);
+              break;
+          }
+        }
+
+        if (state.isRecording && !skipRecord) {
+          state.recEvents.push({
+            t: performance.now() - state.recStartTime,
+            instId,
+            zone,
+            velocity,
+            chord: chordOverride || state.activeChord
+          });
+          document.getElementById('recTimerBadge').textContent = `● REKAM (${state.recEvents.length} hit)`;
+        }
+
+        if (scheduledTime === null) {
+          flashPadVisual(instId, zone, velocity);
+        }
+      }
+
+      function flashPadVisual(instId, zone, velocity, rx = null, ry = null) {
+        const card = document.querySelector(`.inst-card[data-id="${instId}"]`);
+        if (!card) return;
+        const surface = card.querySelector('.drum-surface');
+        const zoneTag = card.querySelector('.last-zone-tag');
+
+        card.classList.add('triggered');
+        surface.classList.add('hit');
+
+        const zoneLabel = zone === 'D' ? 'DUNG' : (zone === 'C' ? 'AKOR' : 'TAK');
+        zoneTag.textContent = `${zoneLabel} • ${velocity}`;
+
+        const inst = INSTRUMENTS.find(i => i.id === instId);
+        document.getElementById('liveHitMonitor').textContent =
+          `${inst ? inst.name : instId} → ${zoneLabel} (Velocity: ${velocity}/127)`;
+
+        // Ripple animation
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple-fx';
+        const rect = surface.getBoundingClientRect();
+        ripple.style.left = (rx !== null ? rx : rect.width / 2) + 'px';
+        ripple.style.top = (ry !== null ? ry : rect.height / 2) + 'px';
+        surface.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 400);
+
+        clearTimeout(card._hitTimer);
+        card._hitTimer = setTimeout(() => {
+          card.classList.remove('triggered');
+          surface.classList.remove('hit');
+        }, 110);
+      }
+
+      /* =========================================================
+       * 6. UI RENDERING: PADS, CHORDS, NOTATION, LOGS
+       * ========================================================= */
+      function renderPads() {
+        const grid = document.getElementById('padsGrid');
+        grid.innerHTML = '';
+
+        INSTRUMENTS.forEach(inst => {
+          const card = document.createElement('div');
+          card.className = `inst-card ${inst.muted ? 'muted' : ''}`;
+          card.dataset.id = inst.id;
+
+          card.innerHTML = `
+            <div class="inst-head">
+              <div class="inst-title-group">
+                <h3 class="inst-name">${inst.name}</h3>
+                <div class="inst-role">${inst.role}</div>
+              </div>
+              <div class="inst-controls">
+                <button class="ms-btn ${inst.muted ? 'mute-active' : ''}" data-action="mute" data-id="${inst.id}" title="Mute ${inst.name}">M</button>
+                <button class="ms-btn ${inst.solo ? 'solo-active' : ''}" data-action="solo" data-id="${inst.id}" title="Solo ${inst.name}">S</button>
+              </div>
+            </div>
+            <div class="drum-surface" data-id="${inst.id}">
+              <div class="drum-head ${inst.skinClass}">
+                <div class="zone-ring">
+                  <span class="zone-center-lbl">${inst.centerLabel.replace('\n', '<br>')}</span>
+                </div>
+                <span class="zone-edge-lbl">${inst.edgeLabel}</span>
+              </div>
+            </div>
+            <div class="inst-foot">
+              <span>Key: <span class="key-hint">${inst.keys.center}</span> Tengah / <span class="key-hint">${inst.keys.edge}</span> Tepi</span>
+              <span class="last-zone-tag">Siap</span>
+            </div>
+          `;
+
+          grid.appendChild(card);
+        });
+
+        attachPadListeners();
+      }
+
+      function attachPadListeners() {
+        // Multi-touch & pointer support directly on each drum surface
+        document.querySelectorAll('.drum-surface').forEach(surface => {
+          surface.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            ensureAudio();
+
+            const instId = surface.dataset.id;
+            const rect = surface.getBoundingClientRect();
+            const head = surface.querySelector('.drum-head');
+            const headRect = head.getBoundingClientRect();
+
+            // Compute distance from center of drum head (0 = dead center, >= 0.54 = rim/edge)
+            const cx = headRect.left + headRect.width / 2;
+            const cy = headRect.top + headRect.height / 2;
+            const radius = headRect.width / 2;
+            const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+            const normDist = dist / Math.max(1, radius);
+
+            const zone = normDist < 0.54 ? 'D' : (instId === 'harmoni' ? 'C' : 'T');
+
+            // Local ripple coords inside surface
+            const rx = e.clientX - rect.left;
+            const ry = e.clientY - rect.top;
+
+            // Subtle positional velocity boost toward sweet spot
+            const hitVel = Math.max(15, Math.min(127, Math.round(state.velocity * (zone === 'T' ? 1.03 : 1.0))));
+            triggerInstrument(instId, zone, hitVel);
+            flashPadVisual(instId, zone, hitVel, rx, ry);
+          });
+        });
+
+        // Mute / Solo buttons on pads
+        document.querySelectorAll('.inst-controls .ms-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleMuteSolo(btn.dataset.id, btn.dataset.action);
+          });
+        });
+      }
+
+      function toggleMuteSolo(instId, action) {
+        const inst = INSTRUMENTS.find(i => i.id === instId);
+        if (!inst) return;
+        if (action === 'mute') {
+          inst.muted = !inst.muted;
+        } else if (action === 'solo') {
+          inst.solo = !inst.solo;
+        }
+        syncMuteSoloUI();
+      }
+
+      function syncMuteSoloUI() {
+        INSTRUMENTS.forEach(inst => {
+          const card = document.querySelector(`.inst-card[data-id="${inst.id}"]`);
+          if (card) {
+            card.classList.toggle('muted', !isInstrumentAudible(inst));
+            const mBtn = card.querySelector('[data-action="mute"]');
+            const sBtn = card.querySelector('[data-action="solo"]');
+            if (mBtn) mBtn.classList.toggle('mute-active', inst.muted);
+            if (sBtn) sBtn.classList.toggle('solo-active', inst.solo);
+          }
+
+          const rowM = document.querySelector(`.notation-ms[data-id="${inst.id}"][data-action="mute"]`);
+          const rowS = document.querySelector(`.notation-ms[data-id="${inst.id}"][data-action="solo"]`);
+          if (rowM) rowM.classList.toggle('mute-active', inst.muted);
+          if (rowS) rowS.classList.toggle('solo-active', inst.solo);
+        });
+      }
+
+      function renderChords() {
+        const bar = document.getElementById('chordSelector');
+        bar.innerHTML = '';
+        Object.keys(CHORDS).forEach(key => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `chord-chip ${state.activeChord === key ? 'active' : ''}`;
+          btn.textContent = key;
+          btn.title = CHORDS[key].label;
+          btn.addEventListener('click', () => {
+            state.activeChord = key;
+            renderChords();
+            triggerInstrument('harmoni', 'C', state.velocity);
+          });
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderNotationTable() {
+        const headerRow = document.getElementById('notationHeaderRow');
+        const body = document.getElementById('notationBody');
+
+        // Header 1..16
+        headerRow.innerHTML = `<th style="text-align:left; padding-left:8px;">Instrumen &amp; Mixer</th>`;
+        for (let s = 0; s < 16; s++) {
+          const th = document.createElement('th');
+          th.dataset.step = s;
+          th.className = (s % 4 === 0) ? 'beat-start' : '';
+          th.textContent = (s % 4 === 0) ? `${(s / 4) + 1}` : '·';
+          th.title = `Ketukan ke-${s + 1}`;
+          headerRow.appendChild(th);
+        }
+
+        // Rows per instrument
+        body.innerHTML = '';
+        INSTRUMENTS.forEach(inst => {
+          const tr = document.createElement('tr');
+          const trackCell = document.createElement('td');
+          trackCell.className = 'track-label-cell';
+          trackCell.innerHTML = `
+            <div class="track-meta">
+              <span class="track-name-txt">${inst.name}</span>
+              <div style="display:flex; gap:3px;" class="no-print">
+                <button class="ms-btn notation-ms ${inst.muted ? 'mute-active' : ''}" data-action="mute" data-id="${inst.id}" type="button">M</button>
+                <button class="ms-btn notation-ms ${inst.solo ? 'solo-active' : ''}" data-action="solo" data-id="${inst.id}" type="button">S</button>
+              </div>
+            </div>
+            <div class="track-vol-row no-print">
+              <span style="font-size:0.68rem; color:var(--text-muted);">Vol:</span>
+              <input type="range" min="0" max="100" value="${Math.round(inst.volume * 100)}" class="track-vol-slider" data-id="${inst.id}" aria-label="Volume ${inst.name}">
+            </div>
+          `;
+          tr.appendChild(trackCell);
+
+          const steps = state.grid[inst.id];
+          for (let s = 0; s < 16; s++) {
+            const val = steps[s] || '.';
+            const td = document.createElement('td');
+            td.className = `step-cell ${s % 4 === 0 ? 'beat-start' : ''} ${val !== '.' ? 'val-' + val : ''}`;
+            td.dataset.inst = inst.id;
+            td.dataset.step = s;
+            td.textContent = val === '.' ? '•' : val;
+
+            td.addEventListener('click', () => {
+              const order = inst.id === 'harmoni' ? ['.', 'C', 'D'] : ['.', 'D', 'T'];
+              const next = order[(order.indexOf(state.grid[inst.id][s]) + 1) % order.length];
+              state.grid[inst.id][s] = next;
+              td.textContent = next === '.' ? '•' : next;
+              td.className = `step-cell ${s % 4 === 0 ? 'beat-start' : ''} ${next !== '.' ? 'val-' + next : ''}`;
+              if (next !== '.') {
+                triggerInstrument(inst.id, next, state.velocity);
+              }
+            });
+
+            tr.appendChild(td);
+          }
+
+          body.appendChild(tr);
+        });
+
+        // Wire mixer controls
+        document.querySelectorAll('.notation-ms').forEach(btn => {
+          btn.addEventListener('click', () => toggleMuteSolo(btn.dataset.id, btn.dataset.action));
+        });
+
+        document.querySelectorAll('.track-vol-slider').forEach(slider => {
+          slider.addEventListener('input', (e) => {
+            const inst = INSTRUMENTS.find(i => i.id === e.target.dataset.id);
+            if (inst) inst.volume = Number(e.target.value) / 100;
+          });
+        });
+      }
+
+      /* =========================================================
+       * 7. PRECISION WEB AUDIO SCHEDULER (DEMO MODE)
+       * ========================================================= */
+      let nextNoteTime = 0;
+      let schedulerTimer = null;
+      const lookaheadMs = 25;
+      const scheduleAheadSec = 0.12;
+      const uiQueue = [];
+
+      function advanceStep() {
+        const secondsPerBeat = 60.0 / state.bpm;
+        nextNoteTime += 0.25 * secondsPerBeat; // 16th note
+        state.currentStep = (state.currentStep + 1) % 16;
+        if (state.currentStep === 0) {
+          state.barCount++;
+        }
+      }
+
+      function scheduleStep(stepIndex, time) {
+        const pattern = DEMO_PATTERNS[state.patternKey];
+        const prog = pattern.chordProgression;
+        const chordIdx = (state.barCount * 2 + (stepIndex >= 8 ? 1 : 0)) % prog.length;
+        const stepChord = prog[chordIdx];
+
+        const triggeredVisuals = [];
+
+        INSTRUMENTS.forEach(inst => {
+          const token = state.grid[inst.id][stepIndex];
+          if (token && token !== '.') {
+            // Slight humanization of accent on downbeats
+            const accent = (stepIndex % 4 === 0) ? 1.0 : 0.88;
+            const hitVel = Math.max(20, Math.min(127, Math.round(state.velocity * accent)));
+            triggerInstrument(inst.id, token, hitVel, time, stepChord, false);
+            if (isInstrumentAudible(inst)) {
+              triggeredVisuals.push({ id: inst.id, zone: token, vel: hitVel });
+            }
+          }
+        });
+
+        uiQueue.push({
+          step: stepIndex,
+          time,
+          chord: stepChord,
+          hits: triggeredVisuals
+        });
+      }
+
+      function schedulerLoop() {
+        if (!state.isPlayingDemo || !audioCtx) return;
+        while (nextNoteTime < audioCtx.currentTime + scheduleAheadSec) {
+          scheduleStep(state.currentStep, nextNoteTime);
+          advanceStep();
+        }
+      }
+
+      function drawNotationPlayhead() {
+        if (state.isPlayingDemo && audioCtx) {
+          const currentTime = audioCtx.currentTime;
+          while (uiQueue.length && uiQueue[0].time <= currentTime + 0.015) {
+            const item = uiQueue.shift();
+            highlightNotationColumn(item.step);
+            if (item.chord !== state.activeChord) {
+              state.activeChord = item.chord;
+              renderChords();
+            }
+            item.hits.forEach(h => flashPadVisual(h.id, h.zone, h.vel));
+          }
+          requestAnimationFrame(drawNotationPlayhead);
+        }
+      }
+
+      function highlightNotationColumn(stepIdx) {
+        document.querySelectorAll('.current-col').forEach(el => el.classList.remove('current-col'));
+        if (stepIdx < 0) return;
+        document.querySelectorAll(`[data-step="${stepIdx}"]`).forEach(el => el.classList.add('current-col'));
+      }
+
+      function startDemo() {
+        ensureAudio();
+        if (state.isPlayingDemo) return;
+        state.isPlayingDemo = true;
+        state.currentStep = 0;
+        state.barCount = 0;
+        uiQueue.length = 0;
+        nextNoteTime = audioCtx.currentTime + 0.05;
+
+        schedulerTimer = setInterval(schedulerLoop, lookaheadMs);
+        requestAnimationFrame(drawNotationPlayhead);
+
+        const btn = document.getElementById('btnDemoPlay');
+        btn.textContent = '⏸ Jeda Demo';
+        btn.classList.add('active');
+      }
+
+      function pauseDemo() {
+        state.isPlayingDemo = false;
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+        const btn = document.getElementById('btnDemoPlay');
+        btn.textContent = '▶ Putar Demo';
+        btn.classList.remove('active');
+      }
+
+      function stopDemo() {
+        pauseDemo();
+        state.currentStep = 0;
+        state.barCount = 0;
+        uiQueue.length = 0;
+        highlightNotationColumn(-1);
+      }
+
+      /* =========================================================
+       * 8. RECORDING & HISTORY LOG (DD/MM/YYYY)
+       * ========================================================= */
+      function toggleRecording() {
+        ensureAudio();
+        const btn = document.getElementById('btnRecToggle');
+        const badge = document.getElementById('recTimerBadge');
+
+        if (!state.isRecording) {
+          state.isRecording = true;
+          state.recStartTime = performance.now();
+          state.recEvents = [];
+          audioChunks = [];
+
+          // Optional MediaRecorder for downloadable audio file
+          if (mediaDest && typeof MediaRecorder !== 'undefined') {
+            try {
+              mediaRecorder = new MediaRecorder(mediaDest.stream);
+              mediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) audioChunks.push(e.data);
+              };
+              mediaRecorder.start();
+            } catch (err) {
+              mediaRecorder = null;
+            }
+          }
+
+          btn.textContent = '⏹ Hentikan & Simpan';
+          btn.classList.add('active');
+          badge.textContent = '● MEREKAM...';
+        } else {
+          state.isRecording = false;
+          const durationMs = performance.now() - state.recStartTime;
+
+          const finalizeSave = (audioUrl = null) => {
+            const now = new Date();
+            const entry = {
+              id: Date.now(),
+              date: formatDateDDMMYYYY(now),
+              time: formatTimeHHMMSS(now),
+              pattern: DEMO_PATTERNS[state.patternKey].title,
+              duration: formatDuration(durationMs),
+              hits: state.recEvents.length,
+              events: state.recEvents.slice(0, 1200),
+              audioUrl
+            };
+            state.logs.unshift(entry);
+            persistLogs();
+            renderLogs();
+
+            btn.textContent = '● Mulai Rekam';
+            btn.classList.remove('active');
+            badge.textContent = 'TERSIMPAN';
+          };
+
+          if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+            mediaRecorder.onstop = () => {
+              const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+              const url = URL.createObjectURL(blob);
+              finalizeSave(url);
+            };
+            mediaRecorder.stop();
+          } else {
+            finalizeSave(null);
+          }
+        }
+      }
+
+      function persistLogs() {
+        try {
+          // Strip transient blob URLs before saving to localStorage
+          const serializable = state.logs.slice(0, 30).map(item => ({
+            ...item,
+            audioUrl: null
+          }));
+          localStorage.setItem('purwadi_terbangan_logs_v1', JSON.stringify(serializable));
+        } catch (err) {
+          // Ignore quota/sandbox issues
+        }
+      }
+
+      function replayLogEntry(entryId) {
+        const entry = state.logs.find(l => l.id === entryId);
+        if (!entry || !entry.events || !entry.events.length) return;
+        ensureAudio();
+        const baseTime = audioCtx.currentTime + 0.05;
+        entry.events.forEach(ev => {
+          const when = baseTime + (ev.t / 1000);
+          triggerInstrument(ev.instId, ev.zone, ev.velocity, when, ev.chord, true);
+          setTimeout(() => {
+            flashPadVisual(ev.instId, ev.zone, ev.velocity);
+          }, Math.max(0, ev.t));
+        });
+      }
+
+      function renderLogs() {
+        const tbody = document.getElementById('logTableBody');
+        document.getElementById('logCountBadge').textContent = `${state.logs.length} Sesi`;
+
+        if (!state.logs.length) {
+          tbody.innerHTML = `<tr><td colspan="6" class="empty-log">Belum ada riwayat rekaman. Tekan "Mulai Rekam" lalu mainkan instrumen atau Mode Demo.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = '';
+        state.logs.forEach(entry => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td class="mono"><strong>${entry.date}</strong></td>
+            <td class="mono">${entry.time}</td>
+            <td>${entry.pattern}</td>
+            <td class="mono">${entry.duration}</td>
+            <td class="mono">${entry.hits} ketukan</td>
+            <td class="no-print">
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary replay-btn" data-id="${entry.id}" type="button" ${entry.hits ? '' : 'disabled'}>▶ Putar</button>
+                ${entry.audioUrl ? `<a class="btn btn-sm btn-gold" href="${entry.audioUrl}" download="terbangan-${entry.date.replace(/\//g, '-')}.webm">⬇ Audio</a>` : ''}
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('.replay-btn').forEach(btn => {
+          btn.addEventListener('click', () => replayLogEntry(Number(btn.dataset.id)));
+        });
+      }
+
+      /* =========================================================
+       * 9. KEYBOARD SHORTCUTS & GLOBAL EVENT WIRING
+       * ========================================================= */
+      function initEvents() {
+        document.getElementById('audioStatusPill').addEventListener('click', ensureAudio);
+
+        // Velocity slider & presets
+        const velSlider = document.getElementById('velocitySlider');
+        const velBadge = document.getElementById('velBadge');
+        function setVelocity(val) {
+          state.velocity = Math.max(1, Math.min(127, Number(val)));
+          velSlider.value = state.velocity;
+          const pct = Math.round((state.velocity / 127) * 100);
+          velBadge.textContent = `${state.velocity} / 127 (${pct}%)`;
+          document.querySelectorAll('.vel-preset').forEach(b => {
+            b.classList.toggle('active', Number(b.dataset.vel) === state.velocity);
+          });
+        }
+        velSlider.addEventListener('input', (e) => setVelocity(e.target.value));
+        document.querySelectorAll('.vel-preset').forEach(btn => {
+          btn.addEventListener('click', () => setVelocity(btn.dataset.vel));
+        });
+
+        // Pattern selector
+        document.getElementById('patternSelect').addEventListener('change', (e) => {
+          state.patternKey = e.target.value;
+          const pat = DEMO_PATTERNS[state.patternKey];
+          state.bpm = pat.bpm;
+          state.grid = JSON.parse(JSON.stringify(pat.tracks));
+          state.activeChord = pat.chordProgression[0];
+
+          document.getElementById('bpmSlider').value = state.bpm;
+          document.getElementById('bpmBadge').textContent = `${state.bpm} BPM`;
+          document.getElementById('activePatternLabel').textContent = pat.title;
+          renderChords();
+          renderNotationTable();
+          updatePrintSummary();
+        });
+
+        // BPM slider
+        document.getElementById('bpmSlider').addEventListener('input', (e) => {
+          state.bpm = Number(e.target.value);
+          document.getElementById('bpmBadge').textContent = `${state.bpm} BPM`;
+          updatePrintSummary();
+        });
+
+        // Demo play / stop
+        document.getElementById('btnDemoPlay').addEventListener('click', () => {
+          if (state.isPlayingDemo) pauseDemo();
+          else startDemo();
+        });
+        document.getElementById('btnDemoStop').addEventListener('click', stopDemo);
+
+        // Harmony toggle
+        const harmBtn = document.getElementById('btnHarmonyToggle');
+        harmBtn.addEventListener('click', () => {
+          state.harmonyEnabled = !state.harmonyEnabled;
+          harmBtn.textContent = `🎹 Harmoni: ${state.harmonyEnabled ? 'ON' : 'OFF'}`;
+          harmBtn.classList.toggle('active', state.harmonyEnabled);
+        });
+
+        // Recording & Clear log
+        document.getElementById('btnRecToggle').addEventListener('click', toggleRecording);
+        document.getElementById('btnClearLog').addEventListener('click', () => {
+          state.logs = [];
+          persistLogs();
+          renderLogs();
+        });
+
+        // Print A4 Landscape
+        document.getElementById('btnPrintA4').addEventListener('click', () => {
+          updatePrintSummary();
+          window.print();
+        });
+
+        // Laptop keyboard mapping
+        const keyMap = {};
+        INSTRUMENTS.forEach(inst => {
+          keyMap[inst.keys.center.toLowerCase()] = { id: inst.id, zone: 'D' };
+          keyMap[inst.keys.edge.toLowerCase()] = { id: inst.id, zone: inst.id === 'harmoni' ? 'C' : 'T' };
+        });
+
+        window.addEventListener('keydown', (e) => {
+          if (e.repeat || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+          const key = e.key.toLowerCase();
+          if (key === ' ') {
+            e.preventDefault();
+            if (state.isPlayingDemo) pauseDemo();
+            else startDemo();
+            return;
+          }
+          if (keyMap[key]) {
+            e.preventDefault();
+            const map = keyMap[key];
+            triggerInstrument(map.id, map.zone, state.velocity);
+          }
+        });
+      }
+
+      function updatePrintSummary() {
+        const patTitle = DEMO_PATTERNS[state.patternKey].title;
+        const today = formatDateDDMMYYYY(new Date());
+        document.getElementById('printMetaSummary').textContent =
+          `Pola: ${patTitle} | Tempo: ${state.bpm} BPM | Velocity: ${Math.round((state.velocity / 127) * 100)}% | Cetak: ${today}`;
+        document.getElementById('todayDateBadge').textContent = `Tanggal: ${today}`;
+      }
+
+      /* =========================================================
+       * 10. BOOTSTRAP
+       * ========================================================= */
+      function init() {
+        renderPads();
+        renderChords();
+        renderNotationTable();
+        renderLogs();
+        initEvents();
+        updatePrintSummary();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
