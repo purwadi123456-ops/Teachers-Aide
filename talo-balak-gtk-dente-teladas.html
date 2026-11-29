@@ -59,7 +59,7 @@
     }
 
     .app-container {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 10px 12px 28px;
     }
@@ -157,11 +157,11 @@
     }
 
     .live-note-feed {
-      min-width: 175px;
+      min-width: 185px;
       color: var(--gold-bright);
     }
 
-    /* PANEL KONTROL MODE, VELOCITY & REKAM */
+    /* PANEL KONTROL MODE, KEYBOARD, VELOCITY & REKAM */
     .control-bar {
       background: var(--bg-panel);
       border: 1px solid rgba(201, 150, 44, 0.45);
@@ -170,7 +170,7 @@
       margin-bottom: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .mode-row {
@@ -208,6 +208,99 @@
       font-weight: 700;
       font-size: 0.8rem;
       cursor: pointer;
+    }
+
+    /* PANEL KEYBOARD LAPTOP */
+    .keyboard-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(18, 12, 28, 0.55);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+    }
+
+    .keyboard-bar.visible {
+      display: flex;
+    }
+
+    .kbd-guide-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: #e9d5ff;
+    }
+
+    .kbd-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.38);
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    kbd.mini-kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #f3e8ff;
+      color: #1e0b2b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 800;
+      box-shadow: 0 2px 0 #9333ea;
+    }
+
+    .kbd-vel-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      color: #f3e8ff;
+    }
+
+    .kbd-vel-box input[type="range"] {
+      width: 82px;
+      accent-color: #c084fc;
+      cursor: pointer;
+    }
+
+    /* BADGE TOMBOL KEYBOARD DI PAD */
+    .key-hint {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 5px;
+      border-radius: 5px;
+      background: rgba(253, 245, 230, 0.92);
+      color: #1a0805;
+      border: 1px solid #c9962c;
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.65);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    body.show-key-hints .key-hint {
+      display: inline-flex;
     }
 
     /* PANEL VELOCITY SENSITIVITY / TOUCH RESPONSE */
@@ -354,7 +447,7 @@
       color: var(--text-main);
       padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -575,8 +668,8 @@
       background: linear-gradient(145deg, #421d11, #261009);
       border: 1.5px solid rgba(224, 184, 76, 0.45);
       border-radius: 10px;
-      min-height: 94px;
-      padding: 6px 2px;
+      min-height: 98px;
+      padding: 8px 2px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -587,9 +680,13 @@
       transition: transform 0.06s ease, box-shadow 0.08s ease, border-color 0.08s ease;
     }
 
+    .pencon-pad:hover {
+      border-color: rgba(247, 215, 116, 0.85);
+    }
+
     .pencon-disc {
-      width: clamp(30px, 5.2vw, 56px);
-      height: clamp(30px, 5.2vw, 56px);
+      width: clamp(30px, 5vw, 56px);
+      height: clamp(30px, 5vw, 56px);
       border-radius: 50%;
       background: radial-gradient(circle at 38% 35%, #fff2b2 0%, #e0ab3c 35%, #8f5c14 78%, #4d2e08 100%);
       border: 2px solid #f6d56f;
@@ -666,11 +763,20 @@
       transform: scale(calc(1.01 + 0.05 * var(--vel-intensity, 0.8)));
     }
 
-    /* GRID INSTRUMEN LAINNYA */
+    /* GRID INSTRUMEN LAINNYA — ADAPTIF UNTUK LAPTOP (>= 1024px) */
     .ensemble-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .ensemble-cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      #section-gindang {
+        grid-column: span 2;
+      }
     }
 
     .dual-units-row {
@@ -720,7 +826,11 @@
       gap: 7px;
       position: relative;
       overflow: hidden;
-      transition: transform 0.06s ease, box-shadow 0.08s ease;
+      transition: transform 0.06s ease, box-shadow 0.08s ease, border-color 0.08s ease;
+    }
+
+    .instrument-pad:hover {
+      border-color: rgba(247, 215, 116, 0.85);
     }
 
     .gong-visual {
@@ -1270,14 +1380,14 @@
 
         <div class="brand-title">
           <h1>Alat Musik Virtual Talo Balak oleh GTK DENTE TELADAS KABUPATEN TULANG BAWANG</h1>
-          <p>Ansambel Tradisional Lampung Pepadun • Multi-Pemain Android</p>
+          <p>Ansambel Tradisional Lampung Pepadun • Multi-Pemain Android &amp; Keyboard Laptop</p>
         </div>
       </div>
 
       <div class="status-badges">
-        <div class="pill-badge" title="Jumlah jari / sentuhan aktif bersamaan">
+        <div class="pill-badge" title="Jumlah jari sentuh atau tombol keyboard aktif bersamaan">
           <span class="touch-dot" id="touchDot"></span>
-          <span>Sentuhan Aktif: <strong id="touchCount">0</strong></span>
+          <span>Sentuh / Tombol Aktif: <strong id="touchCount">0</strong></span>
         </div>
         <div class="pill-badge live-note-feed" id="liveFeed">
           Siap Ditabuh
@@ -1285,15 +1395,18 @@
       </div>
     </header>
 
-    <!-- KONTROL MODE, VELOCITY SENSITIVITY & REKAM -->
-    <section class="control-bar" aria-label="Pengaturan Mode Bermain, Velocity, dan Rekam">
+    <!-- KONTROL MODE, KEYBOARD LAPTOP, VELOCITY SENSITIVITY & REKAM -->
+    <section class="control-bar" aria-label="Pengaturan Mode Bermain, Keyboard Laptop, Velocity, dan Rekam">
       <div class="mode-row">
         <div class="mode-tabs">
           <button type="button" class="btn active-mode" id="btnModeFree">
-            🖐 Bebas / Multi-Sentuh (Banyak Pemain)
+            🖐 Bebas / Multi-Sentuh
           </button>
           <button type="button" class="btn" id="btnModeRoles">
-            👥 Mode Pembagian Peran Pemain (Pemain 1 s.d. 6)
+            👥 Peran Pemain (P1–P6)
+          </button>
+          <button type="button" class="btn" id="btnToggleKeyboardMode" title="Tampilkan atau sembunyikan panduan & huruf tombol keyboard laptop">
+            ⌨ Mode Keyboard Laptop
           </button>
           <div class="inline-select-box">
             <span>🎵 Laras:</span>
@@ -1304,7 +1417,28 @@
           </div>
         </div>
         <div class="orientation-tip">
-          💡 Putar ke <strong>Lanskap</strong> untuk ruang tabuh multi-pemain lebih lega
+          💡 Laptop: Tabuh pakai keyboard <strong>1–9, Q W E R, A S D, Z X</strong> • HP: Mode <strong>Lanskap</strong>
+        </div>
+      </div>
+
+      <!-- PANDUAN & PENGATURAN KEYBOARD LAPTOP -->
+      <div class="keyboard-bar" id="keyboardBar">
+        <div class="kbd-guide-list">
+          <strong style="color:#e9d5ff;">⌨ Peta Keyboard:</strong>
+          <span class="kbd-pill"><kbd class="mini-kbd">1</kbd>–<kbd class="mini-kbd">9</kbd> Kulittang (1–2&#775;)</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">Q</kbd><kbd class="mini-kbd">W</kbd> Talo Balak/Lunik</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">E</kbd><kbd class="mini-kbd">R</kbd> Gung 1/2</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">A</kbd><kbd class="mini-kbd">S</kbd> Bende 1/2</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">D</kbd> Gujih</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">Z</kbd><kbd class="mini-kbd">X</kbd> Gindang D/T</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">Shift</kbd> Aksen 100%</span>
+          <span class="kbd-pill"><kbd class="mini-kbd">Spasi</kbd> Demo • <kbd class="mini-kbd">C</kbd> Rekam • <kbd class="mini-kbd">V</kbd> Putar</span>
+        </div>
+
+        <div class="kbd-vel-box" title="Kekuatan pukul default keyboard laptop (atau tekan - / =)">
+          <span>Dinamika Keyboard:</span>
+          <input type="range" id="kbdVelSlider" min="35" max="100" value="84" />
+          <strong id="kbdVelValue">84%</strong>
         </div>
       </div>
 
@@ -1404,7 +1538,7 @@
           <div class="section-title-group">
             <span class="player-tag" style="background: var(--p1-color);">Pemain 1</span>
             <h2 class="section-name">Kulittang (Kelittang)</h2>
-            <span class="section-desc">9 Pencon Perunggu Mendatar • Tengah/tekan kuat = nyaring, tepi/sentuh halus = lirih (<span id="kulittangLarasInfo">Laras Pelog 1=F</span>)</span>
+            <span class="section-desc">9 Pencon Perunggu Mendatar • Notasi 1, 2, 3, 4, 5, 6, 7, 1&#775;, 2&#775; (<span id="kulittangLarasInfo">Laras Pelog 1=F</span>)</span>
           </div>
           <button type="button" class="btn btn-test" id="testKulittangBtn">
             🔊 Mainkan / Tes Suara Kulittang (1–2&#775;)
@@ -1412,55 +1546,64 @@
         </div>
 
         <div class="kulittang-rack" id="kulittangRack">
-          <button type="button" class="pencon-pad" data-sound="kulittang_1" data-label="Kulittang 1 (Ji)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_1" data-label="Kulittang 1 (Ji)" data-key="1">
+            <kbd class="key-hint">1</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">1</div>
             <div class="pencon-sub" data-freq-label="kulittang_1">Ji (1)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_2" data-label="Kulittang 2 (Ro)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_2" data-label="Kulittang 2 (Ro)" data-key="2">
+            <kbd class="key-hint">2</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">2</div>
             <div class="pencon-sub" data-freq-label="kulittang_2">Ro (2)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_3" data-label="Kulittang 3 (Lu)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_3" data-label="Kulittang 3 (Lu)" data-key="3">
+            <kbd class="key-hint">3</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">3</div>
             <div class="pencon-sub" data-freq-label="kulittang_3">Lu (3)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_4" data-label="Kulittang 4 (Pat)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_4" data-label="Kulittang 4 (Pat)" data-key="4">
+            <kbd class="key-hint">4</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">4</div>
             <div class="pencon-sub" data-freq-label="kulittang_4">Pat (4)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_5" data-label="Kulittang 5 (Ma)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_5" data-label="Kulittang 5 (Ma)" data-key="5">
+            <kbd class="key-hint">5</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">5</div>
             <div class="pencon-sub" data-freq-label="kulittang_5">Ma (5)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_6" data-label="Kulittang 6 (Nem)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_6" data-label="Kulittang 6 (Nem)" data-key="6">
+            <kbd class="key-hint">6</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">6</div>
             <div class="pencon-sub" data-freq-label="kulittang_6">Nem (6)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_7" data-label="Kulittang 7 (Pi)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_7" data-label="Kulittang 7 (Pi)" data-key="7">
+            <kbd class="key-hint">7</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note">7</div>
             <div class="pencon-sub" data-freq-label="kulittang_7">Pi (7)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_1h" data-label="Kulittang 1̇ (Ji Tinggi)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_1h" data-label="Kulittang 1̇ (Ji Tinggi)" data-key="8">
+            <kbd class="key-hint">8</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note"><span class="dot-above">1</span></div>
             <div class="pencon-sub" data-freq-label="kulittang_1h">Ji' (1&#775;)</div>
           </button>
-          <button type="button" class="pencon-pad" data-sound="kulittang_2h" data-label="Kulittang 2̇ (Ro Tinggi)">
+          <button type="button" class="pencon-pad" data-sound="kulittang_2h" data-label="Kulittang 2̇ (Ro Tinggi)" data-key="9">
+            <kbd class="key-hint">9</kbd>
             <span class="vel-badge"></span>
             <div class="pencon-disc"><div class="pencon-boss"></div></div>
             <div class="pencon-note"><span class="dot-above">2</span></div>
@@ -1477,7 +1620,7 @@
             <div class="section-title-group">
               <span class="player-tag" style="background: var(--p2-color);">Pemain 2</span>
               <h2 class="section-name">Talo</h2>
-              <span class="section-desc">2 Unit Terpisah (Kiri &amp; Kanan)</span>
+              <span class="section-desc">2 Unit Terpisah</span>
             </div>
           </div>
           <div class="dual-units-row">
@@ -1486,7 +1629,8 @@
                 <span class="unit-title">Talo Balak</span>
                 <button type="button" class="btn btn-test" data-test-sound="talo_balak">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="talo_balak" data-label="Talo Balak (5 / -)">
+              <button type="button" class="instrument-pad" data-sound="talo_balak" data-label="Talo Balak (5 / -)" data-key="Q">
+                <kbd class="key-hint">Q</kbd>
                 <span class="vel-badge"></span>
                 <div class="gong-visual">
                   <div class="gong-inner-boss">5</div>
@@ -1501,7 +1645,8 @@
                 <span class="unit-title">Talo Lunik</span>
                 <button type="button" class="btn btn-test" data-test-sound="talo_lunik">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="talo_lunik" data-label="Talo Lunik (3 / +)">
+              <button type="button" class="instrument-pad" data-sound="talo_lunik" data-label="Talo Lunik (3 / +)" data-key="W">
+                <kbd class="key-hint">W</kbd>
                 <span class="vel-badge"></span>
                 <div class="gong-visual gong-bende">
                   <div class="gong-inner-boss">3</div>
@@ -1519,7 +1664,7 @@
             <div class="section-title-group">
               <span class="player-tag" style="background: var(--p3-color);">Pemain 3</span>
               <h2 class="section-name">Gung</h2>
-              <span class="section-desc">2 Unit Terpisah (Cagak Siger)</span>
+              <span class="section-desc">2 Unit Terpisah</span>
             </div>
           </div>
           <div class="dual-units-row">
@@ -1528,7 +1673,8 @@
                 <span class="unit-title">Gung 1</span>
                 <button type="button" class="btn btn-test" data-test-sound="gung_1">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="gung_1" data-label="Gung 1 (6 Rendah)">
+              <button type="button" class="instrument-pad" data-sound="gung_1" data-label="Gung 1 (6 Rendah)" data-key="E">
+                <kbd class="key-hint">E</kbd>
                 <span class="vel-badge"></span>
                 <div class="gong-visual gong-large">
                   <div class="gong-inner-boss">6</div>
@@ -1543,7 +1689,8 @@
                 <span class="unit-title">Gung 2</span>
                 <button type="button" class="btn btn-test" data-test-sound="gung_2">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="gung_2" data-label="Gung 2 (1 Penutup)">
+              <button type="button" class="instrument-pad" data-sound="gung_2" data-label="Gung 2 (1 Penutup)" data-key="R">
+                <kbd class="key-hint">R</kbd>
                 <span class="vel-badge"></span>
                 <div class="gong-visual gong-large">
                   <div class="gong-inner-boss">1</div>
@@ -1561,7 +1708,7 @@
             <div class="section-title-group">
               <span class="player-tag" style="background: var(--p4-color);">Pemain 4</span>
               <h2 class="section-name">Bende / Canang</h2>
-              <span class="section-desc">2 Unit Terpisah (Pemangku Irama)</span>
+              <span class="section-desc">2 Unit Terpisah</span>
             </div>
           </div>
           <div class="dual-units-row">
@@ -1570,7 +1717,8 @@
                 <span class="unit-title">Bende 1</span>
                 <button type="button" class="btn btn-test" data-test-sound="bende_1">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="bende_1" data-label="Bende 1 (2)">
+              <button type="button" class="instrument-pad" data-sound="bende_1" data-label="Bende 1 (2)" data-key="A">
+                <kbd class="key-hint">A</kbd>
                 <span class="vel-badge"></span>
                 <div class="gong-visual gong-bende">
                   <div class="gong-inner-boss">2</div>
@@ -1585,7 +1733,8 @@
                 <span class="unit-title">Bende 2</span>
                 <button type="button" class="btn btn-test" data-test-sound="bende_2">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="bende_2" data-label="Bende 2 (4)">
+              <button type="button" class="instrument-pad" data-sound="bende_2" data-label="Bende 2 (4)" data-key="S">
+                <kbd class="key-hint">S</kbd>
                 <span class="vel-badge"></span>
                 <div class="gong-visual gong-bende">
                   <div class="gong-inner-boss">4</div>
@@ -1603,7 +1752,7 @@
             <div class="section-title-group">
               <span class="player-tag" style="background: var(--p5-color);">Pemain 5</span>
               <h2 class="section-name">Gujih / Rujih</h2>
-              <span class="section-desc">1 Pasang (2 Keping Simbal Kuningan)</span>
+              <span class="section-desc">1 Pasang Simbal</span>
             </div>
           </div>
           <div class="unit-box">
@@ -1611,7 +1760,8 @@
               <span class="unit-title">Sepasang Simbal Rujih</span>
               <button type="button" class="btn btn-test" data-test-sound="gujih">🔊 Tes Suara</button>
             </div>
-            <button type="button" class="instrument-pad gujih-pair-pad" data-sound="gujih" data-label="Gujih / Rujih (R / 7)">
+            <button type="button" class="instrument-pad gujih-pair-pad" data-sound="gujih" data-label="Gujih / Rujih (R / 7)" data-key="D">
+              <kbd class="key-hint">D</kbd>
               <span class="vel-badge"></span>
               <div class="cymbal-plate"><div class="cymbal-center"></div></div>
               <div style="display:flex; flex-direction:column; align-items:center; gap:4px; pointer-events:none;">
@@ -1638,7 +1788,8 @@
                 <span class="unit-title">Gindang Besar</span>
                 <button type="button" class="btn btn-test" data-test-sound="gindang_besar">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="gindang_besar" data-label="Gindang Besar (D / 1)">
+              <button type="button" class="instrument-pad" data-sound="gindang_besar" data-label="Gindang Besar (D / 1)" data-key="Z">
+                <kbd class="key-hint">Z</kbd>
                 <span class="vel-badge"></span>
                 <div class="drum-head">D</div>
                 <span class="pad-notation-badge">D / 1 (Dung)</span>
@@ -1651,7 +1802,8 @@
                 <span class="unit-title">Gindang Kecil</span>
                 <button type="button" class="btn btn-test" data-test-sound="gindang_kecil">🔊 Tes Suara</button>
               </div>
-              <button type="button" class="instrument-pad" data-sound="gindang_kecil" data-label="Gindang Kecil (T / 5)">
+              <button type="button" class="instrument-pad" data-sound="gindang_kecil" data-label="Gindang Kecil (T / 5)" data-key="X">
+                <kbd class="key-hint">X</kbd>
                 <span class="vel-badge"></span>
                 <div class="drum-head drum-small">T</div>
                 <span class="pad-notation-badge">T / 5 (Tak / Prak)</span>
@@ -1785,7 +1937,6 @@
 
       /* =====================================================================
          2. MESIN SINTESIS PERUNGGU FM & MEMBRAN DENGAN VELOCITY SENSITIVITY
-            Velocity memengaruhi volume, kecerahan harmonik (FM), dan panjang gema
          ===================================================================== */
       class TaloBalakAudioEngine {
         constructor() {
@@ -2200,9 +2351,7 @@
       const audio = new TaloBalakAudioEngine();
 
       /* =====================================================================
-         3. MESIN DETEKSI VELOCITY SENSITIVITY / TOUCH RESPONSE
-            Menggabungkan: Tekanan (e.pressure), Luas Sentuh Jari (width*height),
-            dan Zona Pukulan (Tengah = Aksen Kuat, Tepi = Halus/Lirih)
+         3. MESIN DETEKSI VELOCITY SENSITIVITY (SENTUH, MOUSE & KEYBOARD)
          ===================================================================== */
       const velocityModeSelect = document.getElementById("velocityModeSelect");
       const velocityCurveSelect = document.getElementById("velocityCurveSelect");
@@ -2217,9 +2366,7 @@
 
       velocityModeSelect.addEventListener("change", (e) => {
         velocityMode = e.target.value;
-        if (velocityMode === "off") {
-          updateVelocityMeter(1.0);
-        }
+        if (velocityMode === "off") updateVelocityMeter(1.0);
       });
 
       velocityCurveSelect.addEventListener("change", (e) => {
@@ -2230,10 +2377,16 @@
         return Math.max(min, Math.min(max, val));
       }
 
+      function applyVelocityCurve(rawVel) {
+        let curved = rawVel;
+        if (velocityCurve === "soft") curved = Math.pow(rawVel, 1.38);
+        else if (velocityCurve === "sharp") curved = Math.pow(rawVel, 0.70);
+        return clamp(curved, 0.20, 1.0);
+      }
+
       function computeTouchVelocity(e, pad) {
         if (velocityMode === "off") return 1.0;
 
-        // 1. Hitung skor zona pukulan (jarak dari pusat target visual/pad)
         let zoneScore = 0.85;
         if (pad && typeof e.clientX === "number" && typeof e.clientY === "number") {
           const targetEl = pad.querySelector(".pencon-disc, .gong-visual, .drum-head") || pad;
@@ -2244,18 +2397,15 @@
           const maxR = Math.max(24, Math.hypot(padRect.width * 0.55, padRect.height * 0.55));
           const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
           const normDist = clamp(dist / maxR, 0, 1);
-          // Tengah = 1.0, semakin ke tepi semakin lirih (~0.38)
           zoneScore = 1.0 - normDist * 0.62;
         }
 
-        // 2. Hitung skor tekanan sensor hardware (e.pressure)
         const hasPressure = typeof e.pressure === "number" && e.pressure > 0;
         if (hasPressure && e.pressure !== 0.5 && e.pressure !== 1.0) {
           pressureVariationDetected = true;
         }
         const pressureScore = hasPressure ? clamp(e.pressure, 0.15, 1.0) : 0.72;
 
-        // 3. Hitung skor luas sentuhan ujung jari di layar sentuh kapasitif Android
         const w = typeof e.width === "number" ? e.width : 1;
         const h = typeof e.height === "number" ? e.height : 1;
         const hasContactArea = e.pointerType === "touch" && w > 2 && h > 2;
@@ -2268,53 +2418,30 @@
           areaScore = clamp(0.28 + 0.72 * ((area - adaptiveMinArea) / span), 0.25, 1.0);
         }
 
-        // 4. Gabungkan sesuai mode yang dipilih
         let rawVel = 0.85;
         if (velocityMode === "sensor") {
-          if (e.pointerType === "pen") {
-            rawVel = pressureScore;
-          } else if (e.pointerType === "touch") {
-            if (pressureVariationDetected && hasContactArea) {
-              rawVel = 0.55 * pressureScore + 0.45 * areaScore;
-            } else if (pressureVariationDetected) {
-              rawVel = pressureScore;
-            } else if (hasContactArea) {
-              rawVel = areaScore;
-            } else {
-              rawVel = pressureScore;
-            }
+          if (e.pointerType === "pen") rawVel = pressureScore;
+          else if (e.pointerType === "touch") {
+            if (pressureVariationDetected && hasContactArea) rawVel = 0.55 * pressureScore + 0.45 * areaScore;
+            else if (pressureVariationDetected) rawVel = pressureScore;
+            else if (hasContactArea) rawVel = areaScore;
+            else rawVel = pressureScore;
           } else {
             rawVel = 0.85;
           }
         } else {
-          // Mode Otomatis (Terbaik untuk semua HP Android & Desktop)
-          if (e.pointerType === "pen") {
-            rawVel = 0.72 * pressureScore + 0.28 * zoneScore;
-          } else if (e.pointerType === "touch") {
-            if (pressureVariationDetected && hasContactArea) {
-              rawVel = 0.42 * pressureScore + 0.33 * areaScore + 0.25 * zoneScore;
-            } else if (pressureVariationDetected) {
-              rawVel = 0.65 * pressureScore + 0.35 * zoneScore;
-            } else if (hasContactArea) {
-              rawVel = 0.54 * areaScore + 0.46 * zoneScore;
-            } else {
-              rawVel = zoneScore;
-            }
+          if (e.pointerType === "pen") rawVel = 0.72 * pressureScore + 0.28 * zoneScore;
+          else if (e.pointerType === "touch") {
+            if (pressureVariationDetected && hasContactArea) rawVel = 0.42 * pressureScore + 0.33 * areaScore + 0.25 * zoneScore;
+            else if (pressureVariationDetected) rawVel = 0.65 * pressureScore + 0.35 * zoneScore;
+            else if (hasContactArea) rawVel = 0.54 * areaScore + 0.46 * zoneScore;
+            else rawVel = zoneScore;
           } else {
-            // Mouse / Trackpad: gunakan zona pukul (tengah keras, pinggir lirih)
             rawVel = zoneScore;
           }
         }
 
-        // 5. Terapkan kurva respons
-        let curved = rawVel;
-        if (velocityCurve === "soft") {
-          curved = Math.pow(rawVel, 1.38);
-        } else if (velocityCurve === "sharp") {
-          curved = Math.pow(rawVel, 0.70);
-        }
-
-        return clamp(curved, 0.20, 1.0);
+        return applyVelocityCurve(rawVel);
       }
 
       function describeVelocity(vel) {
@@ -2497,7 +2624,7 @@
       ];
 
       /* =====================================================================
-         5. SINKRONISASI LARAS & MULTI-TOUCH
+         5. SINKRONISASI LARAS & PELACAK SENTUHAN + TOMBOL KEYBOARD AKTIF
          ===================================================================== */
       const larasSelect = document.getElementById("larasSelect");
       const kulittangLarasInfo = document.getElementById("kulittangLarasInfo");
@@ -2525,6 +2652,7 @@
       const liveFeedEl = document.getElementById("liveFeed");
 
       const activePointers = new Map();
+      const activeKeys = new Map(); // code -> pad
       const padElementsBySound = new Map();
 
       document.querySelectorAll("[data-sound]").forEach((pad) => {
@@ -2532,7 +2660,7 @@
       });
 
       function updateTouchIndicator() {
-        const count = activePointers.size;
+        const count = activePointers.size + activeKeys.size;
         touchCountEl.textContent = String(count);
         touchDotEl.classList.toggle("active", count > 0);
       }
@@ -2554,12 +2682,21 @@
         pad.classList.add("pad-active");
         clearTimeout(pad._flashTimer);
         pad._flashTimer = setTimeout(() => {
-          pad.classList.remove("pad-active");
+          if (!isPadHeldByKey(pad)) {
+            pad.classList.remove("pad-active");
+          }
         }, duration);
       }
 
+      function isPadHeldByKey(pad) {
+        for (const heldPad of activeKeys.values()) {
+          if (heldPad === pad) return true;
+        }
+        return false;
+      }
+
       /* =====================================================================
-         6. MODE REKAM LENGKAP + EKSPOR FILE AUDIO .WAV (MENYIMPAN VELOCITY)
+         6. MODE REKAM LENGKAP + EKSPOR FILE AUDIO .WAV
          ===================================================================== */
       const STORAGE_KEY = "talo_balak_gtk_dente_teladas_rec_v2";
       const btnRecord = document.getElementById("btnRecord");
@@ -2575,7 +2712,7 @@
       let isPlayingRecording = false;
       let recordStartTime = 0;
       let recordTimerInterval = null;
-      let recordedEvents = []; // [{ timeMs, soundId, label, laras, vel }]
+      let recordedEvents = [];
       let playbackTimers = [];
 
       function formatDuration(ms) {
@@ -2587,11 +2724,8 @@
 
       function saveRecordingLocally() {
         try {
-          if (recordedEvents.length > 0) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(recordedEvents));
-          } else {
-            localStorage.removeItem(STORAGE_KEY);
-          }
+          if (recordedEvents.length > 0) localStorage.setItem(STORAGE_KEY, JSON.stringify(recordedEvents));
+          else localStorage.removeItem(STORAGE_KEY);
         } catch (e) {}
       }
 
@@ -2600,9 +2734,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              recordedEvents = parsed;
-            }
+            if (Array.isArray(parsed) && parsed.length > 0) recordedEvents = parsed;
           }
         } catch (e) {}
       }
@@ -2728,9 +2860,7 @@
         const view = new DataView(buffer);
 
         const writeStr = (offset, str) => {
-          for (let i = 0; i < str.length; i++) {
-            view.setUint8(offset + i, str.charCodeAt(i));
-          }
+          for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
         };
 
         writeStr(0, "RIFF");
@@ -2748,9 +2878,7 @@
         view.setUint32(40, dataSize, true);
 
         const channels = [];
-        for (let c = 0; c < numChannels; c++) {
-          channels.push(audioBuffer.getChannelData(c));
-        }
+        for (let c = 0; c < numChannels; c++) channels.push(audioBuffer.getChannelData(c));
 
         let offset = 44;
         for (let i = 0; i < length; i++) {
@@ -2836,15 +2964,20 @@
       updateRecordUI();
 
       /* =====================================================================
-         7. PEMUTARAN PAD INSTRUMEN DENGAN VELOCITY SENSITIVITY
+         7. PEMUTARAN PAD INSTRUMEN (POINTER + KEYBOARD LAPTOP)
          ===================================================================== */
-      function playInstrumentPad(pad, vel = 1.0) {
+      function playInstrumentPad(pad, vel = 1.0, holdFlash = false) {
         const soundId = pad.dataset.sound;
         const label = pad.dataset.label || soundId;
         const pct = Math.round(vel * 100);
 
         audio.trigger(soundId, activeLarasKey, vel);
-        flashPad(pad, 190, vel);
+        if (holdFlash) {
+          pad.style.setProperty("--vel-intensity", vel.toFixed(2));
+          pad.classList.add("pad-active");
+        } else {
+          flashPad(pad, 190, vel);
+        }
         showPadVelocityBadge(pad, vel);
         updateVelocityMeter(vel);
         showLiveFeed(`${label} • ${pct}%`);
@@ -2854,6 +2987,10 @@
       document.querySelectorAll("[data-sound]").forEach((pad) => {
         pad.addEventListener("pointerdown", (e) => {
           e.preventDefault();
+          // Lepas fokus tombol agar tekan Spasi/Enter di laptop tidak memicu klik ulang
+          if (document.activeElement && document.activeElement.blur) {
+            document.activeElement.blur();
+          }
           if (!activePointers.has(e.pointerId)) {
             activePointers.set(e.pointerId, pad);
             updateTouchIndicator();
@@ -2886,6 +3023,13 @@
           activePointers.delete(e.pointerId);
           updateTouchIndicator();
         }
+      });
+
+      // Lepas fokus tombol kontrol setelah diklik agar Spasi/Keyboard langsung bekerja
+      document.querySelectorAll(".btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (b.blur) b.blur();
+        });
       });
 
       // Tes Suara per Unit
@@ -2925,7 +3069,164 @@
       });
 
       /* =====================================================================
-         8. MODE BEBAS VS MODE PEMBAGIAN PERAN PEMAIN (P1 - P6)
+         8. DUKUNGAN ADAPTIF KEYBOARD LAPTOP (MULTI-KEY, SHIFT AKSEN, SHORTCUT)
+         ===================================================================== */
+      const KEY_CODE_TO_SOUND = {
+        Digit1: "kulittang_1",
+        Digit2: "kulittang_2",
+        Digit3: "kulittang_3",
+        Digit4: "kulittang_4",
+        Digit5: "kulittang_5",
+        Digit6: "kulittang_6",
+        Digit7: "kulittang_7",
+        Digit8: "kulittang_1h",
+        Digit9: "kulittang_2h",
+        Numpad1: "kulittang_1",
+        Numpad2: "kulittang_2",
+        Numpad3: "kulittang_3",
+        Numpad4: "kulittang_4",
+        Numpad5: "kulittang_5",
+        Numpad6: "kulittang_6",
+        Numpad7: "kulittang_7",
+        Numpad8: "kulittang_1h",
+        Numpad9: "kulittang_2h",
+        KeyQ: "talo_balak",
+        KeyW: "talo_lunik",
+        KeyE: "gung_1",
+        KeyR: "gung_2",
+        KeyA: "bende_1",
+        KeyS: "bende_2",
+        KeyD: "gujih",
+        KeyZ: "gindang_besar",
+        KeyX: "gindang_kecil"
+      };
+
+      const btnToggleKeyboardMode = document.getElementById("btnToggleKeyboardMode");
+      const keyboardBar = document.getElementById("keyboardBar");
+      const kbdVelSlider = document.getElementById("kbdVelSlider");
+      const kbdVelValue = document.getElementById("kbdVelValue");
+
+      let keyboardVelPercent = 84;
+      // Aktifkan otomatis tampilan tombol keyboard jika perangkat memiliki pointer halus (laptop/PC)
+      let keyboardModeVisible = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      function syncKeyboardModeUI() {
+        btnToggleKeyboardMode.classList.toggle("active-mode", keyboardModeVisible);
+        keyboardBar.classList.toggle("visible", keyboardModeVisible);
+        document.body.classList.toggle("show-key-hints", keyboardModeVisible);
+      }
+
+      function setKeyboardVelocity(pct) {
+        keyboardVelPercent = Math.max(35, Math.min(100, Number(pct)));
+        kbdVelSlider.value = String(keyboardVelPercent);
+        kbdVelValue.textContent = `${keyboardVelPercent}%`;
+      }
+
+      kbdVelSlider.addEventListener("input", (e) => setKeyboardVelocity(e.target.value));
+
+      btnToggleKeyboardMode.addEventListener("click", () => {
+        keyboardModeVisible = !keyboardModeVisible;
+        syncKeyboardModeUI();
+      });
+
+      syncKeyboardModeUI();
+
+      window.addEventListener("keydown", (e) => {
+        // Biarkan shortcut sistem (Ctrl+R, Ctrl+W, Alt+Tab, dll.) berjalan normal
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        // Jangan bajak tombol jika pengguna sedang mengetik/memilih di select/input range
+        const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+        if (tag === "SELECT" || tag === "TEXTAREA" || (tag === "INPUT" && e.target.type !== "checkbox")) {
+          return;
+        }
+
+        // Jika pengguna menekan keyboard di laptop/tablet OTG, otomatis tampilkan panduan keyboard
+        if (!keyboardModeVisible && (KEY_CODE_TO_SOUND[e.code] || e.code === "Space")) {
+          keyboardModeVisible = true;
+          syncKeyboardModeUI();
+        }
+
+        // Cegah pengulangan beruntun (key-repeat) saat tombol ditahan
+        if (e.repeat) {
+          if (KEY_CODE_TO_SOUND[e.code] || e.code === "Space") e.preventDefault();
+          return;
+        }
+
+        // Atur dinamika keyboard lewat tombol - dan =
+        if (e.code === "Minus") {
+          setKeyboardVelocity(keyboardVelPercent - 8);
+          showLiveFeed(`Dinamika Keyboard: ${keyboardVelPercent}%`);
+          return;
+        }
+        if (e.code === "Equal") {
+          setKeyboardVelocity(keyboardVelPercent + 8);
+          showLiveFeed(`Dinamika Keyboard: ${keyboardVelPercent}%`);
+          return;
+        }
+
+        // Spasi: Putar / Stop Demo Lagu
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (isPlaying) stopAutoPlay(true);
+          else startAutoPlay();
+          return;
+        }
+
+        // C: Mulai / Stop Rekam
+        if (e.code === "KeyC") {
+          e.preventDefault();
+          if (isRecording) stopRecording();
+          else startRecording();
+          return;
+        }
+
+        // V: Putar / Stop Rekaman
+        if (e.code === "KeyV") {
+          e.preventDefault();
+          if (!isRecording && recordedEvents.length > 0) playRecordedPerformance();
+          return;
+        }
+
+        // Pemetaan tombol alat musik
+        const soundId = KEY_CODE_TO_SOUND[e.code];
+        if (soundId) {
+          e.preventDefault();
+          const pad = padElementsBySound.get(soundId);
+          if (!pad) return;
+
+          // Jika Velocity dimatikan -> 100%, jika Shift ditahan -> Aksen 100%, selainnya sesuai slider dinamika keyboard
+          let vel = 1.0;
+          if (velocityMode !== "off") {
+            vel = e.shiftKey ? 1.0 : applyVelocityCurve(keyboardVelPercent / 100);
+          }
+
+          activeKeys.set(e.code, pad);
+          updateTouchIndicator();
+          playInstrumentPad(pad, vel, true);
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (activeKeys.has(e.code)) {
+          const pad = activeKeys.get(e.code);
+          activeKeys.delete(e.code);
+          updateTouchIndicator();
+          if (pad && !isPadHeldByKey(pad)) {
+            pad.classList.remove("pad-active");
+          }
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        activeKeys.forEach((pad) => pad.classList.remove("pad-active"));
+        activeKeys.clear();
+        activePointers.clear();
+        updateTouchIndicator();
+      });
+
+      /* =====================================================================
+         9. MODE BEBAS VS MODE PEMBAGIAN PERAN PEMAIN (P1 - P6)
          ===================================================================== */
       const btnModeFree = document.getElementById("btnModeFree");
       const btnModeRoles = document.getElementById("btnModeRoles");
@@ -2985,7 +3286,7 @@
       });
 
       /* =====================================================================
-         9. MODE MUTE ALAT MUSIK PADA DEMO & TABEL PARTITUR 32 LANGKAH
+         10. MODE MUTE ALAT MUSIK PADA DEMO & TABEL PARTITUR 32 LANGKAH
          ===================================================================== */
       const mutedDemoInstruments = new Set();
       const demoMuteChipsEl = document.getElementById("demoMuteChips");
@@ -3014,11 +3315,8 @@
       }
 
       function toggleDemoMute(rowId) {
-        if (mutedDemoInstruments.has(rowId)) {
-          mutedDemoInstruments.delete(rowId);
-        } else {
-          mutedDemoInstruments.add(rowId);
-        }
+        if (mutedDemoInstruments.has(rowId)) mutedDemoInstruments.delete(rowId);
+        else mutedDemoInstruments.add(rowId);
         syncMuteUI();
       }
 
@@ -3109,7 +3407,7 @@
       });
 
       /* =====================================================================
-         10. AUTO-PLAY DEMO LAGU (DENGAN AKSEN DINAMIKA & MUTE PER ALAT)
+         11. AUTO-PLAY DEMO LAGU (DENGAN AKSEN DINAMIKA & MUTE PER ALAT)
          ===================================================================== */
       const btnAutoPlay = document.getElementById("btnAutoPlay");
       const btnStopSong = document.getElementById("btnStopSong");
@@ -3169,7 +3467,6 @@
       }
 
       function getDemoAccentVelocity(rowId, beatIdx) {
-        // Beri aksen alami pada ketukan kuat (kelipatan 4) & instrumen aksen
         const isDownbeat = beatIdx % 4 === 0;
         if (rowId === "gung_1" || rowId === "gung_2" || rowId === "talo_balak") {
           return isDownbeat ? 0.96 : 0.88;
@@ -3247,4 +3544,3 @@
   </script>
 </body>
 </html>
-
