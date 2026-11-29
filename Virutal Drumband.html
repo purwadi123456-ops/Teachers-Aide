@@ -1,0 +1,3764 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Virtual Drumband Lengkap — Studio & Latihan Interaktif</title>
+  <style>
+    :root {
+      --bg-app: #0b101b;
+      --bg-panel: #131b2e;
+      --bg-card: #182238;
+      --bg-card-hover: #1e2a45;
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-main: #f3f6fc;
+      --text-muted: #9aa7c2;
+      --gold: #f5b942;
+      --gold-dim: rgba(245, 185, 66, 0.18);
+      --crimson: #ef4444;
+      --crimson-dim: rgba(239, 68, 68, 0.2);
+      --cyan: #22d3ee;
+      --cyan-dim: rgba(34, 211, 238, 0.18);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.18);
+      --violet: #a78bfa;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top center, #17223b 0%, var(--bg-app) 62%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-strong);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.active {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: #ffe39e;
+      box-shadow: 0 0 14px rgba(245, 185, 66, 0.25);
+    }
+
+    button.btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+
+    button.btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    button.btn-danger {
+      background: var(--crimson-dim);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
+
+    button.btn-success {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #a7f3d0;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* App Shell */
+    .app-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 14px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(19, 27, 46, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 60;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #e11d48);
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 16px rgba(245, 185, 66, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.12rem;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .pill-group button {
+      border: none;
+      background: transparent;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .pill-group button.active {
+      background: var(--gold);
+      color: #111827;
+      box-shadow: none;
+    }
+
+    .vol-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+    }
+
+    .vol-box input[type="range"] {
+      width: 78px;
+      accent-color: var(--gold);
+    }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+
+    .audio-pill.ready {
+      background: var(--emerald-dim);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .audio-pill.suspended {
+      background: var(--crimson-dim);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+      animation: pulseGlow 1.6s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); }
+      50% { box-shadow: 0 0 14px rgba(239, 68, 68, 0.45); }
+    }
+
+    /* Focus Quick Bar */
+    .focus-bar {
+      display: none;
+      background: var(--bg-panel);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .focus-bar.visible {
+      display: flex;
+    }
+
+    .focus-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .focus-switcher button.active {
+      background: var(--cyan-dim);
+      border-color: var(--cyan);
+      color: #cffafe;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.25);
+    }
+
+    /* Control Deck (Velocity + Recorder) */
+    .control-deck {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .deck-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .deck-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .deck-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #e2e8f0;
+    }
+
+    /* Velocity Panel */
+    .vel-readout {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+    }
+
+    .vel-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.76rem;
+      background: var(--cyan-dim);
+      color: #a5f3fc;
+      border: 1px solid rgba(34, 211, 238, 0.4);
+    }
+
+    .vel-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .vel-slider-wrap {
+      flex: 1 1 170px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .vel-slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+
+    .vel-meter-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .vel-meter-fill {
+      height: 100%;
+      width: 72%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #10b981, #f59e0b, #ef4444);
+      transition: width 0.09s ease-out;
+    }
+
+    .vel-presets {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .vel-presets button {
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+    }
+
+    .vel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.76rem;
+      color: var(--text-main);
+    }
+
+    .toggle-chip input {
+      accent-color: var(--cyan);
+      margin: 0;
+    }
+
+    /* Recorder Panel */
+    .rec-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .rec-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+    }
+
+    .rec-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #64748b;
+    }
+
+    .rec-status.recording .rec-dot {
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: blinkRec 0.8s infinite;
+    }
+
+    .rec-status.playing .rec-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    @keyframes blinkRec {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .rec-timeline-wrap {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    #recTimeline {
+      width: 100%;
+      height: 36px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .rec-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Demo & Notation Panel */
+    .demo-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .demo-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-select {
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      max-width: 100%;
+    }
+
+    .bpm-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+    }
+
+    .bpm-box input {
+      width: 82px;
+      accent-color: var(--gold);
+    }
+
+    /* Mute Bar */
+    .mute-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .mute-bar-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .mute-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      font-size: 0.77rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #d1fae5;
+    }
+
+    .mute-btn.muted {
+      background: var(--crimson-dim);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+      text-decoration: line-through;
+    }
+
+    /* Notation Area */
+    .notation-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notation-box.collapsed {
+      display: none;
+    }
+
+    .notation-status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    .bar-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .bar-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+    }
+
+    .bar-pill.current {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .live-callout {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: #bae6fd;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .staff-wrap {
+      background: #0c1322;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 8px;
+      overflow-x: auto;
+    }
+
+    #staffSvg {
+      width: 100%;
+      min-width: 560px;
+      height: 124px;
+      display: block;
+    }
+
+    .grid-scroll {
+      overflow-x: auto;
+      background: #0c1322;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .step-grid {
+      min-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .grid-row {
+      display: grid;
+      grid-template-columns: 112px repeat(16, minmax(28px, 1fr));
+      gap: 3px;
+      align-items: center;
+      padding: 2px 3px;
+      border-radius: 8px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .grid-row.header-row {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-row.track-muted {
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(239, 68, 68, 0.08),
+        rgba(239, 68, 68, 0.08) 8px,
+        rgba(0, 0, 0, 0.18) 8px,
+        rgba(0, 0, 0, 0.18) 16px
+      );
+      border: 1px dashed rgba(239, 68, 68, 0.45);
+    }
+
+    .track-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding-right: 4px;
+    }
+
+    .track-mute-tag {
+      font-size: 0.62rem;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .step-cell {
+      height: 27px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      transition: transform 0.07s ease, background 0.08s ease, box-shadow 0.08s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .step-cell.beat-start {
+      border-left: 2px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .step-cell.has-note {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+    }
+
+    .step-cell.has-note.accent {
+      background: rgba(245, 185, 66, 0.24);
+      border-color: rgba(245, 185, 66, 0.65);
+      color: #fef3c7;
+    }
+
+    .grid-row.track-muted .step-cell.has-note {
+      opacity: 0.72;
+      border-style: dashed;
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+    }
+
+    .step-cell.playhead {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .step-cell.has-note.playhead {
+      background: var(--gold);
+      color: #111827;
+      border-color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.75);
+      z-index: 2;
+    }
+
+    .header-step {
+      text-align: center;
+      padding: 2px 0;
+      border-radius: 4px;
+    }
+
+    .header-step.playhead {
+      background: var(--gold);
+      color: #111827;
+      font-weight: 800;
+    }
+
+    /* Main Instruments Stage */
+    .stage {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .inst-card {
+      background: linear-gradient(180deg, rgba(28, 40, 66, 0.92) 0%, rgba(19, 27, 46, 0.96) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .inst-card.demo-muted-card {
+      border-color: rgba(239, 68, 68, 0.55);
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.25), var(--shadow);
+    }
+
+    /* Grid Spans in Ensemble Mode */
+    .inst-card[data-inst="snare"]   { grid-column: span 4; }
+    .inst-card[data-inst="bass"]    { grid-column: span 4; }
+    .inst-card[data-inst="tenor"]   { grid-column: span 4; }
+    .inst-card[data-inst="cymbal"]  { grid-column: span 4; }
+    .inst-card[data-inst="whistle"] { grid-column: span 3; }
+    .inst-card[data-inst="pianika"] { grid-column: span 5; }
+    .inst-card[data-inst="bellyra"] { grid-column: span 12; }
+
+    /* Focus Mode Overrides */
+    .stage[data-view="focus"] .inst-card {
+      display: none;
+      grid-column: span 12 !important;
+      min-height: 400px;
+      padding: 18px;
+    }
+
+    .stage[data-view="focus"] .inst-card.focused {
+      display: flex;
+    }
+
+    .inst-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inst-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inst-icon {
+      font-size: 1.25rem;
+    }
+
+    .inst-title h2 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .inst-title small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .inst-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mute-practice-badge {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--crimson-dim);
+      border: 1px solid rgba(239, 68, 68, 0.6);
+      color: #fecaca;
+    }
+
+    .inst-card.demo-muted-card .mute-practice-badge {
+      display: inline-block;
+    }
+
+    .btn-focus-mini {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+    }
+
+    /* Interactive Pads Base */
+    .pad {
+      position: relative;
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.06s ease, box-shadow 0.08s ease, filter 0.08s ease;
+      --hit-intensity: 0.7;
+    }
+
+    .pad .kbd-hint {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+
+    .pad.hit {
+      transform: scale(calc(1 - var(--hit-intensity) * 0.055));
+      filter: brightness(calc(1.12 + var(--hit-intensity) * 0.35));
+    }
+
+    /* Snare Drum */
+    .snare-zone-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .drum-circle {
+      width: min(210px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.96) 0%, #e2e8f0 48%, #cbd5e1 72%, #94a3b8 100%);
+      border: 8px solid #64748b;
+      box-shadow:
+        inset 0 0 0 3px rgba(15, 23, 42, 0.25),
+        inset 0 10px 22px rgba(255, 255, 255, 0.7),
+        0 10px 22px rgba(0, 0, 0, 0.45);
+      color: #0f172a;
+      font-weight: 800;
+    }
+
+    .stage[data-view="focus"] .drum-circle.snare-head {
+      width: min(330px, 78vw);
+    }
+
+    .drum-circle.snare-head::before {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 2px dashed rgba(15, 23, 42, 0.25);
+      pointer-events: none;
+    }
+
+    .drum-circle.snare-head.hit {
+      box-shadow:
+        inset 0 0 28px rgba(245, 158, 11, calc(0.45 + var(--hit-intensity) * 0.45)),
+        0 0 calc(28px * var(--hit-intensity)) rgba(245, 185, 66, 0.75);
+    }
+
+    .rim-pad {
+      width: 100%;
+      max-width: 260px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #475569, #1e293b);
+      border: 2px solid #94a3b8;
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .rim-pad.hit {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.65);
+      border-color: var(--cyan);
+    }
+
+    /* Bass Drums (4 pitched sizes) */
+    .bass-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .stage[data-view="focus"] .bass-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bass-pad {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 138px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #334155 0%, #0f172a 72%, #020617 100%);
+      border: 6px solid #b45309;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.75), 0 8px 16px rgba(0, 0, 0, 0.45);
+      color: #f8fafc;
+      font-weight: 800;
+    }
+
+    .stage[data-view="focus"] .bass-pad {
+      max-width: 210px;
+    }
+
+    .bass-pad[data-drum="bass1"] { border-color: #f59e0b; width: 82%; }
+    .bass-pad[data-drum="bass2"] { border-color: #d97706; width: 88%; }
+    .bass-pad[data-drum="bass3"] { border-color: #b45309; width: 94%; }
+    .bass-pad[data-drum="bass4"] { border-color: #92400e; width: 100%; }
+
+    .bass-pad.hit {
+      box-shadow:
+        inset 0 0 24px rgba(245, 158, 11, 0.65),
+        0 0 calc(26px * var(--hit-intensity)) rgba(245, 158, 11, 0.75);
+    }
+
+    .bass-pad span { font-size: 0.88rem; }
+    .bass-pad small { font-size: 0.68rem; color: #cbd5e1; font-weight: 500; }
+
+    /* Tenor / Multi-Tom */
+    .tenor-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .stage[data-view="focus"] .tenor-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tom-pad {
+      width: 100%;
+      max-width: 132px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #7dd3fc 0%, #0284c7 52%, #0c4a6e 100%);
+      border: 6px solid #e2e8f0;
+      box-shadow: inset 0 6px 14px rgba(255, 255, 255, 0.4), 0 8px 16px rgba(0, 0, 0, 0.42);
+      color: #f8fafc;
+      font-weight: 800;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    }
+
+    .stage[data-view="focus"] .tom-pad {
+      max-width: 200px;
+    }
+
+    .tom-pad.hit {
+      box-shadow: 0 0 calc(24px * var(--hit-intensity)) rgba(56, 189, 248, 0.85);
+    }
+
+    /* Cymbals */
+    .cymbal-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .cymbal-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+      flex: 1;
+    }
+
+    .cymbal-pad {
+      width: 100%;
+      max-width: 145px;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.02) 4px,
+          rgba(180, 130, 20, 0.25) 8px
+        ),
+        radial-gradient(circle at 35% 30%, #fef08a 0%, #eab308 42%, #a16207 82%, #713f12 100%);
+      border: 3px solid #fde047;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      color: #1c1917;
+      font-weight: 800;
+    }
+
+    .stage[data-view="focus"] .cymbal-pad {
+      max-width: 240px;
+    }
+
+    .cymbal-pad::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid #cbd5e1;
+      margin-top: 4px;
+    }
+
+    .cymbal-pad.hit {
+      box-shadow: 0 0 calc(32px * var(--hit-intensity)) rgba(250, 204, 21, 0.9);
+    }
+
+    .choke-pad {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.35), rgba(153, 27, 27, 0.55));
+      border: 2px solid rgba(248, 113, 113, 0.7);
+      color: #fee2e2;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .choke-pad.hit {
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+    }
+
+    /* Whistle */
+    .whistle-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .whistle-hold-pad {
+      flex: 1;
+      min-height: 92px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #334155, #1e293b);
+      border: 2px solid #94a3b8;
+      color: #f8fafc;
+      font-weight: 800;
+      font-size: 0.95rem;
+      gap: 4px;
+    }
+
+    .whistle-hold-pad.hit {
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      border-color: #67e8f9;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.65);
+    }
+
+    .whistle-cmds {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .whistle-cmd-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-strong);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Pianika / Melodica */
+    .pianika-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .piano-bed {
+      position: relative;
+      height: 158px;
+      width: 100%;
+      background: #090d16;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      gap: 3px;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .stage[data-view="focus"] .piano-bed {
+      height: 240px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .p-key-white {
+      flex: 1;
+      height: 100%;
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 85%, #cbd5e1 100%);
+      border: 1px solid #94a3b8;
+      border-radius: 0 0 8px 8px;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      position: relative;
+      z-index: 1;
+    }
+
+    .p-key-white small {
+      font-size: 0.62rem;
+      color: #475569;
+      font-weight: 700;
+    }
+
+    .p-key-white.hit {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      transform: translateY(2px);
+      box-shadow: 0 0 14px rgba(245, 185, 66, 0.65);
+    }
+
+    .p-black-layer {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      height: 58%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .p-key-black {
+      position: absolute;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(180deg, #334155 0%, #0f172a 85%, #020617 100%);
+      border: 1px solid #475569;
+      border-radius: 0 0 6px 6px;
+      color: #e2e8f0;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 5px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .p-key-black.hit {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #082f49;
+      transform: translateY(2px);
+    }
+
+    /* Bellyra / Marching Bell */
+    .bellyra-frame {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.85));
+      border: 2px solid rgba(203, 213, 225, 0.25);
+      border-radius: 14px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .bellyra-row {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(46px, 1fr));
+      gap: 6px;
+      min-width: 500px;
+    }
+
+    .bell-bar {
+      height: 74px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 45%, #94a3b8 100%);
+      border: 2px solid #e2e8f0;
+      color: #0f172a;
+      font-weight: 800;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4), inset 0 2px 4px #fff;
+      justify-content: space-between;
+      padding: 6px 4px;
+    }
+
+    .stage[data-view="focus"] .bell-bar {
+      height: 112px;
+    }
+
+    .bell-bar.accidental {
+      height: 60px;
+      background: linear-gradient(180deg, #cbd5e1 0%, #64748b 65%, #475569 100%);
+      border-color: #94a3b8;
+      color: #f8fafc;
+    }
+
+    .stage[data-view="focus"] .bell-bar.accidental {
+      height: 88px;
+    }
+
+    .bell-bar .note-name { font-size: 0.84rem; }
+    .bell-bar .note-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.14);
+    }
+    .bell-bar.accidental .note-num {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .bell-bar.hit {
+      background: linear-gradient(180deg, #fef08a 0%, #f59e0b 100%);
+      border-color: #fff;
+      color: #111827;
+      box-shadow: 0 0 calc(24px * var(--hit-intensity)) rgba(250, 204, 21, 0.85);
+    }
+
+    .bell-spacer {
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Footer Shortcuts & Tips */
+    .footer-help {
+      background: rgba(19, 27, 46, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer-help strong {
+      color: var(--text-main);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1080px) {
+      .inst-card[data-inst="snare"]   { grid-column: span 6; }
+      .inst-card[data-inst="bass"]    { grid-column: span 6; }
+      .inst-card[data-inst="tenor"]   { grid-column: span 6; }
+      .inst-card[data-inst="cymbal"]  { grid-column: span 6; }
+      .inst-card[data-inst="whistle"] { grid-column: span 4; }
+      .inst-card[data-inst="pianika"] { grid-column: span 8; }
+      .inst-card[data-inst="bellyra"] { grid-column: span 12; }
+    }
+
+    @media (max-width: 768px) {
+      .app-wrap {
+        padding: 8px 8px 28px;
+        gap: 10px;
+      }
+
+      .topbar {
+        position: static;
+        padding: 10px 12px;
+      }
+
+      .control-deck {
+        grid-template-columns: 1fr;
+      }
+
+      .inst-card[data-inst="snare"],
+      .inst-card[data-inst="bass"],
+      .inst-card[data-inst="tenor"],
+      .inst-card[data-inst="cymbal"],
+      .inst-card[data-inst="whistle"],
+      .inst-card[data-inst="pianika"],
+      .inst-card[data-inst="bellyra"] {
+        grid-column: span 12;
+      }
+
+      .pad .kbd-hint {
+        display: none;
+      }
+
+      .piano-bed {
+        height: 142px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🥁</div>
+        <div>
+          <h1>Virtual Drumband Lengkap</h1>
+          <p>Simulasi &amp; Latihan Drumband Interaktif • Web Audio API Offline</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="audioStatusBtn" class="audio-pill suspended" type="button">
+          🔇 Ketuk untuk Aktifkan Audio
+        </button>
+
+        <div class="vol-box" title="Volume Utama">
+          <span>🔊</span>
+          <input id="masterVol" type="range" min="0" max="100" value="85" aria-label="Volume Utama" />
+          <span id="masterVolText">85%</span>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Mode Tampilan">
+          <button id="btnModeEnsemble" class="active" type="button">🎼 Semua Alat</button>
+          <button id="btnModeFocus" type="button">🎯 Fokus Pemain</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- FOCUS MODE SWITCHER -->
+    <section id="focusBar" class="focus-bar" aria-label="Pemilih Alat Mode Fokus">
+      <div class="focus-switcher" id="focusSwitcher">
+        <strong style="font-size:0.84rem; margin-right:4px;">Pilih Instrumen:</strong>
+        <button type="button" data-focus-target="snare" class="active">Snare Drum</button>
+        <button type="button" data-focus-target="bass">Bass Drum</button>
+        <button type="button" data-focus-target="tenor">Tenor / Multi-Tom</button>
+        <button type="button" data-focus-target="cymbal">Simbal</button>
+        <button type="button" data-focus-target="bellyra">Bellyra</button>
+        <button type="button" data-focus-target="pianika">Pianika</button>
+        <button type="button" data-focus-target="whistle">Peluit</button>
+      </div>
+      <button id="btnBackEnsemble" type="button">↩ Kembali ke Semua Alat</button>
+    </section>
+
+    <!-- CONTROL DECK: VELOCITY & RECORDER -->
+    <section class="control-deck">
+      <!-- VELOCITY -->
+      <div class="deck-card">
+        <div class="deck-head">
+          <div class="deck-title">⚡ Velocity (Dinamika Pukulan)</div>
+          <div class="vel-readout">
+            <span>Terakhir: <strong id="velLastVal">96</strong></span>
+            <span id="velDynBadge" class="vel-tag">mf • Sedang</span>
+          </div>
+        </div>
+
+        <div class="vel-controls">
+          <div class="vel-slider-wrap">
+            <input id="velSlider" type="range" min="10" max="127" value="96" aria-label="Pengatur Velocity Dasar" />
+            <div class="vel-meter-bg">
+              <div id="velMeterFill" class="vel-meter-fill"></div>
+            </div>
+          </div>
+          <div class="vel-presets">
+            <button type="button" data-vel="35">pp 35</button>
+            <button type="button" data-vel="68">mp 68</button>
+            <button type="button" data-vel="96" class="active">mf 96</button>
+            <button type="button" data-vel="115">f 115</button>
+            <button type="button" data-vel="127">ff 127</button>
+          </div>
+        </div>
+
+        <div class="vel-footer">
+          <label class="toggle-chip" title="Ketuk tengah/bawah = lebih keras, tepi/atas = lebih lembut">
+            <input id="posVelToggle" type="checkbox" checked />
+            <span>Dinamika Sentuh/Posisi Aktif</span>
+          </label>
+          <span>Laptop: Tahan <strong>Shift</strong> = ff (127) • Tahan <strong>`</strong> = pp (38)</span>
+        </div>
+      </div>
+
+      <!-- RECORDER -->
+      <div class="deck-card">
+        <div class="deck-head">
+          <div class="deck-title">🎙️ Mode Rekam &amp; Putar Ulang</div>
+          <div id="recStatus" class="rec-status">
+            <span class="rec-dot"></span>
+            <span id="recStatusText">Siap</span>
+            <span>•</span>
+            <span id="recTimer">00:00.0</span>
+          </div>
+        </div>
+
+        <div class="rec-actions">
+          <button id="btnRec" class="btn-danger" type="button">● Rekam</button>
+          <button id="btnRecStop" type="button" disabled>■ Hentikan</button>
+          <button id="btnRecPlay" class="btn-success" type="button" disabled>▶ Putar Ulang</button>
+          <button id="btnRecClear" type="button" disabled>↺ Hapus</button>
+          <button id="btnRecExport" type="button" disabled>⬇ Ekspor JSON</button>
+        </div>
+
+        <div class="rec-timeline-wrap">
+          <canvas id="recTimeline" width="600" height="40"></canvas>
+          <div class="rec-meta">
+            <span id="recCount">0 ketukan terekam</span>
+            <span id="recDurationMeta">Durasi: 0.0 dtk</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO & NOTATION STUDIO -->
+    <section class="demo-panel" id="demoPanel">
+      <div class="demo-top">
+        <div class="deck-title">🎼 Mode Demo &amp; Partitur Notasi Real-Time</div>
+
+        <div class="demo-controls">
+          <select id="demoSelect" class="demo-select" aria-label="Pilih Lagu Demo">
+            <option value="mars">1. Mars Dasar Nusantara (4/4)</option>
+            <option value="cadence">2. Cadence Pawai Dinamis (Street Beat)</option>
+            <option value="melodi">3. Melodi Pawai Gembira (Bellyra &amp; Pianika)</option>
+          </select>
+
+          <button id="btnDemoPlay" class="btn-primary" type="button">▶ Putar Demo</button>
+          <button id="btnDemoStop" type="button">■ Stop</button>
+
+          <div class="bpm-box">
+            <span>BPM</span>
+            <input id="bpmSlider" type="range" min="70" max="150" value="112" aria-label="Tempo BPM" />
+            <strong id="bpmText">112</strong>
+          </div>
+
+          <label class="toggle-chip">
+            <input id="demoLoop" type="checkbox" checked />
+            <span>🔁 Loop</span>
+          </label>
+
+          <button id="btnToggleNotation" type="button">👁️ Sembunyikan Notasi</button>
+        </div>
+      </div>
+
+      <!-- MUTE PER INSTRUMENT DURING DEMO -->
+      <div class="mute-bar" id="muteBar">
+        <span class="mute-bar-label">🔇 Mute / Latihan Mandiri saat Demo:</span>
+        <button type="button" class="mute-btn" data-mute-inst="snare">🔊 Snare</button>
+        <button type="button" class="mute-btn" data-mute-inst="bass">🔊 Bass</button>
+        <button type="button" class="mute-btn" data-mute-inst="tenor">🔊 Tenor</button>
+        <button type="button" class="mute-btn" data-mute-inst="cymbal">🔊 Simbal</button>
+        <button type="button" class="mute-btn" data-mute-inst="bellyra">🔊 Bellyra</button>
+        <button type="button" class="mute-btn" data-mute-inst="pianika">🔊 Pianika</button>
+        <button type="button" class="mute-btn" data-mute-inst="whistle">🔊 Peluit</button>
+      </div>
+
+      <!-- LIVE NOTATION & STEP GRID -->
+      <div id="notationBox" class="notation-box">
+        <div class="notation-status-strip">
+          <div class="bar-badges" id="barBadges"></div>
+          <div class="live-callout" id="liveCallout">Siap memutar demo • Tekan Putar Demo atau ketuk instrumen</div>
+        </div>
+
+        <div class="staff-wrap">
+          <svg id="staffSvg" viewBox="0 0 800 124" preserveAspectRatio="none" aria-label="Partitur Notasi Balok dan Angka"></svg>
+        </div>
+
+        <div class="grid-scroll" id="gridScroll">
+          <div class="step-grid" id="stepGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN INSTRUMENT STAGE -->
+    <main id="stage" class="stage" data-view="ensemble" data-focus="snare">
+      <!-- SNARE DRUM -->
+      <section class="inst-card" data-inst="snare">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">🥁</span>
+            <div>
+              <h2>Snare Drum</h2>
+              <small>Snare wire renyah • Tengah &amp; Rimshot</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="snare">Fokus</button>
+          </div>
+        </div>
+        <div class="snare-zone-wrap">
+          <div class="pad drum-circle snare-head" data-trigger="snare" data-zone="center">
+            <span class="kbd-hint">A</span>
+            <span>SNARE</span>
+            <small style="font-weight:600; opacity:0.75;">Tengah = Keras • Tepi = Lembut</small>
+          </div>
+          <div class="pad rim-pad" data-trigger="snare" data-zone="rim">
+            <span class="kbd-hint">S</span>
+            RIMSHOT / PINGGIR (TAK!)
+          </div>
+        </div>
+      </section>
+
+      <!-- BASS DRUM -->
+      <section class="inst-card" data-inst="bass">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">🪘</span>
+            <div>
+              <h2>Bass Drum (4 Ukuran)</h2>
+              <small>Dentuman rendah bertenaga 20" – 28"</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="bass">Fokus</button>
+          </div>
+        </div>
+        <div class="bass-grid">
+          <div class="pad bass-pad" data-trigger="bass" data-drum="bass1">
+            <span class="kbd-hint">1</span>
+            <span>Bass 1</span>
+            <small>20" Tinggi</small>
+          </div>
+          <div class="pad bass-pad" data-trigger="bass" data-drum="bass2">
+            <span class="kbd-hint">2</span>
+            <span>Bass 2</span>
+            <small>24" Sedang</small>
+          </div>
+          <div class="pad bass-pad" data-trigger="bass" data-drum="bass3">
+            <span class="kbd-hint">3</span>
+            <span>Bass 3</span>
+            <small>26" Rendah</small>
+          </div>
+          <div class="pad bass-pad" data-trigger="bass" data-drum="bass4">
+            <span class="kbd-hint">4</span>
+            <span>Bass 4</span>
+            <small>28" Dalam</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- TENOR / MULTI-TOM -->
+      <section class="inst-card" data-inst="tenor">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">🥁</span>
+            <div>
+              <h2>Tenor / Multi-Tom</h2>
+              <small>Quad Tom nada mid-low hangat</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="tenor">Fokus</button>
+          </div>
+        </div>
+        <div class="tenor-grid">
+          <div class="pad tom-pad" data-trigger="tenor" data-tom="tom1">
+            <span class="kbd-hint">Q</span>
+            <span>Tom 1</span>
+            <small>Tinggi</small>
+          </div>
+          <div class="pad tom-pad" data-trigger="tenor" data-tom="tom2">
+            <span class="kbd-hint">W</span>
+            <span>Tom 2</span>
+            <small>Mid-Hi</small>
+          </div>
+          <div class="pad tom-pad" data-trigger="tenor" data-tom="tom3">
+            <span class="kbd-hint">E</span>
+            <span>Tom 3</span>
+            <small>Mid-Lo</small>
+          </div>
+          <div class="pad tom-pad" data-trigger="tenor" data-tom="tom4">
+            <span class="kbd-hint">R</span>
+            <span>Tom 4</span>
+            <small>Rendah</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIMBAL / CYMBAL -->
+      <section class="inst-card" data-inst="cymbal">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">📀</span>
+            <div>
+              <h2>Simbal / Cymbal</h2>
+              <small>Crash metalik &amp; Choke (Redam)</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="cymbal">Fokus</button>
+          </div>
+        </div>
+        <div class="cymbal-wrap">
+          <div class="cymbal-pair">
+            <div class="pad cymbal-pad" data-trigger="cymbal" data-zone="crashL">
+              <span class="kbd-hint">D</span>
+              <span>Crash Kiri</span>
+              <small>18"</small>
+            </div>
+            <div class="pad cymbal-pad" data-trigger="cymbal" data-zone="crashR">
+              <span class="kbd-hint">F</span>
+              <span>Crash Kanan</span>
+              <small>20"</small>
+            </div>
+          </div>
+          <div class="pad choke-pad" data-trigger="cymbal" data-zone="choke">
+            <span class="kbd-hint">G</span>
+            ✋ CHOKE / REDAM SIMBAL
+          </div>
+        </div>
+      </section>
+
+      <!-- PELUIT / WHISTLE -->
+      <section class="inst-card" data-inst="whistle">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">🌬️</span>
+            <div>
+              <h2>Peluit Komandan</h2>
+              <small>Aba-aba pemimpin drumband</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="whistle">Fokus</button>
+          </div>
+        </div>
+        <div class="whistle-wrap">
+          <div id="whistleHoldPad" class="pad whistle-hold-pad" data-whistle-hold="true">
+            <span class="kbd-hint">T</span>
+            <span>🌬️ TIUP TAHAN</span>
+            <small style="font-weight:500; opacity:0.85;">Tahan sentuhan/tombol untuk bunyi terus</small>
+          </div>
+          <div class="whistle-cmds">
+            <button type="button" class="whistle-cmd-btn" data-whistle-cmd="short">PRIT! [Y]</button>
+            <button type="button" class="whistle-cmd-btn" data-whistle-cmd="long">PRIIIT! [U]</button>
+            <button type="button" class="whistle-cmd-btn" data-whistle-cmd="cue3">3x Aba²</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PIANIKA / MELODIKA -->
+      <section class="inst-card" data-inst="pianika">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">🎹</span>
+            <div>
+              <h2>Pianika / Melodika</h2>
+              <small>Melodi pengiring (C4 – E5) • Tahan untuk bunyi panjang</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="pianika">Fokus</button>
+          </div>
+        </div>
+        <div class="pianika-wrap">
+          <div id="pianoBed" class="piano-bed"></div>
+        </div>
+      </section>
+
+      <!-- BELLYRA / MARCHING BELL -->
+      <section class="inst-card" data-inst="bellyra">
+        <div class="inst-head">
+          <div class="inst-title">
+            <span class="inst-icon">🔔</span>
+            <div>
+              <h2>Bellyra / Marching Bell</h2>
+              <small>Bilah nada metalik jernih (C5 – E6) • Label Nada &amp; Notasi Angka</small>
+            </div>
+          </div>
+          <div class="inst-head-actions">
+            <span class="mute-practice-badge">DEMO MUTE • LATIHAN</span>
+            <button type="button" class="btn-focus-mini" data-focus-btn="bellyra">Fokus</button>
+          </div>
+        </div>
+        <div id="bellyraFrame" class="bellyra-frame"></div>
+      </section>
+    </main>
+
+    <!-- FOOTER HELP -->
+    <footer class="footer-help">
+      <div>
+        <strong>Pintasan Keyboard (Laptop):</strong>
+        Snare [A/S] • Bass [1-4] • Tenor [Q/W/E/R] • Simbal [D/F] &amp; Choke [G] • Peluit [T/Y/U] • Bellyra [Z–M / , .] • Pianika [H J K L ; ']
+      </div>
+      <div>
+        <strong>Tips:</strong> Di Mode Fokus, keyboard otomatis menyesuaikan instrumen aktif! Mendukung Multi-Touch di layar sentuh Android.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =========================================================
+         1. DATA NADA & KONFIGURASI MUSIK
+         ========================================================= */
+      const NOTE_FREQS = {
+        "C4": 261.63, "C#4": 277.18, "D4": 293.66, "D#4": 311.13, "E4": 329.63,
+        "F4": 349.23, "F#4": 369.99, "G4": 392.00, "G#4": 415.30, "A4": 440.00,
+        "Bb4": 466.16, "B4": 493.88,
+        "C5": 523.25, "C#5": 554.37, "D5": 587.33, "D#5": 622.25, "E5": 659.25,
+        "F5": 698.46, "F#5": 739.99, "G5": 783.99, "G#5": 830.61, "A5": 880.00,
+        "Bb5": 932.33, "B5": 987.77,
+        "C6": 1046.50, "C#6": 1108.73, "D6": 1174.66, "D#6": 1244.51, "E6": 1318.51
+      };
+
+      const BELLYRA_NATURALS = [
+        { note: "C5", num: "1", kbd: "Z" },
+        { note: "D5", num: "2", kbd: "X" },
+        { note: "E5", num: "3", kbd: "C" },
+        { note: "F5", num: "4", kbd: "V" },
+        { note: "G5", num: "5", kbd: "B" },
+        { note: "A5", num: "6", kbd: "N" },
+        { note: "B5", num: "7", kbd: "M" },
+        { note: "C6", num: "1̇", kbd: "," },
+        { note: "D6", num: "2̇", kbd: "." },
+        { note: "E6", num: "3̇", kbd: "/" }
+      ];
+
+      // Aligned over the 10 natural columns (slot index 0..9)
+      const BELLYRA_ACCIDENTALS = [
+        { note: "C#5", num: "1/", slot: 0 },
+        { note: "D#5", num: "2/", slot: 1 },
+        null, // gap between E-F
+        { note: "F#5", num: "4/", slot: 3 },
+        { note: "G#5", num: "5/", slot: 4 },
+        { note: "Bb5", num: "7\\", slot: 5 },
+        null, // gap between B-C
+        { note: "C#6", num: "1̇/", slot: 7 },
+        { note: "D#6", num: "2̇/", slot: 8 },
+        null
+      ];
+
+      const PIANIKA_WHITES = [
+        { note: "C4", num: "1", kbd: "H" },
+        { note: "D4", num: "2", kbd: "J" },
+        { note: "E4", num: "3", kbd: "K" },
+        { note: "F4", num: "4", kbd: "L" },
+        { note: "G4", num: "5", kbd: ";" },
+        { note: "A4", num: "6", kbd: "'" },
+        { note: "B4", num: "7", kbd: "5" },
+        { note: "C5", num: "1̇", kbd: "6" },
+        { note: "D5", num: "2̇", kbd: "7" },
+        { note: "E5", num: "3̇", kbd: "8" }
+      ];
+
+      const PIANIKA_BLACKS = [
+        { note: "C#4", num: "1/", afterWhiteIdx: 0 },
+        { note: "D#4", num: "2/", afterWhiteIdx: 1 },
+        { note: "F#4", num: "4/", afterWhiteIdx: 3 },
+        { note: "G#4", num: "5/", afterWhiteIdx: 4 },
+        { note: "Bb4", num: "7\\", afterWhiteIdx: 5 },
+        { note: "C#5", num: "1̇/", afterWhiteIdx: 7 },
+        { note: "D#5", num: "2̇/", afterWhiteIdx: 8 }
+      ];
+
+      const NOTE_ANGKA_MAP = {
+        "C4": "1", "C#4": "1/", "D4": "2", "D#4": "2/", "E4": "3", "F4": "4", "F#4": "4/",
+        "G4": "5", "G#4": "5/", "A4": "6", "Bb4": "7\\", "B4": "7",
+        "C5": "1", "C#5": "1/", "D5": "2", "D#5": "2/", "E5": "3", "F5": "4", "F#5": "4/",
+        "G5": "5", "G#5": "5/", "A5": "6", "Bb5": "7\\", "B5": "7",
+        "C6": "1̇", "C#6": "1̇/", "D6": "2̇", "D#6": "2̇/", "E6": "3̇"
+      };
+
+      /* =========================================================
+         2. MESIN SINTESIS WEB AUDIO API (LOW-LATENCY)
+         ========================================================= */
+      class DrumbandAudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.compressor = null;
+          this.noiseBuffer = null;
+          this.masterVolume = 0.85;
+          this.activeCymbals = [];
+          this.sustainedVoices = new Map(); // key -> stopFn
+          this.whistleVoice = null;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.compressor = this.ctx.createDynamicsCompressor();
+            this.compressor.threshold.value = -10;
+            this.compressor.knee.value = 18;
+            this.compressor.ratio.value = 6;
+            this.compressor.attack.value = 0.003;
+            this.compressor.release.value = 0.14;
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.masterVolume;
+
+            this.compressor.connect(this.masterGain);
+            this.masterGain.connect(this.ctx.destination);
+            this.noiseBuffer = this._createNoiseBuffer(1.8);
+          }
+          if (this.ctx.state === "suspended") {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+
+        setMasterVolume(val01) {
+          this.masterVolume = Math.max(0, Math.min(1, val01));
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(this.masterVolume, this.ctx.currentTime, 0.015);
+          }
+        }
+
+        _createNoiseBuffer(seconds) {
+          const sr = this.ctx.sampleRate;
+          const length = Math.floor(sr * seconds);
+          const buffer = this.ctx.createBuffer(1, length, sr);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < length; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          return buffer;
+        }
+
+        _velNorm(vel) {
+          return Math.max(0.08, Math.min(1, vel / 127));
+        }
+
+        playSnare(zone = "center", vel = 96, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+
+          // 1) Snare Wire Noise
+          const noise = ctx.createBufferSource();
+          noise.buffer = this.noiseBuffer;
+
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(zone === "rim" ? 1900 : 1250 + v * 500, t);
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = "peaking";
+          bp.frequency.setValueAtTime(3200 + v * 1200, t);
+          bp.Q.value = 1.1;
+          bp.gain.value = 5 + v * 4;
+
+          const nGain = ctx.createGain();
+          const noiseDecay = zone === "rim" ? 0.14 + v * 0.1 : 0.13 + v * 0.17;
+          nGain.gain.setValueAtTime(0.001, t);
+          nGain.gain.linearRampToValueAtTime((zone === "rim" ? 0.78 : 0.68) * v, t + 0.002);
+          nGain.gain.exponentialRampToValueAtTime(0.001, t + noiseDecay);
+
+          noise.connect(hp);
+          hp.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(this.compressor);
+          noise.start(t);
+          noise.stop(t + noiseDecay + 0.03);
+
+          // 2) Drumhead Body
+          const osc = ctx.createOscillator();
+          osc.type = "triangle";
+          const startFreq = zone === "rim" ? 260 + v * 50 : 210 + v * 45;
+          const endFreq = zone === "rim" ? 160 : 142;
+          osc.frequency.setValueAtTime(startFreq, t);
+          osc.frequency.exponentialRampToValueAtTime(endFreq, t + 0.045);
+
+          const bGain = ctx.createGain();
+          bGain.gain.setValueAtTime(0.001, t);
+          bGain.gain.linearRampToValueAtTime(0.65 * v, t + 0.002);
+          bGain.gain.exponentialRampToValueAtTime(0.001, t + 0.11 + v * 0.05);
+
+          osc.connect(bGain);
+          bGain.connect(this.compressor);
+          osc.start(t);
+          osc.stop(t + 0.2);
+
+          // 3) Rimshot / Stick Crack
+          if (zone === "rim" || v > 0.72) {
+            const crack = ctx.createOscillator();
+            crack.type = "sine";
+            crack.frequency.setValueAtTime(zone === "rim" ? 1550 : 980, t);
+            crack.frequency.exponentialRampToValueAtTime(zone === "rim" ? 640 : 380, t + 0.025);
+
+            const cGain = ctx.createGain();
+            const amp = (zone === "rim" ? 0.55 : 0.22) * v;
+            cGain.gain.setValueAtTime(amp, t);
+            cGain.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+
+            crack.connect(cGain);
+            cGain.connect(this.compressor);
+            crack.start(t);
+            crack.stop(t + 0.04);
+          }
+        }
+
+        playBass(drum = "bass2", vel = 100, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+
+          const tuning = {
+            bass1: { start: 160, end: 72, decay: 0.28 },
+            bass2: { start: 135, end: 58, decay: 0.34 },
+            bass3: { start: 112, end: 47, decay: 0.39 },
+            bass4: { start: 94,  end: 39, decay: 0.45 }
+          }[drum] || { start: 135, end: 58, decay: 0.34 };
+
+          // Sub + Fundamental Sine
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(tuning.start + v * 28, t);
+          osc.frequency.exponentialRampToValueAtTime(tuning.end, t + 0.085);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(1.05 * v, t + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + tuning.decay);
+
+          osc.connect(gain);
+          gain.connect(this.compressor);
+          osc.start(t);
+          osc.stop(t + tuning.decay + 0.04);
+
+          // Harmonic overtone for phone speakers & chest punch
+          const harm = ctx.createOscillator();
+          harm.type = "triangle";
+          harm.frequency.setValueAtTime(tuning.end * 2.1, t);
+          harm.frequency.exponentialRampToValueAtTime(tuning.end * 1.15, t + 0.07);
+          const hGain = ctx.createGain();
+          hGain.gain.setValueAtTime(0.32 * v, t);
+          hGain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          harm.connect(hGain);
+          hGain.connect(this.compressor);
+          harm.start(t);
+          harm.stop(t + 0.11);
+
+          // Mallet thump attack
+          const clickNoise = ctx.createBufferSource();
+          clickNoise.buffer = this.noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(750 + v * 900, t);
+          bp.Q.value = 1.4;
+
+          const cnGain = ctx.createGain();
+          cnGain.gain.setValueAtTime(0.36 * v, t);
+          cnGain.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+
+          clickNoise.connect(bp);
+          bp.connect(cnGain);
+          cnGain.connect(this.compressor);
+          clickNoise.start(t);
+          clickNoise.stop(t + 0.035);
+        }
+
+        playTenor(tom = "tom2", vel = 96, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+
+          const specs = {
+            tom1: { start: 270, end: 175, decay: 0.23 },
+            tom2: { start: 215, end: 138, decay: 0.27 },
+            tom3: { start: 170, end: 108, decay: 0.31 },
+            tom4: { start: 136, end: 84,  decay: 0.36 }
+          }[tom] || { start: 215, end: 138, decay: 0.27 };
+
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(specs.start + v * 35, t);
+          osc.frequency.exponentialRampToValueAtTime(specs.end, t + 0.075);
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.85 * v, t + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + specs.decay);
+
+          osc.connect(gain);
+          gain.connect(this.compressor);
+          osc.start(t);
+          osc.stop(t + specs.decay + 0.04);
+
+          // Stick attack
+          const stk = ctx.createBufferSource();
+          stk.buffer = this.noiseBuffer;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2100 + v * 1200, t);
+          bp.Q.value = 1.6;
+          const sGain = ctx.createGain();
+          sGain.gain.setValueAtTime(0.28 * v, t);
+          sGain.gain.exponentialRampToValueAtTime(0.001, t + 0.02);
+
+          stk.connect(bp);
+          bp.connect(sGain);
+          sGain.connect(this.compressor);
+          stk.start(t);
+          stk.stop(t + 0.03);
+        }
+
+        playCymbal(zone = "crashL", vel = 100, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+
+          if (zone === "choke") {
+            this.chokeCymbals(t, v);
+            return;
+          }
+
+          const masterCym = ctx.createGain();
+          const sustain = zone === "crashR" ? 1.55 : 1.25;
+          masterCym.gain.setValueAtTime(0.001, t);
+          masterCym.gain.linearRampToValueAtTime(0.56 * v, t + 0.008);
+          masterCym.gain.exponentialRampToValueAtTime(0.001, t + sustain);
+          masterCym.connect(this.compressor);
+
+          const trackEntry = { gain: masterCym, endTime: t + sustain + 0.05 };
+          this.activeCymbals.push(trackEntry);
+
+          // Shimmering high-pass noise
+          const noise = ctx.createBufferSource();
+          noise.buffer = this.noiseBuffer;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(zone === "crashL" ? 5600 : 4800, t);
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime((zone === "crashL" ? 8200 : 7200) + v * 1600, t);
+          bp.Q.value = 0.7;
+
+          const nGain = ctx.createGain();
+          nGain.gain.setValueAtTime(0.75, t);
+
+          noise.connect(hp);
+          hp.connect(bp);
+          bp.connect(nGain);
+          nGain.connect(masterCym);
+          noise.start(t);
+          noise.stop(t + sustain + 0.05);
+
+          // Inharmonic metallic partials
+          const ratios = zone === "crashL"
+            ? [325, 448, 592, 741, 912, 1185]
+            : [292, 405, 536, 678, 845, 1090];
+
+          const metalFilter = ctx.createBiquadFilter();
+          metalFilter.type = "highpass";
+          metalFilter.frequency.setValueAtTime(2800, t);
+          const mGain = ctx.createGain();
+          mGain.gain.setValueAtTime(0.18 * v, t);
+          metalFilter.connect(mGain);
+          mGain.connect(masterCym);
+
+          ratios.forEach((f) => {
+            const osc = ctx.createOscillator();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(f, t);
+            osc.connect(metalFilter);
+            osc.start(t);
+            osc.stop(t + sustain + 0.05);
+          });
+        }
+
+        chokeCymbals(when = null, v = 0.8) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+
+          // Dampen all currently ringing cymbals
+          this.activeCymbals = this.activeCymbals.filter((item) => {
+            if (item.endTime > t) {
+              try {
+                item.gain.gain.cancelScheduledValues(t);
+                item.gain.gain.setValueAtTime(Math.max(0.001, item.gain.gain.value || 0.2), t);
+                item.gain.gain.exponentialRampToValueAtTime(0.0005, t + 0.045);
+              } catch (_) {}
+              return false;
+            }
+            return false;
+          });
+
+          // Subtle hand-grab thump
+          const osc = ctx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(190, t);
+          osc.frequency.exponentialRampToValueAtTime(85, t + 0.04);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.18 * v, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          osc.connect(g);
+          g.connect(this.compressor);
+          osc.start(t);
+          osc.stop(t + 0.055);
+        }
+
+        playBellyra(note = "C5", vel = 96, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+          const freq = NOTE_FREQS[note] || 523.25;
+
+          // Fundamental bell body
+          const osc1 = ctx.createOscillator();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(freq, t);
+
+          const g1 = ctx.createGain();
+          g1.gain.setValueAtTime(0.001, t);
+          g1.gain.linearRampToValueAtTime(0.55 * v, t + 0.003);
+          g1.gain.exponentialRampToValueAtTime(0.001, t + 1.15);
+
+          osc1.connect(g1);
+          g1.connect(this.compressor);
+          osc1.start(t);
+          osc1.stop(t + 1.2);
+
+          // Metallic overtone 2.76x
+          const osc2 = ctx.createOscillator();
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(freq * 2.756, t);
+
+          const g2 = ctx.createGain();
+          g2.gain.setValueAtTime(0.001, t);
+          g2.gain.linearRampToValueAtTime(0.24 * v * v, t + 0.002);
+          g2.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+
+          osc2.connect(g2);
+          g2.connect(this.compressor);
+          osc2.start(t);
+          osc2.stop(t + 0.28);
+
+          // Bright mallet transient 5.4x
+          const osc3 = ctx.createOscillator();
+          osc3.type = "triangle";
+          osc3.frequency.setValueAtTime(freq * 5.4, t);
+
+          const g3 = ctx.createGain();
+          g3.gain.setValueAtTime(0.14 * v, t);
+          g3.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+
+          osc3.connect(g3);
+          g3.connect(this.compressor);
+          osc3.start(t);
+          osc3.stop(t + 0.04);
+        }
+
+        startPianika(voiceId, note = "C4", vel = 90, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+          const freq = NOTE_FREQS[note] || 261.63;
+
+          if (this.sustainedVoices.has(voiceId)) {
+            this.stopPianika(voiceId, t);
+          }
+
+          const oscA = ctx.createOscillator();
+          oscA.type = "sawtooth";
+          oscA.frequency.setValueAtTime(freq, t);
+
+          const oscB = ctx.createOscillator();
+          oscB.type = "triangle";
+          oscB.frequency.setValueAtTime(freq * 1.003, t);
+
+          // Gentle reed vibrato
+          const lfo = ctx.createOscillator();
+          lfo.type = "sine";
+          lfo.frequency.setValueAtTime(5.2, t);
+          const lfoGain = ctx.createGain();
+          lfoGain.gain.setValueAtTime(2.6, t);
+          lfo.connect(lfoGain);
+          lfoGain.connect(oscA.frequency);
+          lfoGain.connect(oscB.frequency);
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(1100 + v * 2100, t);
+          filter.Q.value = 1.8;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.28 * v, t + 0.025);
+
+          oscA.connect(filter);
+          oscB.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.compressor);
+
+          oscA.start(t);
+          oscB.start(t);
+          lfo.start(t);
+
+          const stopFn = (stopTime = null) => {
+            const st = stopTime ?? ctx.currentTime;
+            try {
+              gain.gain.cancelScheduledValues(st);
+              gain.gain.setValueAtTime(Math.max(0.001, gain.gain.value || 0.2 * v), st);
+              gain.gain.exponentialRampToValueAtTime(0.0005, st + 0.09);
+              oscA.stop(st + 0.11);
+              oscB.stop(st + 0.11);
+              lfo.stop(st + 0.11);
+            } catch (_) {}
+          };
+
+          this.sustainedVoices.set(voiceId, stopFn);
+          return stopFn;
+        }
+
+        stopPianika(voiceId, when = null) {
+          const stopFn = this.sustainedVoices.get(voiceId);
+          if (stopFn) {
+            stopFn(when);
+            this.sustainedVoices.delete(voiceId);
+          }
+        }
+
+        playPianikaBurst(note = "C4", vel = 86, durationSec = 0.24, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const id = `burst_${note}_${Math.random()}`;
+          const stopFn = this.startPianika(id, note, vel, t);
+          stopFn(t + durationSec);
+          this.sustainedVoices.delete(id);
+        }
+
+        startWhistle(vel = 100, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+          const v = this._velNorm(vel);
+
+          if (this.whistleVoice) {
+            this.stopWhistle(t);
+          }
+
+          const osc1 = ctx.createOscillator();
+          osc1.type = "sine";
+          osc1.frequency.setValueAtTime(2810, t);
+
+          const osc2 = ctx.createOscillator();
+          osc2.type = "triangle";
+          osc2.frequency.setValueAtTime(3095, t);
+
+          // Pea trill LFO (~35 Hz)
+          const peaLfo = ctx.createOscillator();
+          peaLfo.type = "sine";
+          peaLfo.frequency.setValueAtTime(35, t);
+
+          const peaPitchGain = ctx.createGain();
+          peaPitchGain.gain.setValueAtTime(55, t);
+          peaLfo.connect(peaPitchGain);
+          peaPitchGain.connect(osc1.frequency);
+          peaPitchGain.connect(osc2.frequency);
+
+          // Breath air noise
+          const air = ctx.createBufferSource();
+          air.buffer = this.noiseBuffer;
+          air.loop = true;
+          const bp = ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(3600, t);
+          bp.Q.value = 2.0;
+
+          const airGain = ctx.createGain();
+          airGain.gain.setValueAtTime(0.08 * v, t);
+
+          const mainGain = ctx.createGain();
+          mainGain.gain.setValueAtTime(0.001, t);
+          mainGain.gain.linearRampToValueAtTime(0.26 * v, t + 0.02);
+
+          osc1.connect(mainGain);
+          osc2.connect(mainGain);
+          air.connect(bp);
+          bp.connect(airGain);
+          airGain.connect(mainGain);
+          mainGain.connect(this.compressor);
+
+          osc1.start(t);
+          osc2.start(t);
+          peaLfo.start(t);
+          air.start(t);
+
+          const stopFn = (stopTime = null) => {
+            const st = stopTime ?? ctx.currentTime;
+            try {
+              mainGain.gain.cancelScheduledValues(st);
+              mainGain.gain.setValueAtTime(Math.max(0.001, mainGain.gain.value || 0.2), st);
+              mainGain.gain.exponentialRampToValueAtTime(0.0005, st + 0.045);
+              osc1.stop(st + 0.06);
+              osc2.stop(st + 0.06);
+              peaLfo.stop(st + 0.06);
+              air.stop(st + 0.06);
+            } catch (_) {}
+          };
+
+          this.whistleVoice = stopFn;
+          return stopFn;
+        }
+
+        stopWhistle(when = null) {
+          if (this.whistleVoice) {
+            this.whistleVoice(when);
+            this.whistleVoice = null;
+          }
+        }
+
+        playWhistleCmd(cmd = "short", vel = 105, when = null) {
+          const ctx = this.ensureContext();
+          const t = when ?? ctx.currentTime;
+
+          const triggerSingle = (startT, dur) => {
+            const stopFn = this.startWhistle(vel, startT);
+            stopFn(startT + dur);
+            this.whistleVoice = null;
+          };
+
+          if (cmd === "short") {
+            triggerSingle(t, 0.2);
+          } else if (cmd === "long") {
+            triggerSingle(t, 0.68);
+          } else if (cmd === "cue3") {
+            triggerSingle(t, 0.16);
+            triggerSingle(t + 0.28, 0.16);
+            triggerSingle(t + 0.56, 0.52);
+          }
+        }
+      }
+
+      const audio = new DrumbandAudioEngine();
+
+      /* =========================================================
+         3. DATA POLA / LAGU DEMO DRUMBAND (4 BIRAMA x 16 STEP)
+         ========================================================= */
+      function emptyBar() {
+        return {
+          whistle: Array(16).fill(null),
+          bellyra: Array(16).fill(null),
+          pianika: Array(16).fill(null),
+          cymbal:  Array(16).fill(null),
+          snare:   Array(16).fill(null),
+          tenor:   Array(16).fill(null),
+          bass:    Array(16).fill(null)
+        };
+      }
+
+      function buildDemoSongs() {
+        // --- SONG 1: Mars Dasar Nusantara ---
+        const marsBars = [emptyBar(), emptyBar(), emptyBar(), emptyBar()];
+        marsBars.forEach((b, bi) => {
+          // Snare march cadence
+          [0, 4, 8, 12].forEach(s => b.snare[s] = { zone: "center", label: "TAK", vel: 112, accent: true });
+          [2, 3, 6, 10, 14, 15].forEach(s => b.snare[s] = { zone: "center", label: "tak", vel: 68 });
+          if (bi === 1 || bi === 3) {
+            b.snare[12] = { zone: "rim", label: "RIM", vel: 122, accent: true };
+            b.snare[13] = { zone: "center", label: "trr", vel: 72 };
+            b.snare[14] = { zone: "center", label: "TAK", vel: 115, accent: true };
+          }
+          // Bass alternating punch
+          b.bass[0]  = { drum: "bass4", label: "B4", vel: 120, accent: true };
+          b.bass[4]  = { drum: "bass2", label: "B2", vel: 105 };
+          b.bass[8]  = { drum: "bass4", label: "B4", vel: 118, accent: true };
+          b.bass[12] = { drum: "bass1", label: "B1", vel: 108 };
+          if (bi === 3) b.bass[14] = { drum: "bass3", label: "B3", vel: 112 };
+
+          // Tenor fills on bar 2 & 4
+          if (bi === 1) {
+            b.tenor[12] = { tom: "tom1", label: "T1", vel: 105 };
+            b.tenor[13] = { tom: "tom2", label: "T2", vel: 100 };
+            b.tenor[14] = { tom: "tom3", label: "T3", vel: 108 };
+            b.tenor[15] = { tom: "tom4", label: "T4", vel: 114, accent: true };
+          } else if (bi === 3) {
+            b.tenor[10] = { tom: "tom2", label: "T2", vel: 100 };
+            b.tenor[12] = { tom: "tom1", label: "T1", vel: 108 };
+            b.tenor[14] = { tom: "tom4", label: "T4", vel: 116, accent: true };
+          } else {
+            b.tenor[6] = { tom: "tom2", label: "T2", vel: 90 };
+            b.tenor[14] = { tom: "tom3", label: "T3", vel: 95 };
+          }
+        });
+        // Cymbals
+        marsBars[0].cymbal[0] = { zone: "crashL", label: "CRSH", vel: 112, accent: true };
+        marsBars[2].cymbal[0] = { zone: "crashR", label: "CRSH", vel: 115, accent: true };
+        marsBars[3].cymbal[12] = { zone: "crashL", label: "CRSH", vel: 120, accent: true };
+        marsBars[3].cymbal[15] = { zone: "choke", label: "CHOK", vel: 100 };
+        // Whistle cue at start
+        marsBars[0].whistle[0] = { cmd: "short", label: "PRIT", vel: 102, accent: true };
+
+        // Melody (Bellyra + Pianika)
+        const marsMelody = [
+          { 0: "C5", 4: "E5", 8: "G5", 12: "G5" },
+          { 0: "A5", 4: "G5", 8: "E5", 12: "C5" },
+          { 0: "D5", 4: "F5", 8: "E5", 12: "D5" },
+          { 0: "C5", 4: "G5", 8: "C6", 12: "G5" }
+        ];
+        marsMelody.forEach((m, bi) => {
+          Object.entries(m).forEach(([stepStr, note]) => {
+            const s = Number(stepStr);
+            marsBars[bi].bellyra[s] = { note, label: NOTE_ANGKA_MAP[note], vel: 108, accent: s === 0 };
+            const pNote = note.replace("6", "5").replace("5", "4");
+            marsBars[bi].pianika[s] = { note: pNote, label: NOTE_ANGKA_MAP[pNote], vel: 85, durSteps: 3 };
+          });
+        });
+
+        // --- SONG 2: Cadence Pawai Dinamis ---
+        const cadBars = [emptyBar(), emptyBar(), emptyBar(), emptyBar()];
+        cadBars[0].whistle[0] = { cmd: "cue3", label: "ABA²", vel: 108, accent: true };
+        cadBars.forEach((b, bi) => {
+          // Syncopated snare street beat
+          [0, 3, 6, 8, 12].forEach(s => b.snare[s] = { zone: "center", label: "TAK", vel: 112, accent: s === 0 || s === 8 });
+          [2, 5, 10, 14].forEach(s => b.snare[s] = { zone: "center", label: "tak", vel: 66 });
+          b.snare[12] = { zone: "rim", label: "RIM", vel: 122, accent: true };
+
+          // Split bass groove
+          b.bass[0]  = { drum: "bass4", label: "B4", vel: 120, accent: true };
+          b.bass[3]  = { drum: "bass3", label: "B3", vel: 106 };
+          b.bass[6]  = { drum: "bass2", label: "B2", vel: 108 };
+          b.bass[8]  = { drum: "bass4", label: "B4", vel: 118, accent: true };
+          b.bass[11] = { drum: "bass1", label: "B1", vel: 110 };
+          b.bass[14] = { drum: "bass2", label: "B2", vel: 114 };
+
+          // Melodic Quad Toms
+          b.tenor[2]  = { tom: "tom1", label: "T1", vel: 102 };
+          b.tenor[4]  = { tom: "tom2", label: "T2", vel: 104 };
+          b.tenor[10] = { tom: "tom3", label: "T3", vel: 106 };
+          b.tenor[13] = { tom: "tom2", label: "T2", vel: 105 };
+          b.tenor[15] = { tom: "tom4", label: "T4", vel: 115, accent: true };
+
+          if (bi % 2 === 0) {
+            b.cymbal[0] = { zone: "crashL", label: "CRSH", vel: 114, accent: true };
+            b.cymbal[6] = { zone: "choke", label: "CHOK", vel: 95 };
+          } else {
+            b.cymbal[8] = { zone: "crashR", label: "CRSH", vel: 116, accent: true };
+            b.cymbal[14] = { zone: "choke", label: "CHOK", vel: 98 };
+          }
+
+          // Punchy brass/bell stabs
+          const riff = bi % 2 === 0
+            ? { 0: "C5", 6: "Eb5", 8: "G5", 12: "Bb5" }
+            : { 0: "C6", 6: "G5", 8: "F5", 12: "G5" };
+          Object.entries(riff).forEach(([stepStr, rawNote]) => {
+            const note = rawNote === "Eb5" ? "D#5" : rawNote;
+            const s = Number(stepStr);
+            b.bellyra[s] = { note, label: NOTE_ANGKA_MAP[note], vel: 104, accent: s === 0 };
+            const pNote = note.replace("6", "5").replace("5", "4");
+            b.pianika[s] = { note: pNote, label: NOTE_ANGKA_MAP[pNote], vel: 84, durSteps: 2 };
+          });
+        });
+
+        // --- SONG 3: Melodi Pawai Gembira ---
+        const melBars = [emptyBar(), emptyBar(), emptyBar(), emptyBar()];
+        const melScore = [
+          { 0: "G5", 2: "E5", 4: "G5", 6: "A5", 8: "G5", 12: "E5" },
+          { 0: "F5", 4: "D5", 6: "E5", 8: "F5", 10: "G5", 12: "E5" },
+          { 0: "C6", 2: "B5", 4: "A5", 6: "G5", 8: "F5", 10: "E5", 12: "D5" },
+          { 0: "E5", 4: "G5", 8: "C6", 12: "C6" }
+        ];
+        melBars.forEach((b, bi) => {
+          // Steady supportive percussion
+          [0, 4, 8, 12].forEach(s => b.snare[s] = { zone: "center", label: "TAK", vel: 96, accent: s === 0 });
+          [2, 6, 10, 14].forEach(s => b.snare[s] = { zone: "center", label: "tak", vel: 64 });
+          b.bass[0] = { drum: "bass4", label: "B4", vel: 112, accent: true };
+          b.bass[8] = { drum: "bass2", label: "B2", vel: 104 };
+          b.tenor[12] = { tom: "tom1", label: "T1", vel: 92 };
+          b.tenor[14] = { tom: "tom3", label: "T3", vel: 96 };
+          if (bi === 0 || bi === 2) {
+            b.cymbal[0] = { zone: "crashR", label: "CRSH", vel: 104, accent: true };
+          }
+
+          Object.entries(melScore[bi]).forEach(([stepStr, note]) => {
+            const s = Number(stepStr);
+            b.bellyra[s] = { note, label: NOTE_ANGKA_MAP[note], vel: 112, accent: s === 0 };
+            const pNote = note.replace("6", "5").replace("5", "4");
+            b.pianika[s] = { note: pNote, label: NOTE_ANGKA_MAP[pNote], vel: 88, durSteps: 2 };
+          });
+        });
+        melBars[3].cymbal[8] = { zone: "crashL", label: "CRSH", vel: 115, accent: true };
+        melBars[3].cymbal[14] = { zone: "choke", label: "CHOK", vel: 95 };
+
+        return {
+          mars: { id: "mars", title: "Mars Dasar Nusantara", defaultBpm: 112, bars: marsBars },
+          cadence: { id: "cadence", title: "Cadence Pawai Dinamis", defaultBpm: 122, bars: cadBars },
+          melodi: { id: "melodi", title: "Melodi Pawai Gembira", defaultBpm: 104, bars: melBars }
+        };
+      }
+
+      const DEMO_SONGS = buildDemoSongs();
+
+      /* =========================================================
+         4. STATE APLIKASI
+         ========================================================= */
+      const state = {
+        viewMode: "ensemble", // "ensemble" | "focus"
+        focusInst: "snare",
+        baseVelocity: 96,
+        lastVelocity: 96,
+        positionalVelocity: true,
+        shiftHeld: false,
+        softKeyHeld: false,
+
+        // Recorder
+        isRecording: false,
+        isPlayingRec: false,
+        recStartTime: 0,
+        recDurationMs: 0,
+        recEvents: [],
+        recTimerRaf: null,
+        playRecRaf: null,
+        playStartTime: 0,
+        playCursorIdx: 0,
+
+        // Demo
+        demoId: "mars",
+        demoPlaying: false,
+        demoBpm: 112,
+        demoLoop: true,
+        demoBar: 0,
+        demoStep: 0,
+        demoNextTime: 0,
+        demoTimerId: null,
+        demoMuted: {
+          snare: false,
+          bass: false,
+          tenor: false,
+          cymbal: false,
+          bellyra: false,
+          pianika: false,
+          whistle: false
+        }
+      };
+
+      /* =========================================================
+         5. REFERENSI DOM & RENDER KOMPONEN DINAMIS
+         ========================================================= */
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const stage = $("#stage");
+      const audioStatusBtn = $("#audioStatusBtn");
+      const velSlider = $("#velSlider");
+      const velLastVal = $("#velLastVal");
+      const velDynBadge = $("#velDynBadge");
+      const velMeterFill = $("#velMeterFill");
+      const posVelToggle = $("#posVelToggle");
+
+      // Render Bellyra bars
+      function renderBellyra() {
+        const frame = $("#bellyraFrame");
+        const accRow = document.createElement("div");
+        accRow.className = "bellyra-row";
+        BELLYRA_ACCIDENTALS.forEach((item) => {
+          if (!item) {
+            const sp = document.createElement("div");
+            sp.className = "bell-spacer";
+            accRow.appendChild(sp);
+          } else {
+            const el = document.createElement("div");
+            el.className = "pad bell-bar accidental";
+            el.dataset.trigger = "bellyra";
+            el.dataset.note = item.note;
+            el.innerHTML = `<span class="note-name">${item.note}</span><span class="note-num">${item.num}</span>`;
+            accRow.appendChild(el);
+          }
+        });
+
+        const natRow = document.createElement("div");
+        natRow.className = "bellyra-row";
+        BELLYRA_NATURALS.forEach((item) => {
+          const el = document.createElement("div");
+          el.className = "pad bell-bar";
+          el.dataset.trigger = "bellyra";
+          el.dataset.note = item.note;
+          el.innerHTML = `
+            <span class="kbd-hint">${item.kbd}</span>
+            <span class="note-name">${item.note}</span>
+            <span class="note-num">${item.num}</span>
+          `;
+          natRow.appendChild(el);
+        });
+
+        frame.appendChild(accRow);
+        frame.appendChild(natRow);
+      }
+
+      // Render Pianika keys
+      function renderPianika() {
+        const bed = $("#pianoBed");
+        PIANIKA_WHITES.forEach((w) => {
+          const key = document.createElement("div");
+          key.className = "pad p-key-white";
+          key.dataset.pianikaNote = w.note;
+          key.innerHTML = `
+            <span class="kbd-hint">${w.kbd}</span>
+            <span>${w.note}</span>
+            <small>${w.num}</small>
+          `;
+          bed.appendChild(key);
+        });
+
+        const blackLayer = document.createElement("div");
+        blackLayer.className = "p-black-layer";
+        const totalWhites = PIANIKA_WHITES.length;
+        const blackWidthPct = (100 / totalWhites) * 0.62;
+
+        PIANIKA_BLACKS.forEach((b) => {
+          const key = document.createElement("div");
+          key.className = "pad p-key-black";
+          key.dataset.pianikaNote = b.note;
+          const leftPct = ((b.afterWhiteIdx + 1) / totalWhites) * 100 - blackWidthPct / 2;
+          key.style.left = `${leftPct}%`;
+          key.style.width = `${blackWidthPct}%`;
+          key.innerHTML = `<span>${b.note}</span>`;
+          blackLayer.appendChild(key);
+        });
+
+        bed.appendChild(blackLayer);
+      }
+
+      renderBellyra();
+      renderPianika();
+
+      /* =========================================================
+         6. HELPER AUDIO CONTEXT & VELOCITY
+         ========================================================= */
+      function syncAudioBadge() {
+        if (audio.ctx && audio.ctx.state === "running") {
+          audioStatusBtn.className = "audio-pill ready";
+          audioStatusBtn.textContent = "🔊 Audio Aktif";
+        } else {
+          audioStatusBtn.className = "audio-pill suspended";
+          audioStatusBtn.textContent = "🔇 Ketuk untuk Aktifkan Audio";
+        }
+      }
+
+      function unlockAudio() {
+        audio.ensureContext();
+        syncAudioBadge();
+        if (audio.ctx && audio.ctx.state === "suspended") {
+          audio.ctx.resume().then(syncAudioBadge).catch(() => {});
+        }
+      }
+
+      window.addEventListener("pointerdown", unlockAudio, { capture: true });
+      window.addEventListener("keydown", unlockAudio, { capture: true });
+      audioStatusBtn.addEventListener("click", unlockAudio);
+
+      $("#masterVol").addEventListener("input", (e) => {
+        const val = Number(e.target.value);
+        $("#masterVolText").textContent = `${val}%`;
+        audio.setMasterVolume(val / 100);
+      });
+
+      function getDynamicLabel(vel) {
+        if (vel <= 42) return "pp • Sangat Lembut";
+        if (vel <= 72) return "mp • Lembut";
+        if (vel <= 98) return "mf • Sedang";
+        if (vel <= 118) return "f • Keras";
+        return "ff • Aksen Kuat";
+      }
+
+      function updateVelocityDisplay(vel) {
+        state.lastVelocity = vel;
+        velLastVal.textContent = String(vel);
+        velDynBadge.textContent = getDynamicLabel(vel);
+        velMeterFill.style.width = `${Math.round((vel / 127) * 100)}%`;
+      }
+
+      function computePointerVelocity(e, el) {
+        if (state.shiftHeld) return 127;
+        if (state.softKeyHeld) return 38;
+
+        let vel = state.baseVelocity;
+        if (!state.positionalVelocity || !el || e == null) {
+          return vel;
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return vel;
+
+        const isCircular = el.classList.contains("drum-circle") || el.classList.contains("bass-pad") || el.classList.contains("tom-pad") || el.classList.contains("cymbal-pad");
+        let factor = 1;
+
+        if (isCircular) {
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = (e.clientX - cx) / (rect.width / 2);
+          const dy = (e.clientY - cy) / (rect.height / 2);
+          const dist = Math.min(1, Math.hypot(dx, dy));
+          // Center = 1.18x, outer rim = 0.58x
+          factor = 1.18 - dist * 0.6;
+        } else {
+          // Vertical position: top = softer (0.72x), bottom = harder (1.16x)
+          const relY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          factor = 0.72 + relY * 0.44;
+        }
+
+        // Touch pressure support if hardware reports real pressure
+        if (typeof e.pressure === "number" && e.pressure > 0 && e.pressure !== 0.5) {
+          factor = factor * 0.6 + (0.5 + e.pressure * 0.85) * 0.4;
+        }
+
+        return Math.max(12, Math.min(127, Math.round(vel * factor)));
+      }
+
+      velSlider.addEventListener("input", (e) => {
+        state.baseVelocity = Number(e.target.value);
+        updateVelocityDisplay(state.baseVelocity);
+        $$(".vel-presets button").forEach((b) => {
+          b.classList.toggle("active", Number(b.dataset.vel) === state.baseVelocity);
+        });
+      });
+
+      $$(".vel-presets button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const v = Number(btn.dataset.vel);
+          state.baseVelocity = v;
+          velSlider.value = String(v);
+          updateVelocityDisplay(v);
+          $$(".vel-presets button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+
+      posVelToggle.addEventListener("change", (e) => {
+        state.positionalVelocity = e.target.checked;
+      });
+
+      /* =========================================================
+         7. ANIMASI VISUAL & PEMICU INSTRUMEN TERPUSAT
+         ========================================================= */
+      function flashElement(el, vel = 96, durationMs = 150) {
+        if (!el) return;
+        const intensity = Math.max(0.2, Math.min(1, vel / 127));
+        el.style.setProperty("--hit-intensity", intensity.toFixed(2));
+        el.classList.remove("hit");
+        void el.offsetWidth;
+        el.classList.add("hit");
+        clearTimeout(el._hitTimer);
+        el._hitTimer = setTimeout(() => {
+          el.classList.remove("hit");
+        }, durationMs);
+      }
+
+      function findPadElement(inst, detail) {
+        if (inst === "snare") return $(`.pad[data-trigger="snare"][data-zone="${detail}"]`);
+        if (inst === "bass") return $(`.pad[data-trigger="bass"][data-drum="${detail}"]`);
+        if (inst === "tenor") return $(`.pad[data-trigger="tenor"][data-tom="${detail}"]`);
+        if (inst === "cymbal") return $(`.pad[data-trigger="cymbal"][data-zone="${detail}"]`);
+        if (inst === "bellyra") return $(`.pad[data-trigger="bellyra"][data-note="${detail}"]`);
+        if (inst === "pianika") return $(`.pad[data-pianika-note="${detail}"]`);
+        if (inst === "whistle") {
+          if (detail === "hold") return $("#whistleHoldPad");
+          return $(`.whistle-cmd-btn[data-whistle-cmd="${detail}"]`) || $("#whistleHoldPad");
+        }
+        return null;
+      }
+
+      function triggerInstrument(inst, detail, vel = state.baseVelocity, opts = {}) {
+        const { record = true, animate = true, audioTime = null, pianikaDur = 0.25 } = opts;
+
+        if (inst === "snare") audio.playSnare(detail, vel, audioTime);
+        else if (inst === "bass") audio.playBass(detail, vel, audioTime);
+        else if (inst === "tenor") audio.playTenor(detail, vel, audioTime);
+        else if (inst === "cymbal") audio.playCymbal(detail, vel, audioTime);
+        else if (inst === "bellyra") audio.playBellyra(detail, vel, audioTime);
+        else if (inst === "pianika") audio.playPianikaBurst(detail, vel, pianikaDur, audioTime);
+        else if (inst === "whistle") audio.playWhistleCmd(detail, vel, audioTime);
+
+        if (animate) {
+          updateVelocityDisplay(vel);
+          const el = findPadElement(inst, detail);
+          flashElement(el, vel, inst === "cymbal" ? 260 : 145);
+        }
+
+        if (record && state.isRecording) {
+          recordHitEvent({ type: "hit", inst, detail, vel });
+        }
+      }
+
+      /* =========================================================
+         8. INTERAKSI SENTUH MULTI-TOUCH & MOUSE PADA PAD
+         ========================================================= */
+      // One-shot pads (Snare, Bass, Tenor, Cymbal, Bellyra)
+      $$(".pad[data-trigger]").forEach((pad) => {
+        pad.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          unlockAudio();
+          const inst = pad.dataset.trigger;
+          const detail = pad.dataset.zone || pad.dataset.drum || pad.dataset.tom || pad.dataset.note;
+          const vel = computePointerVelocity(e, pad);
+          triggerInstrument(inst, detail, vel, { record: true, animate: true });
+        });
+      });
+
+      // Sustained Pianika keys (multi-touch pointer tracking)
+      const activePianikaPointers = new Map();
+      $$(".pad[data-pianika-note]").forEach((keyEl) => {
+        keyEl.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          unlockAudio();
+          const note = keyEl.dataset.pianikaNote;
+          const vel = computePointerVelocity(e, keyEl);
+          const voiceId = `ptr_${e.pointerId}_${note}`;
+          activePianikaPointers.set(e.pointerId, { voiceId, note, keyEl });
+          try { keyEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+          audio.startPianika(voiceId, note, vel);
+          keyEl.style.setProperty("--hit-intensity", (vel / 127).toFixed(2));
+          keyEl.classList.add("hit");
+          updateVelocityDisplay(vel);
+
+          if (state.isRecording) {
+            recordHitEvent({ type: "pianikaStart", inst: "pianika", detail: note, vel, voiceId });
+          }
+        });
+
+        const releasePianika = (e) => {
+          const info = activePianikaPointers.get(e.pointerId);
+          if (!info) return;
+          activePianikaPointers.delete(e.pointerId);
+          audio.stopPianika(info.voiceId);
+          info.keyEl.classList.remove("hit");
+          if (state.isRecording) {
+            recordHitEvent({ type: "pianikaEnd", inst: "pianika", detail: info.note, voiceId: info.voiceId });
+          }
+        };
+
+        keyEl.addEventListener("pointerup", releasePianika);
+        keyEl.addEventListener("pointercancel", releasePianika);
+      });
+
+      // Whistle Hold & Commands
+      const whistleHoldPad = $("#whistleHoldPad");
+      const activeWhistlePointers = new Set();
+
+      whistleHoldPad.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        unlockAudio();
+        const vel = computePointerVelocity(e, whistleHoldPad);
+        activeWhistlePointers.add(e.pointerId);
+        try { whistleHoldPad.setPointerCapture(e.pointerId); } catch (_) {}
+
+        if (activeWhistlePointers.size === 1) {
+          audio.startWhistle(vel);
+          whistleHoldPad.classList.add("hit");
+          updateVelocityDisplay(vel);
+          if (state.isRecording) {
+            recordHitEvent({ type: "whistleStart", inst: "whistle", detail: "hold", vel });
+          }
+        }
+      });
+
+      const releaseWhistleHold = (e) => {
+        if (!activeWhistlePointers.has(e.pointerId)) return;
+        activeWhistlePointers.delete(e.pointerId);
+        if (activeWhistlePointers.size === 0) {
+          audio.stopWhistle();
+          whistleHoldPad.classList.remove("hit");
+          if (state.isRecording) {
+            recordHitEvent({ type: "whistleEnd", inst: "whistle", detail: "hold" });
+          }
+        }
+      };
+
+      whistleHoldPad.addEventListener("pointerup", releaseWhistleHold);
+      whistleHoldPad.addEventListener("pointercancel", releaseWhistleHold);
+
+      $$(".whistle-cmd-btn").forEach((btn) => {
+        btn.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          unlockAudio();
+          const cmd = btn.dataset.whistleCmd;
+          const vel = state.shiftHeld ? 127 : state.softKeyHeld ? 45 : state.baseVelocity;
+          triggerInstrument("whistle", cmd, vel, { record: true, animate: true });
+        });
+      });
+
+      /* =========================================================
+         9. MODE FOKUS PEMAIN VS ENSEMBLE
+         ========================================================= */
+      function setViewMode(mode, focusInst = state.focusInst) {
+        state.viewMode = mode;
+        state.focusInst = focusInst;
+        stage.dataset.view = mode;
+        stage.dataset.focus = focusInst;
+
+        $("#btnModeEnsemble").classList.toggle("active", mode === "ensemble");
+        $("#btnModeFocus").classList.toggle("active", mode === "focus");
+        $("#focusBar").classList.toggle("visible", mode === "focus");
+
+        $$(".inst-card").forEach((card) => {
+          card.classList.toggle("focused", card.dataset.inst === focusInst);
+        });
+
+        $$("#focusSwitcher button[data-focus-target]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.focusTarget === focusInst);
+        });
+      }
+
+      $("#btnModeEnsemble").addEventListener("click", () => setViewMode("ensemble"));
+      $("#btnModeFocus").addEventListener("click", () => setViewMode("focus", state.focusInst));
+      $("#btnBackEnsemble").addEventListener("click", () => setViewMode("ensemble"));
+
+      $$("#focusSwitcher button[data-focus-target]").forEach((btn) => {
+        btn.addEventListener("click", () => setViewMode("focus", btn.dataset.focusTarget));
+      });
+
+      $$(".btn-focus-mini").forEach((btn) => {
+        btn.addEventListener("click", () => setViewMode("focus", btn.dataset.focusBtn));
+      });
+
+      /* =========================================================
+         10. MODE REKAM & PUTAR ULANG + TIMELINE CANVAS + EKSPOR
+         ========================================================= */
+      const btnRec = $("#btnRec");
+      const btnRecStop = $("#btnRecStop");
+      const btnRecPlay = $("#btnRecPlay");
+      const btnRecClear = $("#btnRecClear");
+      const btnRecExport = $("#btnRecExport");
+      const recStatus = $("#recStatus");
+      const recStatusText = $("#recStatusText");
+      const recTimerEl = $("#recTimer");
+      const recCountEl = $("#recCount");
+      const recDurationMeta = $("#recDurationMeta");
+      const recCanvas = $("#recTimeline");
+      const recCtx = recCanvas.getContext("2d");
+
+      const INST_COLORS = {
+        snare: "#f59e0b",
+        bass: "#ef4444",
+        tenor: "#38bdf8",
+        cymbal: "#fde047",
+        bellyra: "#a78bfa",
+        pianika: "#34d399",
+        whistle: "#22d3ee"
+      };
+
+      function formatTimer(ms) {
+        const totalSec = ms / 1000;
+        const mins = Math.floor(totalSec / 60);
+        const secs = Math.floor(totalSec % 60);
+        const tenths = Math.floor((ms % 1000) / 100);
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}.${tenths}`;
+      }
+
+      function drawRecTimeline(playheadMs = null) {
+        const w = recCanvas.width;
+        const h = recCanvas.height;
+        recCtx.clearRect(0, 0, w, h);
+
+        recCtx.fillStyle = "rgba(15, 23, 42, 0.9)";
+        recCtx.fillRect(0, 0, w, h);
+
+        const maxDur = Math.max(
+          state.isRecording ? performance.now() - state.recStartTime : state.recDurationMs,
+          1000
+        );
+
+        state.recEvents.forEach((ev) => {
+          if (ev.type === "pianikaEnd" || ev.type === "whistleEnd") return;
+          const x = Math.min(w - 3, Math.max(2, (ev.t / maxDur) * (w - 4)));
+          const barH = Math.max(6, ((ev.vel || 90) / 127) * (h - 6));
+          recCtx.fillStyle = INST_COLORS[ev.inst] || "#ffffff";
+          recCtx.fillRect(x, h - barH - 2, 3, barH);
+        });
+
+        if (playheadMs !== null && state.recDurationMs > 0) {
+          const px = Math.min(w - 2, Math.max(0, (playheadMs / state.recDurationMs) * w));
+          recCtx.fillStyle = "#ffffff";
+          recCtx.fillRect(px, 0, 2, h);
+        }
+      }
+
+      function updateRecorderUI() {
+        const hasData = state.recEvents.length > 0;
+        btnRec.disabled = state.isRecording || state.isPlayingRec;
+        btnRecStop.disabled = !state.isRecording && !state.isPlayingRec;
+        btnRecPlay.disabled = state.isRecording || state.isPlayingRec || !hasData;
+        btnRecClear.disabled = state.isRecording || state.isPlayingRec || !hasData;
+        btnRecExport.disabled = state.isRecording || !hasData;
+
+        recStatus.classList.toggle("recording", state.isRecording);
+        recStatus.classList.toggle("playing", state.isPlayingRec);
+
+        if (state.isRecording) recStatusText.textContent = "MEREKAM";
+        else if (state.isPlayingRec) recStatusText.textContent = "MEMUTAR";
+        else recStatusText.textContent = hasData ? "Tersimpan" : "Siap";
+
+        const hitCount = state.recEvents.filter((e) => e.type !== "pianikaEnd" && e.type !== "whistleEnd").length;
+        recCountEl.textContent = `${hitCount} ketukan terekam`;
+        recDurationMeta.textContent = `Durasi: ${(state.recDurationMs / 1000).toFixed(1)} dtk`;
+      }
+
+      function recordHitEvent(ev) {
+        const t = Math.max(0, Math.round(performance.now() - state.recStartTime));
+        state.recEvents.push({ ...ev, t });
+        state.recDurationMs = t;
+        updateRecorderUI();
+        drawRecTimeline();
+      }
+
+      function startRecording() {
+        unlockAudio();
+        stopPlaybackRec();
+        state.recEvents = [];
+        state.recDurationMs = 0;
+        state.recStartTime = performance.now();
+        state.isRecording = true;
+        updateRecorderUI();
+
+        const tick = () => {
+          if (!state.isRecording) return;
+          const elapsed = performance.now() - state.recStartTime;
+          recTimerEl.textContent = formatTimer(elapsed);
+          drawRecTimeline();
+          state.recTimerRaf = requestAnimationFrame(tick);
+        };
+        state.recTimerRaf = requestAnimationFrame(tick);
+      }
+
+      function stopRecording() {
+        if (!state.isRecording) return;
+        state.isRecording = false;
+        cancelAnimationFrame(state.recTimerRaf);
+        state.recDurationMs = Math.max(state.recDurationMs, Math.round(performance.now() - state.recStartTime));
+        recTimerEl.textContent = formatTimer(state.recDurationMs);
+        updateRecorderUI();
+        drawRecTimeline();
+      }
+
+      function stopPlaybackRec() {
+        if (!state.isPlayingRec) return;
+        state.isPlayingRec = false;
+        cancelAnimationFrame(state.playRecRaf);
+        audio.stopWhistle();
+        for (const id of Array.from(audio.sustainedVoices.keys())) {
+          if (id.startsWith("rec_")) audio.stopPianika(id);
+        }
+        recTimerEl.textContent = formatTimer(state.recDurationMs);
+        updateRecorderUI();
+        drawRecTimeline();
+      }
+
+      function startPlaybackRec() {
+        if (state.recEvents.length === 0 || state.isRecording) return;
+        unlockAudio();
+        state.isPlayingRec = true;
+        state.playStartTime = performance.now();
+        state.playCursorIdx = 0;
+        updateRecorderUI();
+
+        const stepPlayback = () => {
+          if (!state.isPlayingRec) return;
+          const elapsed = performance.now() - state.playStartTime;
+
+          while (
+            state.playCursorIdx < state.recEvents.length &&
+            state.recEvents[state.playCursorIdx].t <= elapsed
+          ) {
+            const ev = state.recEvents[state.playCursorIdx++];
+            if (ev.type === "hit") {
+              triggerInstrument(ev.inst, ev.detail, ev.vel, { record: false, animate: true });
+            } else if (ev.type === "pianikaStart") {
+              const id = `rec_${ev.voiceId}`;
+              audio.startPianika(id, ev.detail, ev.vel);
+              const el = findPadElement("pianika", ev.detail);
+              if (el) el.classList.add("hit");
+            } else if (ev.type === "pianikaEnd") {
+              const id = `rec_${ev.voiceId}`;
+              audio.stopPianika(id);
+              const el = findPadElement("pianika", ev.detail);
+              if (el) el.classList.remove("hit");
+            } else if (ev.type === "whistleStart") {
+              audio.startWhistle(ev.vel);
+              whistleHoldPad.classList.add("hit");
+            } else if (ev.type === "whistleEnd") {
+              audio.stopWhistle();
+              whistleHoldPad.classList.remove("hit");
+            }
+          }
+
+          recTimerEl.textContent = formatTimer(Math.min(elapsed, state.recDurationMs));
+          drawRecTimeline(elapsed);
+
+          if (elapsed >= state.recDurationMs + 160) {
+            stopPlaybackRec();
+            return;
+          }
+          state.playRecRaf = requestAnimationFrame(stepPlayback);
+        };
+
+        state.playRecRaf = requestAnimationFrame(stepPlayback);
+      }
+
+      btnRec.addEventListener("click", startRecording);
+      btnRecStop.addEventListener("click", () => {
+        if (state.isRecording) stopRecording();
+        else stopPlaybackRec();
+      });
+      btnRecPlay.addEventListener("click", startPlaybackRec);
+      btnRecClear.addEventListener("click", () => {
+        stopRecording();
+        stopPlaybackRec();
+        state.recEvents = [];
+        state.recDurationMs = 0;
+        recTimerEl.textContent = "00:00.0";
+        updateRecorderUI();
+        drawRecTimeline();
+      });
+
+      btnRecExport.addEventListener("click", () => {
+        if (!state.recEvents.length) return;
+        const payload = {
+          app: "Virtual Drumband Lengkap",
+          exportedAt: new Date().toISOString(),
+          durationMs: state.recDurationMs,
+          events: state.recEvents
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `rekaman-drumband-${Date.now()}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      drawRecTimeline();
+      updateRecorderUI();
+
+      /* =========================================================
+         11. MODE DEMO, NOTASI BALOK/ANGKA/GRID, DAN MODE MUTE
+         ========================================================= */
+      const TRACK_META = [
+        { key: "whistle", label: "🌬️ Peluit" },
+        { key: "bellyra", label: "🔔 Bellyra" },
+        { key: "pianika", label: "🎹 Pianika" },
+        { key: "cymbal",  label: "📀 Simbal" },
+        { key: "snare",   label: "🥁 Snare" },
+        { key: "tenor",   label: "🥁 Tenor" },
+        { key: "bass",    label: "🪘 Bass" }
+      ];
+
+      const STAFF_DIATONIC_Y = {
+        "C4": 79, "C#4": 79, "D4": 74, "D#4": 74, "E4": 69, "F4": 64, "F#4": 64,
+        "G4": 59, "G#4": 59, "A4": 54, "Bb4": 49, "B4": 49,
+        "C5": 44, "C#5": 44, "D5": 39, "D#5": 39, "E5": 34, "F5": 29, "F#5": 29,
+        "G5": 24, "G#5": 24, "A5": 19, "Bb5": 14, "B5": 14,
+        "C6": 9,  "C#6": 9
+      };
+
+      function renderStaffSVG(barObj, activeStep = -1) {
+        const svg = $("#staffSvg");
+        const W = 800;
+        const leftMargin = 64;
+        const colW = (W - leftMargin - 16) / 16;
+
+        let out = "";
+        // Background beat bands
+        for (let b = 0; b < 4; b++) {
+          const bx = leftMargin + b * 4 * colW;
+          out += `<rect x="${bx}" y="6" width="${colW * 4}" height="112" fill="${b % 2 === 0 ? "rgba(255,255,255,0.02)" : "rgba(0,0,0,0.12)"}" />`;
+          out += `<line x1="${bx}" y1="16" x2="${bx}" y2="74" stroke="rgba(255,255,255,0.18)" stroke-width="1" />`;
+        }
+
+        // Active Playhead Highlight Column
+        if (activeStep >= 0 && activeStep < 16) {
+          const px = leftMargin + activeStep * colW;
+          out += `<rect x="${px + 1}" y="6" width="${colW - 2}" height="112" rx="5" fill="rgba(245,185,66,0.22)" stroke="rgba(245,185,66,0.85)" stroke-width="1.5" />`;
+        }
+
+        // 5 Staff Lines (E4=69, G4=59, B4=49, D5=39, F5=29)
+        [29, 39, 49, 59, 69].forEach((y) => {
+          out += `<line x1="10" y1="${y}" x2="${W - 10}" y2="${y}" stroke="rgba(203,213,225,0.38)" stroke-width="1.1" />`;
+        });
+
+        // Percussion Rhythm Baseline
+        out += `<line x1="10" y1="106" x2="${W - 10}" y2="106" stroke="rgba(148,163,184,0.28)" stroke-dasharray="3 3" stroke-width="1" />`;
+        out += `<text x="14" y="59" font-size="42" fill="#f5b942" font-family="serif">𝄞</text>`;
+        out += `<text x="14" y="109" font-size="10" fill="#94a3b8" font-family="monospace">RITME</text>`;
+
+        // Draw melody notes & percussion markers per step
+        for (let s = 0; s < 16; s++) {
+          const cx = leftMargin + (s + 0.5) * colW;
+          const isCur = s === activeStep;
+          const mel = barObj.bellyra[s] || barObj.pianika[s];
+
+          if (mel && STAFF_DIATONIC_Y[mel.note] !== undefined) {
+            const ny = STAFF_DIATONIC_Y[mel.note];
+            const mutedMel = (barObj.bellyra[s] && state.demoMuted.bellyra) || (!barObj.bellyra[s] && state.demoMuted.pianika);
+            const noteColor = isCur ? "#fde047" : mutedMel ? "#fca5a5" : "#38bdf8";
+
+            // Ledger lines (C4=79, A5=19, C6=9)
+            if (ny >= 79) out += `<line x1="${cx - 10}" y1="79" x2="${cx + 10}" y2="79" stroke="${noteColor}" stroke-width="1.4" />`;
+            if (ny <= 19) out += `<line x1="${cx - 10}" y1="19" x2="${cx + 10}" y2="19" stroke="${noteColor}" stroke-width="1.4" />`;
+            if (ny <= 9)  out += `<line x1="${cx - 10}" y1="9"  x2="${cx + 10}" y2="9"  stroke="${noteColor}" stroke-width="1.4" />`;
+
+            // Accidental symbol
+            if (mel.note.includes("#")) {
+              out += `<text x="${cx - 14}" y="${ny + 4}" font-size="12" fill="${noteColor}" font-weight="bold">♯</text>`;
+            } else if (mel.note.includes("b")) {
+              out += `<text x="${cx - 14}" y="${ny + 4}" font-size="12" fill="${noteColor}" font-weight="bold">♭</text>`;
+            }
+
+            // Stem
+            const stemDown = ny < 49;
+            const stemX = stemDown ? cx - 5.2 : cx + 5.2;
+            const stemY2 = stemDown ? ny + 22 : ny - 22;
+            out += `<line x1="${stemX}" y1="${ny}" x2="${stemX}" y2="${stemY2}" stroke="${noteColor}" stroke-width="1.7" />`;
+
+            // Notehead
+            out += `<ellipse cx="${cx}" cy="${ny}" rx="6" ry="4.2" transform="rotate(-18 ${cx} ${ny})" fill="${noteColor}" />`;
+
+            // Angka label
+            out += `<text x="${cx}" y="91" text-anchor="middle" font-size="11" font-weight="bold" font-family="monospace" fill="${isCur ? "#fde047" : "#e2e8f0"}">${mel.label}</text>`;
+          }
+
+          // Percussion rhythm tokens on bottom line
+          const hasSnare = barObj.snare[s];
+          const hasBass = barObj.bass[s];
+          const hasCym = barObj.cymbal[s];
+          if (hasCym) {
+            out += `<text x="${cx}" y="102" text-anchor="middle" font-size="11" font-weight="bold" fill="${isCur ? "#fde047" : "#facc15"}">×</text>`;
+          }
+          if (hasSnare) {
+            out += `<circle cx="${cx}" cy="106" r="${hasSnare.accent ? 4.2 : 2.8}" fill="${isCur ? "#fde047" : "#f59e0b"}" />`;
+          }
+          if (hasBass) {
+            out += `<polygon points="${cx - 4},114 ${cx + 4},114 ${cx},119" fill="${isCur ? "#fde047" : "#ef4444"}" />`;
+          }
+        }
+
+        svg.innerHTML = out;
+      }
+
+      function renderStepGrid() {
+        const song = DEMO_SONGS[state.demoId];
+        const barObj = song.bars[state.demoBar];
+        const grid = $("#stepGrid");
+        const badges = $("#barBadges");
+
+        // Bar badges
+        badges.innerHTML = song.bars.map((_, idx) => {
+          const isCurr = idx === state.demoBar;
+          return `<span class="bar-pill ${isCurr ? "current" : ""}">Birama ${idx + 1}/4</span>`;
+        }).join("");
+
+        let html = `<div class="grid-row header-row"><div>Instrumen</div>`;
+        const beatLabels = ["1","e","&","a","2","e","&","a","3","e","&","a","4","e","&","a"];
+        for (let s = 0; s < 16; s++) {
+          const isPlay = state.demoPlaying && state.demoStep === s;
+          html += `<div class="header-step ${isPlay ? "playhead" : ""}">${beatLabels[s]}</div>`;
+        }
+        html += `</div>`;
+
+        TRACK_META.forEach((tr) => {
+          const isMuted = state.demoMuted[tr.key];
+          html += `<div class="grid-row ${isMuted ? "track-muted" : ""}" data-grid-track="${tr.key}">`;
+          html += `<div class="track-label"><span>${tr.label}</span>${isMuted ? `<span class="track-mute-tag">MUTE</span>` : ""}</div>`;
+          const cells = barObj[tr.key];
+          for (let s = 0; s < 16; s++) {
+            const ev = cells[s];
+            const classes = ["step-cell"];
+            if (s % 4 === 0) classes.push("beat-start");
+            if (ev) {
+              classes.push("has-note");
+              if (ev.accent) classes.push("accent");
+            }
+            if (state.demoPlaying && state.demoStep === s) classes.push("playhead");
+            html += `<div class="${classes.join(" ")}" data-step="${s}">${ev ? ev.label : "·"}</div>`;
+          }
+          html += `</div>`;
+        });
+
+        grid.innerHTML = html;
+        renderStaffSVG(barObj, state.demoPlaying ? state.demoStep : -1);
+      }
+
+      function updatePlayheadOnly(barIdx, stepIdx) {
+        const song = DEMO_SONGS[state.demoId];
+        const barObj = song.bars[barIdx];
+
+        $$(".header-step").forEach((el, idx) => {
+          el.classList.toggle("playhead", idx === stepIdx);
+        });
+        $$(".step-cell").forEach((el) => {
+          el.classList.toggle("playhead", Number(el.dataset.step) === stepIdx);
+        });
+
+        renderStaffSVG(barObj, stepIdx);
+
+        // Live callout text
+        const activeEvents = [];
+        if (barObj.bellyra[stepIdx]) activeEvents.push(`Bellyra: ${barObj.bellyra[stepIdx].note} (${barObj.bellyra[stepIdx].label})`);
+        if (barObj.snare[stepIdx]) activeEvents.push(`Snare: ${barObj.snare[stepIdx].label}`);
+        if (barObj.bass[stepIdx]) activeEvents.push(`Bass: ${barObj.bass[stepIdx].label}`);
+        if (barObj.cymbal[stepIdx]) activeEvents.push(`Simbal: ${barObj.cymbal[stepIdx].label}`);
+        if (barObj.whistle[stepIdx]) activeEvents.push(`Peluit: ${barObj.whistle[stepIdx].label}`);
+        const beatNum = Math.floor(stepIdx / 4) + 1;
+        $("#liveCallout").textContent = activeEvents.length
+          ? `Birama ${barIdx + 1} • Ketukan ${beatNum} | ${activeEvents.join(" • ")}`
+          : `Birama ${barIdx + 1} • Ketukan ${beatNum}`;
+
+        // Auto-scroll step grid smoothly on narrow mobile screens
+        const gridScroll = $("#gridScroll");
+        if (gridScroll.scrollWidth > gridScroll.clientWidth + 10) {
+          const activeHeader = $$(".header-step")[stepIdx];
+          if (activeHeader) {
+            const targetLeft = activeHeader.offsetLeft - gridScroll.clientWidth * 0.45;
+            gridScroll.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+          }
+        }
+      }
+
+      function scheduleDemoStep(barIdx, stepIdx, audioTime) {
+        const song = DEMO_SONGS[state.demoId];
+        const barObj = song.bars[barIdx];
+        const stepSec = 60 / state.demoBpm / 4; // 16th note duration
+
+        const fireTrack = (inst, ev) => {
+          if (!ev) return;
+          const isMuted = state.demoMuted[inst];
+          if (isMuted) return; // Tetap diam saat di-mute, notasi tetap tampil
+
+          if (inst === "snare") {
+            triggerInstrument("snare", ev.zone, ev.vel, { record: false, animate: true, audioTime });
+          } else if (inst === "bass") {
+            triggerInstrument("bass", ev.drum, ev.vel, { record: false, animate: true, audioTime });
+          } else if (inst === "tenor") {
+            triggerInstrument("tenor", ev.tom, ev.vel, { record: false, animate: true, audioTime });
+          } else if (inst === "cymbal") {
+            triggerInstrument("cymbal", ev.zone, ev.vel, { record: false, animate: true, audioTime });
+          } else if (inst === "bellyra") {
+            triggerInstrument("bellyra", ev.note, ev.vel, { record: false, animate: true, audioTime });
+          } else if (inst === "pianika") {
+            const dur = (ev.durSteps || 2) * stepSec * 0.9;
+            triggerInstrument("pianika", ev.note, ev.vel, { record: false, animate: true, audioTime, pianikaDur: dur });
+          } else if (inst === "whistle") {
+            triggerInstrument("whistle", ev.cmd, ev.vel, { record: false, animate: true, audioTime });
+          }
+        };
+
+        // Schedule audio on Web Audio clock; sync visual highlight closely
+        const delayMs = Math.max(0, (audioTime - audio.ctx.currentTime) * 1000);
+        setTimeout(() => {
+          if (!state.demoPlaying) return;
+          if (stepIdx === 0 || state.demoBar !== barIdx) {
+            state.demoBar = barIdx;
+            state.demoStep = stepIdx;
+            renderStepGrid();
+          } else {
+            state.demoStep = stepIdx;
+            updatePlayheadOnly(barIdx, stepIdx);
+          }
+        }, delayMs);
+
+        // Schedule audio triggers
+        fireTrack("whistle", barObj.whistle[stepIdx]);
+        fireTrack("bellyra", barObj.bellyra[stepIdx]);
+        fireTrack("pianika", barObj.pianika[stepIdx]);
+        fireTrack("cymbal",  barObj.cymbal[stepIdx]);
+        fireTrack("snare",   barObj.snare[stepIdx]);
+        fireTrack("tenor",   barObj.tenor[stepIdx]);
+        fireTrack("bass",    barObj.bass[stepIdx]);
+      }
+
+      function demoSchedulerLoop() {
+        if (!state.demoPlaying) return;
+        const ctx = audio.ensureContext();
+        const lookaheadSec = 0.12;
+        const stepSec = 60 / state.demoBpm / 4;
+
+        while (state.demoNextTime < ctx.currentTime + lookaheadSec) {
+          scheduleDemoStep(state._schedBar, state._schedStep, state.demoNextTime);
+          state.demoNextTime += stepSec;
+          state._schedStep++;
+
+          if (state._schedStep >= 16) {
+            state._schedStep = 0;
+            state._schedBar++;
+            if (state._schedBar >= DEMO_SONGS[state.demoId].bars.length) {
+              if (state.demoLoop) {
+                state._schedBar = 0;
+              } else {
+                setTimeout(() => stopDemo(), 220);
+                return;
+              }
+            }
+          }
+        }
+        state.demoTimerId = setTimeout(demoSchedulerLoop, 25);
+      }
+
+      function startDemo() {
+        unlockAudio();
+        if (state.demoPlaying) {
+          pauseDemo();
+          return;
+        }
+        state.demoPlaying = true;
+        $("#btnDemoPlay").textContent = "⏸ Jeda Demo";
+        state._schedBar = state.demoBar;
+        state._schedStep = state.demoStep;
+        state.demoNextTime = audio.ctx.currentTime + 0.04;
+        demoSchedulerLoop();
+      }
+
+      function pauseDemo() {
+        state.demoPlaying = false;
+        clearTimeout(state.demoTimerId);
+        $("#btnDemoPlay").textContent = "▶ Lanjut Demo";
+      }
+
+      function stopDemo() {
+        state.demoPlaying = false;
+        clearTimeout(state.demoTimerId);
+        state.demoBar = 0;
+        state.demoStep = 0;
+        state._schedBar = 0;
+        state._schedStep = 0;
+        $("#btnDemoPlay").textContent = "▶ Putar Demo";
+        $("#liveCallout").textContent = "Demo dihentikan • Pilih lagu atau tekan Putar Demo";
+        renderStepGrid();
+      }
+
+      $("#demoSelect").addEventListener("change", (e) => {
+        const wasPlaying = state.demoPlaying;
+        stopDemo();
+        state.demoId = e.target.value;
+        const song = DEMO_SONGS[state.demoId];
+        state.demoBpm = song.defaultBpm;
+        $("#bpmSlider").value = String(song.defaultBpm);
+        $("#bpmText").textContent = String(song.defaultBpm);
+        renderStepGrid();
+        if (wasPlaying) startDemo();
+      });
+
+      $("#btnDemoPlay").addEventListener("click", startDemo);
+      $("#btnDemoStop").addEventListener("click", stopDemo);
+
+      $("#bpmSlider").addEventListener("input", (e) => {
+        state.demoBpm = Number(e.target.value);
+        $("#bpmText").textContent = String(state.demoBpm);
+      });
+
+      $("#demoLoop").addEventListener("change", (e) => {
+        state.demoLoop = e.target.checked;
+      });
+
+      $("#btnToggleNotation").addEventListener("click", (e) => {
+        const box = $("#notationBox");
+        const collapsed = box.classList.toggle("collapsed");
+        e.target.textContent = collapsed ? "👁️ Tampilkan Notasi" : "👁️ Sembunyikan Notasi";
+      });
+
+      // Mute toggle per instrument
+      $$("#muteBar .mute-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const inst = btn.dataset.muteInst;
+          const nowMuted = !state.demoMuted[inst];
+          state.demoMuted[inst] = nowMuted;
+
+          btn.classList.toggle("muted", nowMuted);
+          const cleanName = btn.textContent.replace(/^[🔊🔇]\s*/, "");
+          btn.textContent = `${nowMuted ? "🔇" : "🔊"} ${cleanName}`;
+
+          const card = $(`.inst-card[data-inst="${inst}"]`);
+          if (card) card.classList.toggle("demo-muted-card", nowMuted);
+
+          renderStepGrid();
+        });
+      });
+
+      renderStepGrid();
+
+      /* =========================================================
+         12. PINTASAN KEYBOARD LAPTOP (ENSEMBLE & FOCUS ADAPTIF)
+         ========================================================= */
+      const heldKeys = new Set();
+
+      const ENSEMBLE_KEYMAP = {
+        "KeyA": () => triggerInstrument("snare", "center", getKeyVel()),
+        "KeyS": () => triggerInstrument("snare", "rim", getKeyVel()),
+        "Digit1": () => triggerInstrument("bass", "bass1", getKeyVel()),
+        "Digit2": () => triggerInstrument("bass", "bass2", getKeyVel()),
+        "Digit3": () => triggerInstrument("bass", "bass3", getKeyVel()),
+        "Digit4": () => triggerInstrument("bass", "bass4", getKeyVel()),
+        "KeyQ": () => triggerInstrument("tenor", "tom1", getKeyVel()),
+        "KeyW": () => triggerInstrument("tenor", "tom2", getKeyVel()),
+        "KeyE": () => triggerInstrument("tenor", "tom3", getKeyVel()),
+        "KeyR": () => triggerInstrument("tenor", "tom4", getKeyVel()),
+        "KeyD": () => triggerInstrument("cymbal", "crashL", getKeyVel()),
+        "KeyF": () => triggerInstrument("cymbal", "crashR", getKeyVel()),
+        "KeyG": () => triggerInstrument("cymbal", "choke", getKeyVel()),
+        "KeyY": () => triggerInstrument("whistle", "short", getKeyVel()),
+        "KeyU": () => triggerInstrument("whistle", "long", getKeyVel()),
+        // Bellyra C5-E6
+        "KeyZ": () => triggerInstrument("bellyra", "C5", getKeyVel()),
+        "KeyX": () => triggerInstrument("bellyra", "D5", getKeyVel()),
+        "KeyC": () => triggerInstrument("bellyra", "E5", getKeyVel()),
+        "KeyV": () => triggerInstrument("bellyra", "F5", getKeyVel()),
+        "KeyB": () => triggerInstrument("bellyra", "G5", getKeyVel()),
+        "KeyN": () => triggerInstrument("bellyra", "A5", getKeyVel()),
+        "KeyM": () => triggerInstrument("bellyra", "B5", getKeyVel()),
+        "Comma": () => triggerInstrument("bellyra", "C6", getKeyVel()),
+        "Period": () => triggerInstrument("bellyra", "D6", getKeyVel()),
+        "Slash": () => triggerInstrument("bellyra", "E6", getKeyVel())
+      };
+
+      const ENSEMBLE_PIANIKA_KEYS = {
+        "KeyH": "C4", "KeyJ": "D4", "KeyK": "E4", "KeyL": "F4",
+        "Semicolon": "G4", "Quote": "A4",
+        "Digit5": "B4", "Digit6": "C5", "Digit7": "D5", "Digit8": "E5"
+      };
+
+      const FOCUS_MELODY_KEYS = {
+        "KeyA": "C", "KeyW": "C#", "KeyS": "D", "KeyE": "D#", "KeyD": "E",
+        "KeyF": "F", "KeyT": "F#", "KeyG": "G", "KeyY": "G#", "KeyH": "A",
+        "KeyU": "Bb", "KeyJ": "B", "KeyK": "C+", "KeyO": "C#+", "KeyL": "D+",
+        "KeyP": "D#+", "Semicolon": "E+"
+      };
+
+      function getKeyVel() {
+        if (state.shiftHeld) return 127;
+        if (state.softKeyHeld) return 38;
+        return state.baseVelocity;
+      }
+
+      function mapFocusMelodyNote(code, octaveBase) {
+        const token = FOCUS_MELODY_KEYS[code];
+        if (!token) return null;
+        if (token.endsWith("+")) {
+          return token.slice(0, -1) + (octaveBase + 1);
+        }
+        return token + octaveBase;
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.target && ["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName)) return;
+
+        if (e.key === "Shift") state.shiftHeld = true;
+        if (e.code === "Backquote") state.softKeyHeld = true;
+        if (e.repeat) return;
+        if (heldKeys.has(e.code)) return;
+        heldKeys.add(e.code);
+
+        // Quick velocity step with [ and ]
+        if (e.code === "BracketLeft") {
+          state.baseVelocity = Math.max(15, state.baseVelocity - 12);
+          velSlider.value = String(state.baseVelocity);
+          updateVelocityDisplay(state.baseVelocity);
+          return;
+        }
+        if (e.code === "BracketRight") {
+          state.baseVelocity = Math.min(127, state.baseVelocity + 12);
+          velSlider.value = String(state.baseVelocity);
+          updateVelocityDisplay(state.baseVelocity);
+          return;
+        }
+
+        const vel = getKeyVel();
+
+        // Focus Mode adaptive keyboard layout
+        if (state.viewMode === "focus") {
+          const fi = state.focusInst;
+          if (fi === "bellyra") {
+            const note = mapFocusMelodyNote(e.code, 5);
+            if (note && NOTE_FREQS[note]) {
+              triggerInstrument("bellyra", note, vel);
+              return;
+            }
+          } else if (fi === "pianika") {
+            const note = mapFocusMelodyNote(e.code, 4);
+            if (note && NOTE_FREQS[note]) {
+              const voiceId = `kbd_${e.code}`;
+              audio.startPianika(voiceId, note, vel);
+              const el = findPadElement("pianika", note);
+              if (el) el.classList.add("hit");
+              updateVelocityDisplay(vel);
+              if (state.isRecording) recordHitEvent({ type: "pianikaStart", inst: "pianika", detail: note, vel, voiceId });
+              return;
+            }
+          } else if (fi === "snare") {
+            if (["KeyA", "KeyS", "KeyJ", "KeyK"].includes(e.code)) {
+              triggerInstrument("snare", "center", vel);
+              return;
+            }
+            if (["KeyD", "KeyF", "KeyL"].includes(e.code)) {
+              triggerInstrument("snare", "rim", vel);
+              return;
+            }
+          } else if (fi === "bass") {
+            const bMap = { KeyA: "bass1", KeyS: "bass2", KeyD: "bass3", KeyF: "bass4" };
+            if (bMap[e.code]) { triggerInstrument("bass", bMap[e.code], vel); return; }
+          } else if (fi === "tenor") {
+            const tMap = { KeyA: "tom1", KeyS: "tom2", KeyD: "tom3", KeyF: "tom4" };
+            if (tMap[e.code]) { triggerInstrument("tenor", tMap[e.code], vel); return; }
+          } else if (fi === "cymbal") {
+            if (e.code === "KeyA") { triggerInstrument("cymbal", "crashL", vel); return; }
+            if (e.code === "KeyS") { triggerInstrument("cymbal", "crashR", vel); return; }
+            if (e.code === "KeyD" || e.code === "Space") { e.preventDefault(); triggerInstrument("cymbal", "choke", vel); return; }
+          } else if (fi === "whistle") {
+            if (e.code === "Space" || e.code === "KeyA") {
+              e.preventDefault();
+              audio.startWhistle(vel);
+              whistleHoldPad.classList.add("hit");
+              updateVelocityDisplay(vel);
+              if (state.isRecording) recordHitEvent({ type: "whistleStart", inst: "whistle", detail: "hold", vel });
+              return;
+            }
+            if (e.code === "KeyS") { triggerInstrument("whistle", "short", vel); return; }
+            if (e.code === "KeyD") { triggerInstrument("whistle", "long", vel); return; }
+            if (e.code === "KeyF") { triggerInstrument("whistle", "cue3", vel); return; }
+          }
+        }
+
+        // Ensemble keyboard mappings
+        if (e.code === "KeyT") {
+          audio.startWhistle(vel);
+          whistleHoldPad.classList.add("hit");
+          updateVelocityDisplay(vel);
+          if (state.isRecording) recordHitEvent({ type: "whistleStart", inst: "whistle", detail: "hold", vel });
+          return;
+        }
+
+        if (ENSEMBLE_PIANIKA_KEYS[e.code]) {
+          const note = ENSEMBLE_PIANIKA_KEYS[e.code];
+          const voiceId = `kbd_${e.code}`;
+          audio.startPianika(voiceId, note, vel);
+          const el = findPadElement("pianika", note);
+          if (el) el.classList.add("hit");
+          updateVelocityDisplay(vel);
+          if (state.isRecording) recordHitEvent({ type: "pianikaStart", inst: "pianika", detail: note, vel, voiceId });
+          return;
+        }
+
+        if (ENSEMBLE_KEYMAP[e.code]) {
+          ENSEMBLE_KEYMAP[e.code]();
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.key === "Shift") state.shiftHeld = false;
+        if (e.code === "Backquote") state.softKeyHeld = false;
+        heldKeys.delete(e.code);
+
+        if (e.code === "KeyT" || (state.viewMode === "focus" && state.focusInst === "whistle" && (e.code === "Space" || e.code === "KeyA"))) {
+          audio.stopWhistle();
+          whistleHoldPad.classList.remove("hit");
+          if (state.isRecording) recordHitEvent({ type: "whistleEnd", inst: "whistle", detail: "hold" });
+        }
+
+        const pNote = state.viewMode === "focus" && state.focusInst === "pianika"
+          ? mapFocusMelodyNote(e.code, 4)
+          : ENSEMBLE_PIANIKA_KEYS[e.code];
+
+        if (pNote) {
+          const voiceId = `kbd_${e.code}`;
+          audio.stopPianika(voiceId);
+          const el = findPadElement("pianika", pNote);
+          if (el) el.classList.remove("hit");
+          if (state.isRecording) recordHitEvent({ type: "pianikaEnd", inst: "pianika", detail: pNote, voiceId });
+        }
+      });
+
+      window.addEventListener("blur", () => {
+        state.shiftHeld = false;
+        state.softKeyHeld = false;
+        heldKeys.clear();
+        audio.stopWhistle();
+        whistleHoldPad.classList.remove("hit");
+        for (const id of Array.from(audio.sustainedVoices.keys())) {
+          audio.stopPianika(id);
+        }
+        $$(".p-key-white.hit, .p-key-black.hit").forEach((el) => el.classList.remove("hit"));
+      });
+    })();
+  </script>
+</body>
+</html>
+
